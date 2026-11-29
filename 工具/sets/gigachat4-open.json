@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Sber on HF · 11-27",
+  "date": "2026.11.29",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 模型卡，页面只有 README 表格与组织头像，没有正文信息图。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "OPEN FLAGSHIP · 開源旗艦",
+      "headline": ["七百零八B开放", "许可写作 MIT"],
+      "accentLine": 1,
+      "sub": "FP8 指令微调权重，同一 checkpoint 按请求切换两种模式。",
+      "cells": [
+        { "n": "708B", "t": "总参数", "d": "每 token 激活 41B，共 64 层", "main": true },
+        { "n": "1M", "t": "上下文", "d": "原生 1,048,576 token" },
+        { "n": "MIT", "t": "许可证", "d": "旗舰权重可商用" }
+      ],
+      "verdict": "同系列 37B 小模型走个人非商用许可。"
+    },
+    {
+      "type": "columns",
+      "kicker": "TRADEOFF · 取捨",
+      "headline": ["分数很亮", "算力门槛也亮"],
+      "accentLine": 1,
+      "sub": "模型卡自报 reasoning 模式成绩与参考服务配置。",
+      "cols2": [
+        { "k": "自报分数", "items": ["SWE-bench Verified 80.89，7 小时超时", "BFCL v4 79.55，Terminal-Bench 2.1 69.66", "HLE 文本无工具 23.91"] },
+        { "k": "部署条件", "items": ["SGLang 与 vLLM 示例均为两节点共十六张 H100", "TP16，框架锁在指定 commit", "没有托管推理服务商"] }
+      ],
+      "note": "分数来自模型卡，还没有独立复现。"
+    }
+  ]
+}

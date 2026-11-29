@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google AI Studio · 11-28",
+  "date": "2026.11.29",
+  "noImageReason": "已跑 grab.sh 查 Gemini API 官方定价文档，页面为纯文字与表格，正文没有可下载的信息图。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "PRICING CHANGE · 計價調整",
+      "headline": ["促销价到期", "十二月翻一倍"],
+      "accentLine": 1,
+      "sub": "Carbon 与 Argon 标准调用，价格单位美元每百万 token。",
+      "rows": [
+        { "k": "输入", "v": "$2 → $4", "d": "11-30 前 / 12-01 起", "on": false },
+        { "k": "输出", "v": "$10 → $20", "d": "计费包含思考 token", "on": true },
+        { "k": "隐式缓存", "v": "$0.10 → $0.20", "d": "两档均只支持隐式缓存", "on": false }
+      ],
+      "note": "Contributor 邀请制预览没有写新价，也没有到期日。"
+    },
+    {
+      "type": "table",
+      "kicker": "BILLING MODES · 計費模式",
+      "headline": ["批次也涨", "优先档到三十六"],
+      "accentLine": 1,
+      "sub": "同一天生效的其余调用模式，输出价含思考 token。",
+      "head": ["调用模式", "输入 11-30 / 12-01", "输出 11-30 / 12-01"],
+      "rows": [
+        { "a": "Batch", "b": "$1 → $2", "c": "$5 → $10" },
+        { "a": "Flex", "b": "$1 → $2", "c": "$5 → $10" },
+        { "a": "Priority", "b": "$3.60 → $7.20", "c": "$18 → $36", "hot": true }
+      ],
+      "verdict": "用 grounding 时内部工具指令与函数声明也计入token。"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Liquid AI on X · 11-28",
+  "date": "2026.11.29",
+  "noImageReason": "已跑 grab.sh 查官方 X 帖，帖文只有文字与链接，没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "DECISION MODEL · 決策模型",
+      "headline": ["决策模型上榜", "七十六点四"],
+      "accentLine": 1,
+      "sub": "Artificial Analysis 决策指数 2.1，官方称 d1.3-ultra 排在第一。",
+      "hero": { "num": "76.4", "unit": "分" },
+      "chips": ["11-28 发布", "Liquid Console 可用", "OpenRouter 与 Vercel 仍写 soon"]
+    },
+    {
+      "type": "triad",
+      "kicker": "POLICY ALIGNMENT · 規則遵循",
+      "headline": ["按合同判断", "拿不准就拒答"],
+      "accentLine": 1,
+      "sub": "相对 d1.2-ultra，官方列出改进与新能力。",
+      "cols": [
+        { "num": "01", "t": "遵循规则", "d": "按合同、指南和策略做决定，处理扫描件、票据与表格。", "tag": "改进" },
+        { "num": "02", "t": "不确定拒答", "d": "知识边界与困难问题给出拒绝，输入里埋的指令按数据处理。", "tag": "改进" },
+        { "num": "03", "t": "排序与定位", "d": "给选项排序，或在音频里标出某句话的起止时间。", "tag": "新增" }
+      ],
+      "note": "内部一百多项基准明细与权重未公开，76.4 按官方自报看。"
+    }
+  ]
+}

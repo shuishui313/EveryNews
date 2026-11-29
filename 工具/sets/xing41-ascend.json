@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "XingChen-AGI on HF · 11-28",
+  "date": "2026.11.29",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 模型卡，页面只有组织头像与仓库图标，没有正文信息图；技术报告的图不在模型卡正文里。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "DOMESTIC STACK · 國產算力",
+      "headline": ["八千卡跑通", "兩百八十五B"],
+      "accentLine": 1,
+      "sub": "中国电信 Xing4.1-Preview 权重与 API 同步开放，训练手册整理成三十二页。",
+      "num": "285",
+      "unit": "B",
+      "numLabel": "总参数，每 token 激活 17B",
+      "rows": [
+        { "k": "上下文", "v": "1M token", "d": "原生窗口" },
+        { "k": "权重格式", "v": "MindSpore / PyTorch", "d": "原生格式与转换版并列" },
+        { "k": "材料", "v": "权重 + API + 32 页手册", "d": "技术报告 arXiv 2611.22115" }
+      ],
+      "note": "模型卡没有写许可证，部署样例要求 trust-remote-code。"
+    },
+    {
+      "type": "specs",
+      "kicker": "TRAINING SYSTEM · 訓練系統",
+      "headline": ["宽浅网络", "换吞吐"],
+      "accentLine": 1,
+      "sub": "45 层、隐藏维度 4096，MoE 配 MLA 与 DSA。",
+      "cells": [
+        { "k": "PREFILL", "t": "4.68×", "d": "256K 上下文相对纯 MLA 基线的最高值" },
+        { "k": "训练系统", "t": "+15~30%", "d": "HSDP 去流水线并行等改动的端到端提升" },
+        { "k": "显存", "t": "8×80GB", "d": "BF16 权重参考配置，1M 上下文另算" }
+      ],
+      "verdict": "数字来自发布方与技术报告，独立复测还没有出来。"
+    }
+  ]
+}

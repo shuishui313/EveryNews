@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "NVIDIA on HF · 11-27",
+  "date": "2026.11.29",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "OPEN WEIGHTS · 開放權重",
+      "headline": ["三百亿总参数", "每次只醒三十亿"],
+      "accentLine": 1,
+      "sub": "Nemotron-Labs-Image-30B-A3B 与视觉分词器已上 Hugging Face。",
+      "cells": [
+        { "n": "30B", "l": "总参数", "d": "从 Nemotron 3 Nano 初始化" },
+        { "n": "3B", "l": "每 token 激活", "d": "MoE 加 Mamba-2 状态层" },
+        { "n": "4×H100", "l": "参考配置", "d": "80GB 卡，bf16 推理" }
+      ],
+      "note": "LongTextBench 97.98 出自 VisualCreation 框架最好配置，非单独 checkpoint 分数。"
+    },
+    {
+      "type": "shot",
+      "kicker": "PIXEL AS CODE · 像素即程式",
+      "headline": ["像素与程序", "同一接口"],
+      "accentLine": 1,
+      "image": "img/nemotron-image-30b-01.png",
+      "cap": "Pixel as Code 统一表示",
+      "caption": "论文框架图把栅格图像与可编辑程序放进同一生成接口",
+      "credit": "huggingface.co",
+      "wide": true,
+      "sub": "开放的是生图模型与分词器，VisionCode 系列还没有放出。"
+    }
+  ]
+}
