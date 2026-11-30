@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Robots' Last Exam · 11-28",
+  "date": "2026.11.30",
+  "slides": [
+    {
+      "type": "shot",
+      "kicker": "WORKFLOW BENCH · 工作流程",
+      "image": "img/rle-workflows-02.webp",
+      "bg": "paper",
+      "cap": "咖啡店仿真场景，液体与碰撞都会进入验收",
+      "caption": "Robots' Last Exam 博客中的咖啡店工作流截图",
+      "creditLabel": "截图",
+      "credit": "robots-last-exam.com"
+    },
+    {
+      "type": "ledger",
+      "kicker": "AGENT VS BODY · 本體落差",
+      "headline": ["代理模式五条", "具身模式零条"],
+      "accentLine": 1,
+      "sub": "8 个工作场所、16 条完整工作流，9 个模型参与首轮测试。",
+      "rows": [
+        { "k": "代理模式", "v": "5/16", "d": "Claude Fable 5.2，独立子任务 46/80", "on": true },
+        { "k": "具身模式", "v": "0/16", "d": "Astribot S1 上 9 个模型全部为零" },
+        { "k": "口径", "v": "一次初始化", "d": "成本按公开 API 费率估算" }
+      ],
+      "note": "只跑一次，不代表反复重试后的上限。"
+    }
+  ]
+}

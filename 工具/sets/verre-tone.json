@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Moeru AI on HF · 11-29",
+  "date": "2026.11.30",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 模型卡，正文只有并列文本样例，唯一大图是推荐位封面，不能当信息图用。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "POST-TRAINING · 後訓練",
+      "headline": ["只改语气", "不改体积"],
+      "accentLine": 1,
+      "sub": "Verre-26B-A3B-Preview-1129 在 Inkling 2 Mini 上接着做后训练。",
+      "hero": { "num": "26", "unit": "B" },
+      "chips": ["Apache 2.0", "20.2 GB", "1M 上下文"]
+    },
+    {
+      "type": "specs",
+      "kicker": "EVIDENCE GAP · 證據缺口",
+      "headline": ["样例有", "表格没有"],
+      "accentLine": 1,
+      "sub": "模型卡用并列样本展示少客套与少说教。",
+      "cells": [
+        { "k": "展示", "t": "对话样例", "d": "日常聊天、角色扮演与创意写作" },
+        { "k": "训练", "t": "未公开", "d": "数据、超参与显存需求都没写" },
+        { "k": "评测", "t": "无基准表", "d": "基座能力完整保留仍属声明" }
+      ],
+      "verdict": "能核对的只有并列样例，落地前需要同条件对比。"
+    }
+  ]
+}

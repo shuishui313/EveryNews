@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "MiniMax Research · 11-28",
+  "date": "2026.11.30",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "REVERSE ENGINEERING · 逆向評估",
+      "headline": ["两千智能体", "两百万行"],
+      "accentLine": 1,
+      "sub": "MiniMax 用内部模型在隔离环境复刻一款闭源二进制分析软件。",
+      "num": "2000",
+      "unit": "会话",
+      "numLabel": "子智能体调度规模",
+      "rows": [
+        { "k": "代码", "v": "约 200 万行 Rust", "d": "另有 1 万个自动化测试用例" },
+        { "k": "还原率", "v": "70% → 94%", "d": "一次自主与八次采样" },
+        { "k": "样本", "v": "100 个", "d": "内部高难度混淆与虚拟化" }
+      ],
+      "note": "内部模型与隔离环境的数字，产物称在记录指标后已销毁。"
+    },
+    {
+      "type": "shot",
+      "kicker": "AGENT GRAPH · 調度軌跡",
+      "image": "img/minimax-reverse-01.png",
+      "wide": true,
+      "cap": "一次运行展开的子智能体图，界面显示 2358 个代理",
+      "caption": "官方博客截图，模型调度的代理规模",
+      "creditLabel": "截图",
+      "credit": "minimax.cn"
+    }
+  ]
+}

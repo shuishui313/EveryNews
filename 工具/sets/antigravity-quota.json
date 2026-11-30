@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Antigravity CLI issue 1890 · 11-29",
+  "date": "2026.11.30",
+  "noImageReason": "已跑 grab.sh 查 GitHub issue 页面，正文只有复现表格和评论文字，没有可引用的正文信息图。",
+  "slides": [
+    {
+      "type": "versus",
+      "kicker": "QUOTA BILL · 配額帳單",
+      "headline": ["自定义代理", "配额扣四倍"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "默认代理", "price": "1.00×", "width": 25, "tone": "muted" },
+        { "label": "--agent 自定义", "price": "4.001×", "width": 100, "tone": "fill" }
+      ],
+      "rows": [
+        { "k": "版本", "v": "1.5.16 对比 1.5.17" },
+        { "k": "口径", "v": "周配额与五小时配额同倍率" }
+      ],
+      "note": "官方在 issue 里回复，这是有意设计。"
+    },
+    {
+      "type": "steps",
+      "kicker": "WORKAROUND · 替代路径",
+      "headline": ["指令换地方", "走回标准费率"],
+      "accentLine": 1,
+      "sub": "协作者给出的做法写在同一个 issue 里。",
+      "steps": [
+        { "n": "01", "t": "不加 --agent", "d": "自定义代理按高费率扣配额", "g": "避免" },
+        { "n": "02", "t": "写进 AGENTS.md", "d": "把长期规则放在仓库文件里", "g": "标准" },
+        { "n": "03", "t": "写进技能", "d": "GEMINI.md 与技能同样生效", "g": "标准" }
+      ],
+      "note": "倍数来自单次复现，未证明适用于所有工作流。"
+    }
+  ]
+}
