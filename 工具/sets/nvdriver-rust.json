@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "QuixiAI/nvdriver · 11-30",
+  "date": "2026.12.01",
+  "slides": [
+    {
+      "type": "shot",
+      "kicker": "CLEAN-ROOM DRIVER · 乾淨室驅動",
+      "image": "img/nvdriver-rust-01.png",
+      "wide": true,
+      "cap": "README 封面图，八卡 V100 的 8.33 TB/s 与 1107 MHz 写在图上",
+      "caption": "项目 README 图，宣称兼容 PyTorch、cuDNN、NCCL 与 nvidia-smi",
+      "creditLabel": "截图",
+      "credit": "github.com/QuixiAI"
+    },
+    {
+      "type": "ledger",
+      "kicker": "VERIFICATION SCOPE · 驗證範圍",
+      "headline": ["七十七项对齐", "只验了 Volta"],
+      "accentLine": 1,
+      "sub": "no_std Rust 内核模块 nvidia_rs.ko，目标是替下闭源内核驱动。",
+      "rows": [
+        { "k": "已验证", "v": "8×V100", "d": "共 256 GiB，77/77 CUDA 对齐", "on": true },
+        { "k": "性能", "v": "+26.8%", "d": "HBM2 STREAM Triad 到 1041.72 GB/s" },
+        { "k": "边界", "v": "离线验证", "d": "Jetson 的 Tegra 芯片不在支持内" }
+      ],
+      "note": "整体许可证未写明，时钟与电压改动有硬件风险。"
+    }
+  ]
+}

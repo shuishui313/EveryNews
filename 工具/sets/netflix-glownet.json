@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Netflix TechBlog · 11-30",
+  "date": "2026.12.01",
+  "noImageReason": "已跑 grab.sh 查 Netflix TechBlog 页面，候选全被判为 logo、装饰或推荐位，没有正文信息图。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "SCENE-REFERRED HDR · 場景參考",
+      "headline": ["八位 SDR", "十六位场景参考"],
+      "accentLine": 1,
+      "sub": "GlowNet 一步输出 ACES2065-1，给后期留下可继续调整的数据。",
+      "hero": { "num": "16", "unit": "bit" },
+      "chips": ["ACES2065-1", "±3 stops", "4K 超分"]
+    },
+    {
+      "type": "specs",
+      "kicker": "THREE ENGINES · 三個引擎",
+      "headline": ["三个引擎", "一条管线"],
+      "accentLine": 1,
+      "sub": "结构、场景、颜色分开做，避免修复与调色互相打架。",
+      "cells": [
+        { "k": "结构", "t": "Structure", "d": "去压缩伪影、位深上采样与超分，不动颜色" },
+        { "k": "场景", "t": "Scene", "d": "估光照与材质先验，转成合理的场景参考表达" },
+        { "k": "颜色", "t": "Color", "d": "ACEScct 三维高斯混合扩动态范围与色域" }
+      ],
+      "verdict": "救不回没记录的光子，最终画面仍需人工过一遍。"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "NVIDIA on HF · 11-30",
+  "date": "2026.12.01",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，列出的九张都是推荐位缩略图，正文里没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "FAILURE ANALYSIS · 失敗分析",
+      "headline": ["四千一百一十", "三十一种"],
+      "accentLine": 1,
+      "sub": "NVIDIA 开源 AutoFA，把评测失败从看分数改成查原因。",
+      "num": "31",
+      "unit": "种失败模式",
+      "numLabel": "一次性基线只找到 1 种",
+      "rows": [
+        { "k": "解释一致度", "v": "78%–90%", "d": "基线为 60%–69%" },
+        { "k": "合并跑", "v": "0.75 对 0.75", "d": "几何均值持平" },
+        { "k": "题库缺陷", "v": "11%", "d": "CharXiv 错在参考答案" }
+      ],
+      "note": "detector 要按覆盖率、精确率和解释一致度筛。"
+    },
+    {
+      "type": "steps",
+      "kicker": "TWO LENSES · 兩條路徑",
+      "headline": ["先归类", "再写探测器"],
+      "accentLine": 1,
+      "sub": "分类法负责已知失败，编码代理负责没见过的机制。",
+      "steps": [
+        { "n": "01", "t": "taxonomy 归因", "d": "追责模型、harness、任务或评分器", "g": "已知" },
+        { "n": "02", "t": "detector 发现", "d": "提出假设并写成可复用代码", "g": "新增" },
+        { "n": "03", "t": "二次 review", "d": "确认、修订或撤回分类", "g": "证据" }
+      ],
+      "note": "precision 重标定到 30% 失败率，便于跨基准比较。"
+    }
+  ]
+}

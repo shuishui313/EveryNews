@@ -1,0 +1,27 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Anthropic × CIRG · 12-01",
+  "date": "2026.12.01",
+  "noImageReason": "已跑 grab.sh 查 Anthropic 官方 X 帖，页面只有正文、字标与短链预览，没有可引用的正文信息图。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "LATTICE RESULTS · 格密碼結果",
+      "kickerTop": "Anthropic × CIRG · 12-01",
+      "lines": ["四篇论文同日上线", "实际后果[[仍是零]]"],
+      "by": "官方帖与密码学家复核小组评估同步公开"
+    },
+    {
+      "type": "columns",
+      "kicker": "ASYMPTOTIC VS REAL · 漸近與現實",
+      "headline": ["渐近加速", "卡在维度"],
+      "accentLine": 1,
+      "sub": "最小参数集成本仍远高于二的千次幂量子操作。",
+      "cols2": [
+        { "k": "论文给出", "items": ["量子准多项式时间算法", "攻击部分 Ring-LWE 变体", "对结构化格长期信心下降"] },
+        { "k": "两方都写", "items": ["现实密钥尺寸下更慢", "没有经典攻击改进", "ML-KEM 与 ML-DSA 仍可用"] }
+      ],
+      "note": "标准靠增加模块数提等级，单项维度固定在 256。"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "IBM Granite on HF · 11-30",
+  "date": "2026.12.01",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，两张候选都是推荐位缩略图，正文没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "versus",
+      "kicker": "ACCURACY VS SPEED · 準確與吞吐",
+      "headline": ["二 B 赢准确", "五亿跑得快"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "2B 准确率", "price": "10 项最高", "width": 100, "tone": "fill" },
+        { "label": "500M 吞吐", "price": "18.49 页/秒", "width": 78, "tone": "muted" }
+      ],
+      "rows": [
+        { "k": "许可", "v": "Apache 2.0" },
+        { "k": "输出", "v": "DocLang 转 Markdown / HTML / JSON" }
+      ],
+      "note": "500M 的数字来自单 GPU，博客未给型号与批大小。"
+    },
+    {
+      "type": "columns",
+      "kicker": "EVIDENCE GAP · 證據缺口",
+      "headline": ["开放权重", "缺口也在"],
+      "accentLine": 1,
+      "sub": "两款模型都能在 Transformers、vLLM、MLX-VLM 与 Docling 里跑。",
+      "cols2": [
+        { "k": "已公开", "items": ["2B 与 500M 权重", "十个基准的定性结论", "技术报告 arXiv 2611.37727"] },
+        { "k": "未公开", "items": ["逐项分数与基准名", "2B 速度与 GPU 型号", "Flash 权重是否开放"] }
+      ],
+      "note": "准确率与吞吐的取舍还要自己按文档类型重测。"
+    }
+  ]
+}
