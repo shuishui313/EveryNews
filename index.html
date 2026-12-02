@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EveryNews · Issue No.022 (2026-12-01)</title>
+<title>EveryNews · Issue No.023 (2026-12-02)</title>
 <meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
 <script>
 (function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -405,13 +405,13 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <body>
 <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
 
-<header class="topbar issue-nav" data-current="20261201.html">
+<header class="topbar issue-nav" data-current="20261202.html">
   <div class="topbar-inner">
     <div class="topbar-left">
       <a href="index.html" class="mini-brand">EveryNews.</a>
       <span class="topbar-sep">/</span>
       <div class="issue-switcher">
-        <select id="issue-select" aria-label="切換期次"><option value="20261201.html" selected>No.022 · 2026-12-01</option><option value="archive.html">往期刊物架</option></select>
+        <select id="issue-select" aria-label="切換期次"><option value="20261202.html" selected>No.023 · 2026-12-02</option><option value="archive.html">往期刊物架</option></select>
         <a href="archive.html" class="archive-link">往期刊物架 →</a>
       </div>
     </div>
@@ -429,7 +429,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <section class="masthead">
   <div class="masthead-meta">
     <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
-    <span>TUE · 01 DEC 2026 · 約 5 分鐘讀完</span>
+    <span>WED · 02 DEC 2026 · 約 6 分鐘讀完</span>
   </div>
   <div class="masthead-hero">
     <div>
@@ -437,25 +437,25 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
       <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
     </div>
     <div class="issue-box">
-      <span class="ib-kicker">ISSUE NO. 022 · 週二</span>
-      <div class="ib-date">2026-12-01</div>
+      <span class="ib-kicker">ISSUE NO. 023 · 週三</span>
+      <div class="ib-date">2026-12-02</div>
       <p class="stat">5 篇快訊 · 10 張圖版 · 2 篇專欄</p>
     </div>
   </div>
 </section>
 
-<nav class="jump jump-compat" aria-hidden="true"><a href="#anthropic-lattices">① 四篇格密码论文上线，两方都把实际影响划到零</a><a href="#nvidia-autofa">② 四千条失败拆出三十一种机制，AutoFA 把评分器也拉进账</a><a href="#netflix-glownet">③ 八位 SDR 抬到十六位场景参考，GlowNet 进的是调色台</a><a href="#ibm-docling-v2">④ 二十亿版赢准确，五亿版跑十八页每秒</a><a href="#nvdriver-rust">⑤ Rust 重写的英伟达驱动，八卡 V100 先跑通</a></nav>
+<nav class="jump jump-compat" aria-hidden="true"><a href="#amazon-ergo">① 输入一美元每百万 token，Ergo 把一点一万亿参数放进开放权重</a><a href="#cellgemma">② 五点六四亿细胞状态，CellGemma 把信号多抓五成</a><a href="#dr-tulu2">③ 模拟搜索花十七美元，DR Tulu 2 把四B模型推到九项第一</a><a href="#caveling-2mini">④ 只动一百六十八个张量，Caveling 把思考砍掉四成三</a><a href="#hf-oss-fall26">⑤ 三百万模型与十分之一成本，科学任务还差五十点</a></nav>
 
 <div class="mag-shell">
   <aside class="toc-rail" aria-label="本期目錄">
     <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#anthropic-lattices" data-toc="anthropic-lattices"><span class="toc-no">01</span><span>四篇格密码论文上线，两方都把实际影响划到零</span></a></li><li><a class="toc-link" href="#nvidia-autofa" data-toc="nvidia-autofa"><span class="toc-no">02</span><span>四千条失败拆出三十一种机制，AutoFA 把评分器也拉进账</span></a></li><li><a class="toc-link" href="#netflix-glownet" data-toc="netflix-glownet"><span class="toc-no">03</span><span>八位 SDR 抬到十六位场景参考，GlowNet 进的是调色台</span></a></li><li><a class="toc-link" href="#ibm-docling-v2" data-toc="ibm-docling-v2"><span class="toc-no">04</span><span>二十亿版赢准确，五亿版跑十八页每秒</span></a></li><li><a class="toc-link" href="#nvdriver-rust" data-toc="nvdriver-rust"><span class="toc-no">05</span><span>Rust 重写的英伟达驱动，八卡 V100 先跑通</span></a></li>
+    <li><a class="toc-link" href="#amazon-ergo" data-toc="amazon-ergo"><span class="toc-no">01</span><span>输入一美元每百万 token，Ergo 把一点一万亿参数放进开放权重</span></a></li><li><a class="toc-link" href="#cellgemma" data-toc="cellgemma"><span class="toc-no">02</span><span>五点六四亿细胞状态，CellGemma 把信号多抓五成</span></a></li><li><a class="toc-link" href="#dr-tulu2" data-toc="dr-tulu2"><span class="toc-no">03</span><span>模拟搜索花十七美元，DR Tulu 2 把四B模型推到九项第一</span></a></li><li><a class="toc-link" href="#caveling-2mini" data-toc="caveling-2mini"><span class="toc-no">04</span><span>只动一百六十八个张量，Caveling 把思考砍掉四成三</span></a></li><li><a class="toc-link" href="#hf-oss-fall26" data-toc="hf-oss-fall26"><span class="toc-no">05</span><span>三百万模型与十分之一成本，科学任务还差五十点</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>让模型把统计编译成表，梯度只训上层一亿参数</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>同一个模型换 harness，行为能差出一整套产品</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>不换模型改配置，多跳任务从十九走到五十二</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>五分钟和三十分钟之间，藏着一份缓存账单</span></a></li>
          </ul>
 
     <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
@@ -463,227 +463,227 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 
   <main class="mag-main">
     <section class="dispatches">
-      <article class="story reveal is-lead" id="anthropic-lattices" data-spy="anthropic-lattices">
+      <article class="story reveal is-lead" id="amazon-ergo" data-spy="amazon-ergo">
   <div class="story-meta">
     <span class="story-folio">01</span>
-    <span class="story-rubric">Anthropic 官方账号与 formal-math/lattices 仓库</span>
+    <span class="story-rubric">Amazon Frontier Model Research</span>
     <span class="lead-badge">COVER STORY · 本期頭條</span>
   </div>
-  <h3 class="story-title">四篇格密码论文上线，两方都把实际影响划到零</h3>
+  <h3 class="story-title">输入一美元每百万 token，Ergo 把一点一万亿参数放进开放权重</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261201/01-anthropic-lattices-01.webp" data-group="anthropic-lattices" data-index="0" data-caption="① 四篇格密码论文上线，两方都把实际影响划到零 — 圖版 1/2">
-              <img src="cards/20261201/01-anthropic-lattices-01.webp" alt="四篇格密码论文上线，两方都把实际影响划到零" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/01-amazon-ergo-01.webp" data-group="amazon-ergo" data-index="0" data-caption="① 输入一美元每百万 token，Ergo 把一点一万亿参数放进开放权重 — 圖版 1/2">
+              <img src="cards/20261202/01-amazon-ergo-01.webp" alt="输入一美元每百万 token，Ergo 把一点一万亿参数放进开放权重" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261201/01-anthropic-lattices-02.webp" data-group="anthropic-lattices" data-index="1" data-caption="① 四篇格密码论文上线，两方都把实际影响划到零 — 圖版 2/2">
-              <img src="cards/20261201/01-anthropic-lattices-02.webp" alt="四篇格密码论文上线，两方都把实际影响划到零" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/01-amazon-ergo-02.webp" data-group="amazon-ergo" data-index="1" data-caption="① 输入一美元每百万 token，Ergo 把一点一万亿参数放进开放权重 — 圖版 2/2">
+              <img src="cards/20261202/01-amazon-ergo-02.webp" alt="输入一美元每百万 token，Ergo 把一点一万亿参数放进开放权重" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>Anthropic 十二月一日在官方账号放出四篇格密码理论论文，同一天密码学家复核小组给出评估。最受关注的一篇给出量子准多项式时间算法，能渐近更快地攻击部分结构化格问题，但只在远大于现实使用的密钥尺寸上成立，现实尺寸下仍显著慢于已有方法。Anthropic 明说对今天的安全系统没有实际后果，对 ML-KEM 与 ML-DSA 仍有信心。复核小组补了一句更硬的边界，攻击最小参数集所需算力也远高于二的千次幂量子操作，而且渐近加速发生在单项维度增长时，两个标准固定维度靠增加模块数提等级。</p></div>
+    <div class="post"><p>亚马逊十二月一日放出 Ergo，一点一万亿总参数的 MoE 模型只激活五百五十亿，权重按自有许可免费开放，Bedrock 输入价每百万 token 一美元、输出三美元，标准档每秒四百多 token，Turbo 预览档冲到两千二。官方拿它和 Kimi K3.1 Pro 比，AI SWE 每任务十四点三分钟对二十一点七分钟，成本一点四一美元对一点五八美元，七项编码基准里在美国开放权重模型中排第一。榜单之外还有边界，Terminal-Bench Science 只有二十一点三，长程任务二十点五，远低于同表的 Opus 5.5 与 GPT-6 Astra，Turbo 价格也还没公布。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://x.com/anthropicai/status/2127538548119339339" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>x.com</small>
+              <small>aboutamazon.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#anthropic-lattices">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#amazon-ergo">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-anthropic-lattices">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-amazon-ergo">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
           <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-anthropic-lattices">
+        <div class="dossier-panel" id="facts-amazon-ergo">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Anthropic 官方账号与 formal-math/lattices 仓库，密码学家复核小组 CIRG 同日评估</td></tr><tr><th>时间</th><td>官方帖 12 月 1 日 07:01，CIRG 页面未标日期</td></tr><tr><th>论文</th><td>四篇理论论文，其中一篇给出量子准多项式时间算法，攻击部分 Ring-LWE 与 Module-LWE 变体</td></tr><tr><th>Anthropic 口径</th><td>对今日安全系统没有实际后果，现实密钥尺寸下仍显著慢于已有方法，仍相信 ML-KEM 与 ML-DSA</td></tr><tr><th>信心变化</th><td>对结构化格长期信心下降，另外三篇提升对非结构化格的总体信心</td></tr><tr><th>CIRG 口径</th><td>攻击最小参数集所需算力远高于二的千次幂量子操作，渐近加速发生在单项维度增长时</td></tr><tr><th>边界</th><td>没有经典攻击改进，没有非结构化格量子改进，标准靠增加模块数提等级而非增加单项维度</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://x.com/anthropicai/status/2127538548119339339" target="_blank" rel="noopener">https://x.com/anthropicai/status/2127538548119339339</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Amazon Frontier Model Research，Amazon Ergo</td></tr><tr><th>公开节点</th><td>12 月 1 日 About Amazon 发布，权重在 HF Amazon-FMR/Ergo</td></tr><tr><th>规格</th><td>MoE，1.1T 总参数、55B 每 token 激活，1M 上下文，最大输出 128K</td></tr><tr><th>价格与速度</th><td>Bedrock 输入 1 美元、缓存输入 0.03 美元、输出 3 美元每百万 token；标准 400+ token/s，Turbo 预览 2200 token/s</td></tr><tr><th>跑分</th><td>七项编码基准在美国开放权重模型中第一，DeepSWE 74.2，FMR-Bench 65.4；AI SWE 每任务 14.3 分钟与 1.41 美元</td></tr><tr><th>对照</th><td>Kimi K3.1 Pro 每任务 21.7 分钟与 1.58 美元；Opus 5.5 在 FMR-Bench 为 85.3</td></tr><tr><th>边界</th><td>Terminal-Bench Science 21.3，Ultra Long Horizon 20.5，Turbo 价格未公布，自托管安全责任转移给客户</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">https://www.aboutamazon.com/amazon-ergo</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="nvidia-autofa" data-spy="nvidia-autofa">
+</article><article class="story reveal" id="cellgemma" data-spy="cellgemma">
   <div class="story-meta">
     <span class="story-folio">02</span>
-    <span class="story-rubric">NVIDIA AutoFA</span>
+    <span class="story-rubric">Google DeepMind</span>
     
   </div>
-  <h3 class="story-title">四千条失败拆出三十一种机制，AutoFA 把评分器也拉进账</h3>
+  <h3 class="story-title">五点六四亿细胞状态，CellGemma 把信号多抓五成</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261201/02-nvidia-autofa-01.webp" data-group="nvidia-autofa" data-index="0" data-caption="② 四千条失败拆出三十一种机制，AutoFA 把评分器也拉进账 — 圖版 1/2">
-              <img src="cards/20261201/02-nvidia-autofa-01.webp" alt="四千条失败拆出三十一种机制，AutoFA 把评分器也拉进账" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/02-cellgemma-01.webp" data-group="cellgemma" data-index="0" data-caption="② 五点六四亿细胞状态，CellGemma 把信号多抓五成 — 圖版 1/2">
+              <img src="cards/20261202/02-cellgemma-01.webp" alt="五点六四亿细胞状态，CellGemma 把信号多抓五成" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261201/02-nvidia-autofa-02.webp" data-group="nvidia-autofa" data-index="1" data-caption="② 四千条失败拆出三十一种机制，AutoFA 把评分器也拉进账 — 圖版 2/2">
-              <img src="cards/20261201/02-nvidia-autofa-02.webp" alt="四千条失败拆出三十一种机制，AutoFA 把评分器也拉进账" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/02-cellgemma-02.webp" data-group="cellgemma" data-index="1" data-caption="② 五点六四亿细胞状态，CellGemma 把信号多抓五成 — 圖版 2/2">
+              <img src="cards/20261202/02-cellgemma-02.webp" alt="五点六四亿细胞状态，CellGemma 把信号多抓五成" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>英伟达十一月三十日开源 AutoFA，把评测失败从看分数改成查原因。工具一边用固定 taxonomy 给每次失败归主因并追责模型、harness、任务或评分器，一边让编码代理从轨迹里提出假设，写成能复用的 detector，再按覆盖率、精确率和解释一致度筛。在四千一百一十个视觉失败样本上，它捞出三十一种可解释的失败模式，一次性基线只有一种。代价是账并不总赢，四个基准合并跑时几何均值同为零点七五，覆盖更多失败反而换来更低的解释一致度，CharXiv 还有一成一是参考答案错了。</p></div>
+    <div class="post"><p>谷歌十二月一日发布 CellGemma，基于 Gemma 4 E4B，用五点六四亿个细胞状态和近两万个基因专用 token 训练，模型缩到去年二十七B版的六分之一，单张工作站 GPU 就能跑。它预测的是药物或 CRISPR 扰动相对群体均值的表达变化，在甲状腺癌细胞上筛出能提高 GPNMB 的候选药，配合 CAR T 在活细胞实验里清除了肿瘤，影像观察超过四十八小时。官方说比简单平均多抓近五成真实信号，三十二项评测都超过群体均值，但完整分数表没给，概念验证离临床方案还差着实验这一步。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://huggingface.co/blog/nvidia/autofa" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>huggingface.co</small>
+              <small>blog.google</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#nvidia-autofa">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#cellgemma">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-nvidia-autofa">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-cellgemma">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
           <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-nvidia-autofa">
+        <div class="dossier-panel" id="facts-cellgemma">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>NVIDIA AutoFA，开源失败分析工具包</td></tr><tr><th>公开节点</th><td>11 月 30 日 Hugging Face 博客，代码在 GitHub NVIDIA/AutoFA</td></tr><tr><th>两条路径</th><td>自顶向下用固定 taxonomy 归因并追责模型、harness、任务或 grader，自底向上让编码代理写可复用 detector</td></tr><tr><th>筛选</th><td>detector 按 coverage、precision、adherence 评估，precision 重标定到 30% 失败率</td></tr><tr><th>主实验</th><td>4110 个 Nemotron 3.5 Super VL 失败尝试，31 种 good failure modes 对一次性基线 1 种</td></tr><tr><th>分布</th><td>answer convention overrides evidence 解释 BabyVision 26%、CharXiv 21%、ChartQA Pro 12%；CharXiv 11% 源于错误参考答案</td></tr><tr><th>边界</th><td>四个基准合并跑几何均值同为 0.75，baseline 覆盖 63% 高于 AutoFA 53%，但有四分之一标记与声称机制不符</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/nvidia/autofa" target="_blank" rel="noopener">https://huggingface.co/blog/nvidia/autofa</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Google DeepMind，CellGemma</td></tr><tr><th>公开节点</th><td>12 月 1 日 Google 博客发布，权重 google/cellgemma-e4b</td></tr><tr><th>规格</th><td>基于 Gemma 4 E4B，约为去年 27B 版本的六分之一，近 2 万个基因专用 token，单台工作站 GPU 可跑</td></tr><tr><th>数据</th><td>超过 5.64 亿细胞状态，覆盖小分子、细胞因子、CRISPR 与真实世界治疗四类干预</td></tr><tr><th>评测</th><td>比简单群体平均多抓近 50% 真实生物信号，32 项评测均超过群体平均</td></tr><tr><th>实验</th><td>CAR T 案例中筛 100 万次模拟、近 2 万基因与 1.5 万药物，GPNMB 候选药经活细胞荧光显微镜观察超过 48 小时</td></tr><tr><th>边界</th><td>未给 32 项完整分数表，确切参数量未披露，属实验室概念验证，预测要经实验确认</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="netflix-glownet" data-spy="netflix-glownet">
+</article><article class="story reveal" id="dr-tulu2" data-spy="dr-tulu2">
   <div class="story-meta">
     <span class="story-folio">03</span>
-    <span class="story-rubric">Netflix TechBlog</span>
+    <span class="story-rubric">AllenAI</span>
     
   </div>
-  <h3 class="story-title">八位 SDR 抬到十六位场景参考，GlowNet 进的是调色台</h3>
+  <h3 class="story-title">模拟搜索花十七美元，DR Tulu 2 把四B模型推到九项第一</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261201/03-netflix-glownet-01.webp" data-group="netflix-glownet" data-index="0" data-caption="③ 八位 SDR 抬到十六位场景参考，GlowNet 进的是调色台 — 圖版 1/2">
-              <img src="cards/20261201/03-netflix-glownet-01.webp" alt="八位 SDR 抬到十六位场景参考，GlowNet 进的是调色台" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/03-dr-tulu2-01.webp" data-group="dr-tulu2" data-index="0" data-caption="③ 模拟搜索花十七美元，DR Tulu 2 把四B模型推到九项第一 — 圖版 1/2">
+              <img src="cards/20261202/03-dr-tulu2-01.webp" alt="模拟搜索花十七美元，DR Tulu 2 把四B模型推到九项第一" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261201/03-netflix-glownet-02.webp" data-group="netflix-glownet" data-index="1" data-caption="③ 八位 SDR 抬到十六位场景参考，GlowNet 进的是调色台 — 圖版 2/2">
-              <img src="cards/20261201/03-netflix-glownet-02.webp" alt="八位 SDR 抬到十六位场景参考，GlowNet 进的是调色台" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/03-dr-tulu2-02.webp" data-group="dr-tulu2" data-index="1" data-caption="③ 模拟搜索花十七美元，DR Tulu 2 把四B模型推到九项第一 — 圖版 2/2">
+              <img src="cards/20261202/03-dr-tulu2-02.webp" alt="模拟搜索花十七美元，DR Tulu 2 把四B模型推到九项第一" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>Netflix 技术博客十一月三十日公开 GlowNet，把八位显示参考的 SDR 素材一步转成十六位场景参考的 ACES2065-1，另带去压缩伪影和到 4K 的超分。三个引擎分工明确，结构引擎不动颜色只修像素，场景引擎估光照与材质先验，颜色引擎用三维高斯混合扩动态范围和色域。最新一版支持正负三档曝光调整，目前在少量制作里试点，将进 Video Enhancement and Upscaler Tool。它救不回从没被记录的光子，调色完成后再用会放大已烘焙的伪影，任何要当最终画面的镜头仍需人工过一遍。</p></div>
+    <div class="post"><p>艾伦人工智能研究所十二月一日放出 DR Tulu 2，从 Qwen3.5-4B 直接做强化学习，不做教师蒸馏，用自建模拟搜索环境跑通用网页、科学和金融三阶段训练。训练里一次搜索 API 账单十七点五二美元，对照真实网页的四千五百四十八美元，等待从一百八十六秒压到零点八秒。四B模型在十项深度研究基准里九项领先，均分四十九点三，只比三百九十七B的 Qwen3.5 低零点九分，无搜索时均分只有七点九，说明赢在检索和读页，参数记忆贡献很小。许可证在博客里没有写清，得去模型卡核。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://huggingface.co/blog/allenai/dr-tulu2" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>netflixtechblog.com</small>
+              <small>huggingface.co</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#netflix-glownet">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#dr-tulu2">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-netflix-glownet">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-dr-tulu2">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-netflix-glownet">
+        <div class="dossier-panel" id="facts-dr-tulu2">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Netflix TechBlog，GlowNet</td></tr><tr><th>公开节点</th><td>11 月 30 日发布，第一版可追溯到 2024 年末，盲测在 EnergaCAMERIMAGE 2025</td></tr><tr><th>方法</th><td>结构引擎去压缩伪影、位深上采样与超分到 4K，场景引擎估光照材质先验，颜色引擎用 ACEScct 三维高斯混合扩动态范围与色域</td></tr><tr><th>输出</th><td>场景参考 ACES2065-1，可继续转 SDR 或 HDR，最新版本支持正负三档曝光调整</td></tr><tr><th>落地</th><td>在 Netflix media tools environment 少量制作中试点，后续进 Video Enhancement and Upscaler Tool</td></tr><tr><th>边界</th><td>无法恢复没被记录的光子，final grade 后再用会放大烘焙伪影，任何最终画面仍需人工审查，未给 PSNR 或盲测均分</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da" target="_blank" rel="noopener">https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>AllenAI，DR-Tulu2-4B</td></tr><tr><th>公开节点</th><td>12 月 1 日 Hugging Face 博客，权重、数据、代码与技术报告同放</td></tr><tr><th>训练</th><td>从 Qwen3.5-4B 直接做强化学习，不做教师蒸馏，DR-Anything 生成任务、评分与本地网页环境</td></tr><tr><th>成本</th><td>模拟搜索 API 账单 17.52 美元对真实网页 4548 美元，等待 0.8 秒对 186 秒，原 DR Tulu 单次训练约 5000 美元</td></tr><tr><th>评测</th><td>十项深度研究基准九项领先，均分 49.3，比 Qwen3.5-397B-A17B 的 50.2 低 0.9 分</td></tr><tr><th>检索依赖</th><td>无搜索时九项均分 7.9，有搜索 48.8，最多 150 次工具调用，128K 上下文</td></tr><tr><th>边界</th><td>博客未写明许可证，BrowseComp-Plus 落后 0.5 分，BM25 检索与模拟环境迁移需自己验</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/allenai/dr-tulu2" target="_blank" rel="noopener">https://huggingface.co/blog/allenai/dr-tulu2</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="ibm-docling-v2" data-spy="ibm-docling-v2">
+</article><article class="story reveal" id="caveling-2mini" data-spy="caveling-2mini">
   <div class="story-meta">
     <span class="story-folio">04</span>
-    <span class="story-rubric">IBM Granite Docling V2</span>
+    <span class="story-rubric">Caveman</span>
     
   </div>
-  <h3 class="story-title">二十亿版赢准确，五亿版跑十八页每秒</h3>
+  <h3 class="story-title">只动一百六十八个张量，Caveling 把思考砍掉四成三</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261201/04-ibm-docling-v2-01.webp" data-group="ibm-docling-v2" data-index="0" data-caption="④ 二十亿版赢准确，五亿版跑十八页每秒 — 圖版 1/2">
-              <img src="cards/20261201/04-ibm-docling-v2-01.webp" alt="二十亿版赢准确，五亿版跑十八页每秒" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/04-caveling-2mini-01.webp" data-group="caveling-2mini" data-index="0" data-caption="④ 只动一百六十八个张量，Caveling 把思考砍掉四成三 — 圖版 1/2">
+              <img src="cards/20261202/04-caveling-2mini-01.webp" alt="只动一百六十八个张量，Caveling 把思考砍掉四成三" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261201/04-ibm-docling-v2-02.webp" data-group="ibm-docling-v2" data-index="1" data-caption="④ 二十亿版赢准确，五亿版跑十八页每秒 — 圖版 2/2">
-              <img src="cards/20261201/04-ibm-docling-v2-02.webp" alt="二十亿版赢准确，五亿版跑十八页每秒" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/04-caveling-2mini-02.webp" data-group="caveling-2mini" data-index="1" data-caption="④ 只动一百六十八个张量，Caveling 把思考砍掉四成三 — 圖版 2/2">
+              <img src="cards/20261202/04-caveling-2mini-02.webp" alt="只动一百六十八个张量，Caveling 把思考砍掉四成三" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>IBM 十一月三十日放出 Granite Docling V2 两款开放权重模型，二 B 版在十个文档转换基准上准确率最高，五亿版单 GPU 每秒处理十八点四九页。两者都把页面直接转成 DocLang，保留标题、表格、公式和图片的类型、位置与阅读顺序，再交给 Docling 转 Markdown、HTML 或 JSON。博客没给逐项分数，也没说那台 GPU 的型号和批大小，二 B 的速度同样空缺，Flash 版只在 watsonx 里提供，是否开放权重没有交代。</p></div>
+    <div class="post"><p>团队十二月一日放出 Caveling-2-Mini，接着 Inkling-2-Mini 做后训练，只更新一千二百九十八个张量里的一百六十八个注意力投影，路由专家、视觉编码器和推测解码器都没碰。两步训练先做自蒸馏，再用五百三十四个经验证偏好对压长度，xhigh 档在九项任务上保持一百点五准确率，思考 token 少了四十三点一，估算完成时间快一点七一倍，low 档准确率降到九十五点六。Cave City 实战从三十三万 token 和四十一分钟降到十六万八千和十九点五分钟，但那是单任务单 seed，代理软件工程基准还没跑。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://caveman.so/news/introducing-caveling-2-mini" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>huggingface.co</small>
+              <small>caveman.so</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#ibm-docling-v2">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#caveling-2mini">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-ibm-docling-v2">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-caveling-2mini">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
           <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-ibm-docling-v2">
+        <div class="dossier-panel" id="facts-caveling-2mini">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>IBM Granite Docling V2</td></tr><tr><th>公开节点</th><td>11 月 30 日 Hugging Face 博客，技术报告 arXiv 2611.37727</td></tr><tr><th>模型</th><td>2B 与 500M 两款开放权重模型，Apache 2.0，Flash 变体只在 watsonx 相关产品提供</td></tr><tr><th>输出</th><td>DocLang 保留标题、段落、表格、公式、图片的类型、位置与阅读顺序，可转 Markdown、HTML、JSON</td></tr><tr><th>评测</th><td>十个文档转换基准，2B 准确率最高且页面布局最佳，500M 紧随其后，单 GPU 每秒 18.49 页</td></tr><tr><th>运行</th><td>Transformers、vLLM、MLX-VLM、Docling、Playground 与 Docling Benchmark Explorer</td></tr><tr><th>边界</th><td>未给逐项分数与基准名，18.49 页每秒未说 GPU 型号、批大小和页面复杂度，2B 速度未披露，Flash 权重是否开放未说明</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Caveman，Caveling-2-Mini</td></tr><tr><th>公开节点</th><td>12 月 1 日官网新闻，权重 caveman-so/caveling-2-mini，Apache-2.0</td></tr><tr><th>规格</th><td>Inkling-2-Mini 后训练，26B 总参数、3.4B 激活，24 层循环 MoE，1M 上下文，原生 NVFP4/MXFP8</td></tr><tr><th>改动</th><td>1298 个张量中只更新 168 个 BF16 注意力投影，路由专家、视觉编码器与推测解码器不动</td></tr><tr><th>方法</th><td>on-policy 自蒸馏加 reverse-KL 锚，再用 534 个已验证偏好对压长度</td></tr><tr><th>评测</th><td>xhigh 九项任务准确率保留 100.5%，思考 token 减 43.1%，low 档保留 95.6%；Cave City 从 336715 token 与 41.3 分钟降到 167655 与 19.5 分钟</td></tr><tr><th>边界</th><td>TTFA 加速按 token 比例估算，Cave City 是单任务单 seed，未跑 SWE-bench Verified 与 Terminal-Bench，无置信区间</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://caveman.so/news/introducing-caveling-2-mini" target="_blank" rel="noopener">https://caveman.so/news/introducing-caveling-2-mini</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="nvdriver-rust" data-spy="nvdriver-rust">
+</article><article class="story reveal" id="hf-oss-fall26" data-spy="hf-oss-fall26">
   <div class="story-meta">
     <span class="story-folio">05</span>
-    <span class="story-rubric">QuixiAI/nvdriver</span>
+    <span class="story-rubric">Hugging Face</span>
     
   </div>
-  <h3 class="story-title">Rust 重写的英伟达驱动，八卡 V100 先跑通</h3>
+  <h3 class="story-title">三百万模型与十分之一成本，科学任务还差五十点</h3>
   <div class="plate-wrap">
-    <div class="strip strip-2"><figure class="plate wide">
-            <a class="shot" href="cards/20261201/05-nvdriver-rust-01.webp" data-group="nvdriver-rust" data-index="0" data-caption="⑤ Rust 重写的英伟达驱动，八卡 V100 先跑通 — 圖版 1/2">
-              <img src="cards/20261201/05-nvdriver-rust-01.webp" alt="Rust 重写的英伟达驱动，八卡 V100 先跑通" loading="lazy" decoding="async">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261202/05-hf-oss-fall26-01.webp" data-group="hf-oss-fall26" data-index="0" data-caption="⑤ 三百万模型与十分之一成本，科学任务还差五十点 — 圖版 1/2">
+              <img src="cards/20261202/05-hf-oss-fall26-01.webp" alt="三百万模型与十分之一成本，科学任务还差五十点" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261201/05-nvdriver-rust-02.webp" data-group="nvdriver-rust" data-index="1" data-caption="⑤ Rust 重写的英伟达驱动，八卡 V100 先跑通 — 圖版 2/2">
-              <img src="cards/20261201/05-nvdriver-rust-02.webp" alt="Rust 重写的英伟达驱动，八卡 V100 先跑通" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261202/05-hf-oss-fall26-02.webp" data-group="hf-oss-fall26" data-index="1" data-caption="⑤ 三百万模型与十分之一成本，科学任务还差五十点 — 圖版 2/2">
+              <img src="cards/20261202/05-hf-oss-fall26-02.webp" alt="三百万模型与十分之一成本，科学任务还差五十点" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>一个叫 nvdriver 的仓库十一月三十日登上 Hacker News 首页，它用干净室实现的 no_std Rust 写出 Linux 内核模块 nvidia_rs.ko，目标是不改用户态就替下英伟达闭源内核驱动。README 称在八张 V100-SXM2-32GB 上跑通 PyTorch、NCCL 与 llama.cpp，CUDA 对齐检查七十七项全过，HBM2 的 STREAM Triad 从八百二十一点八五涨到一千零四十一点七二 GB 每秒。物理验证目前只覆盖 Volta 与 V100，更新架构多数停在离线验证，Jetson 这类 Tegra 芯片不在支持内，整体许可证也没写明。</p></div>
+    <div class="post"><p>Hugging Face 秋季开源报告十一月三十日上线，Hub 上已有超过三百万公开模型和一百五十万个 Spaces，今年十个月新增约两百万仓库。报告称领先开放模型在部分基准上离闭源前沿两到五个月，成本约十分之一，DeepSWE 上 GLM-5.3 每任务三点九九美元对 Fable 5 的十三点四一美元。缺口同样写在表里，科学指数最强开放权重三十二分对 Opus 5.5 的五十八分，终端科学基准十三比六十三，likes 与下载也受统计口径影响，不等于生产使用。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://github.com/QuixiAI/nvdriver" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>github.com</small>
+              <small>huggingface.co</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#nvdriver-rust">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#hf-oss-fall26">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-nvdriver-rust">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-hf-oss-fall26">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-nvdriver-rust">
+        <div class="dossier-panel" id="facts-hf-oss-fall26">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>QuixiAI/nvdriver，内核模块 nvidia_rs.ko</td></tr><tr><th>公开节点</th><td>11 月 30 日登上 Hacker News 首页，README 图片签名时间为 11 月 30 日 23:56 UTC，仓库无明确发布日期</td></tr><tr><th>目标</th><td>干净室实现的 no_std Rust Linux 内核驱动，drop-in 替代闭源内核模块，兼容未改动的 libcuda.so、nvidia-smi、PyTorch、NCCL</td></tr><tr><th>验证</th><td>Volta GV100 与 Tesla V100 物理验证，8×V100-SXM2-32GB 共 256 GiB，77/77 CUDA 对齐、73/73 UVM ioctl、899 个单元测试、10/10 ABI 审计</td></tr><tr><th>性能</th><td>V100 HBM2 STREAM Triad 821.85 到 1041.72 GB/s，提升 26.8%，llama.cpp pp512 提升 12.3%，默认解锁 1107 MHz</td></tr><tr><th>边界</th><td>物理验证只覆盖 Volta 与 V100，Maxwell 到 Rubin 多为离线验证，不支持 Tegra Jetson，1290 MHz 以上需额外 PMU，整体许可证未写明</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/QuixiAI/nvdriver" target="_blank" rel="noopener">https://github.com/QuixiAI/nvdriver</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Hugging Face，State of Open Source Fall 2026</td></tr><tr><th>公开节点</th><td>11 月 30 日博客发布，12 月 1 日进入讨论</td></tr><tr><th>规模</th><td>超过 300 万个公开模型、100 万个数据集、150 万个 Spaces，十个月新增约 200 万仓库</td></tr><tr><th>差距</th><td>领先开放模型在部分基准落后专有前沿 2 至 5 个月，成本约十分之一，DeepSWE 每任务 3.99 美元对 13.41 美元</td></tr><tr><th>科学缺口</th><td>Artificial Analysis v5 最强开放权重 32 分对 Opus 5.5 的 58 分，Terminal-Bench-Science 13% 对 63%</td></tr><tr><th>采用</th><td>agent 客户端约占 2026 年 9 月新增仓库七分之一，通过 agent 创建的 Spaces 从 4 月约 3000 增至 9 月 6500</td></tr><tr><th>边界</th><td>热度不等于能力，统计窗口不一致，部分基准用不同 harness，科学数据剔除少数批量上传</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener">https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
@@ -699,27 +699,27 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
             <article class="essay reveal" id="lect-01" data-spy="lect-01">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 01</span>
-    <span class="essay-stat">650 漢字 · 深度拆解</span>
+    <span class="essay-stat">623 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">让模型把统计编译成表，梯度只训上层一亿参数</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://weights-as-code.pages.dev/" target="_blank" rel="noopener">https://weights-as-code.pages.dev/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">Youngseong Kim 把预印本和代码同时公开，读完能拿走的是一条拆分线，哪些知识可以让语言模型写成代码，哪些还得留给梯度下降。他把一百零三M参数的 Transformer 接在七点九六 GiB 冻结稀疏表上，表里装的是程序从三百一十八亿 FineWeb-Edu token 编译出的统计，网络只用一百亿 token 训练。</p><p>表的接口做成十八个通道，最近一到五个 token 的 n-gram、带间隔的 skip-gram、同义词簇、概念关联、显式规则和当前文档各占一格到四格。每个通道只吐下一 token 候选和分数，上层网络学着按位置决定信谁。表在第四层后通过 Engram block 接进来，输出再跟 logits 门控融合，整个表在训练中一格都不动。</p><p>效果账要连着看。同样参数量的基线困惑度是五十二点一一，带表模型降到四十六点四一，按缩放律折算约等于把网络放大一半。十个零样本任务均值从五十四点八七抬到五十六点一一，涨幅集中奖励常见词和事件关联的题上。表保留四分之一、二分之一、四分之三时困惑度都在掉，作者没看到饱和，可这只是在同一批 FineWeb-Edu 上做的实验，换语料还要重测。</p><p>更有意思的是知识更新。直接把事实写进表只有四点八的成功率，微调会把困惑度炸到一千四百九十，LoRA 合入后更是到七十一万。作者改用表外的编辑层，记下主体 token、键隐藏状态和答案 token，主体要在最近六十四个 token 内原样出现，隐藏状态余弦相似度得过零点九三，命中后把答案 logit 抬到当前最高值之上一点五。一万条 WikiBigEdit 连续编辑后，原问题回答率九十九点九，改写问题九十七点四，无关问题保持九十八点二，每条十二毫秒。</p><p>边界也得摆出来。七点九六 GiB 的表占了存储字节九成七以上，训练效率的账要靠存储和推理读取来付。上层仍有一百零三M参数靠梯度训了一百亿 token，完全无训练的说法不成立。编辑层对原样主体和阈值依赖很重，Persona 类问题掉到八十九点九，多跳与时间冲突没有覆盖。单卡 T4 的十二毫秒也只说明这条路径可行，换更大网络和更长上下文还需要重做。</p></div>
+  <h3 class="essay-title">不换模型改配置，多跳任务从十九走到五十二</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra" target="_blank" rel="noopener">https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">IBM Research 把 VAKRA 评测写成一份改配置的账，读完能拿走的是先缩小工具面、再锁住步骤、最后管住答案格式的顺序。他们没有换模型，全程用 GPT-OSS-120B，跟同一模型下的 LangGraph ReAct agent 比，多跳任务从十九分走到五十二点八，工具选择从十二到六十七点九。</p><p>问题先从工具目录开始。VAKRA 的 API 目录里名称和 schema 相似的工具挤在一起，模型会选错或编参数。CUGA 加了一层可配置 shortlister，先按 embedding 或混合策略把候选压到一百二十八个，再让模型挑。作者把这一项估到约三成增益，代码合在 PR 六百六十四里，VAKRA 专用部分仍留在单独 adapter，核心不沾任务逻辑。</p><p>第二处是执行顺序。code-first 会在看到任何中间结果前写完整条脚本，于是一个国家记录被整段塞给下一个工具，而任务要的只是 United States of America。CUGA 换成原生函数调用，一次只调一个工具，看到结果再决定下一步，配置项是 function_calling 加 one_tool_per_step。作者估这一项贡献约四成五，PR 编号七百七十七。</p><p>第三处最容易被当成格式问题。答案有时找到了正确数据却格式不对，或者中途失败后什么都没留下，judge 无从打分。CUGA 加了最终答案流水线，规定只输出值、做确定性清理、失败时也要给可评分答案，配置项写在 final_answer 里，对应 PR 七百零七。作者把这一项估到约两成，剩下百分之五是零碎改动。</p><p>这套顺序能搬走的前提是任务能拆成独立步骤。独立查询适合 code-first，能把多次调用并进一段脚本；多跳任务靠中间结果，函数调用更稳。VAKRA 第四类还带着策略约束，任何绕过白名单的调用都会被规则判失败，工具面收窄之后还得把策略写进配置，光靠模型自觉不够。</p><p>边界要连着看。四个能力都超过同模型 ReAct，但 GPT-5.5 加 ReAct 在前三类仍是五十点三、七十二点二和五十四点七，harness 缩小差距没有消除差距。所有分数来自单次运行，judge 也是同模型零温度，三项配置的增益比例是估计值，作者没有单独隔离测试。第四类三十三点四虽然反超，绝对分仍然低，问题远没解决。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>最值得看的是编辑层对照表，一万条编辑里编辑层、微调、规则写表和 LoRA 四行并存，原问题、改写、无关问题和困惑度都在同一页。</p>
+          <p>最值得看的是配置表，execution_mode、step_discipline、shortlister 三个开关对应 PR 七百七十七、六百六十四和七百零七，照着改自己的 harness 就能复现实验顺序。</p>
         </aside>
   
 </article><article class="essay reveal" id="lect-02" data-spy="lect-02">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 02</span>
-    <span class="essay-stat">610 漢字 · 深度拆解</span>
+    <span class="essay-stat">647 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">同一个模型换 harness，行为能差出一整套产品</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses" target="_blank" rel="noopener">https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">Maarten Grootendorst 把五个开源 agent 的 harness 拆到代码层，读完能拿走的是一套取舍顺序，名单排在第二位。TinyAgent 的循环不到二十行 Python，Pi 在一百八十四k token 时压缩上下文并保留最近二十k 原样，OpenCode 把会话放进 SQLite，Hermes 加记忆和技能，OpenClaw 再接三十多个聊天通道和半小时心跳。模型没换，权限、状态、工具和通道都换了。</p><p>压缩和委派其实在抢同一件事。Pi 的 compaction 在上下文接近上限时总结旧历史，最近二十k 保持原样，可大仓库里找一个函数会耗掉几千 token，这时 OpenCode 把 read、grep、glob 交给子代理更省，那份探索用完自己的上下文只回摘要，搜索过程直接丢掉。Hermes 的并行探索更细，一个盯单个文件。</p><p>工具粒度比想象中更能改变行为。Pi 默认只给 read、write、edit、bash 四个工具，edit 可以改单行，pytest.log 只回最后两千行加路径，完整日志留在本地。OpenCode 再往前一步，让模型写一小段脚本串起多个工具调用，一次执行一起看结果。这类脚本依赖模型能稳定写对工具顺序，弱模型会把编排写成一长串报错。Plan Mode 更轻，循环一点没动，只禁止编辑 plan.md 以外的文件，靠可行动空间收窄逼出规划。</p><p>会话和记忆决定了 agent 能跨多久。Pi 把每轮写进 JSONL，用 id 和 parent 连出分支，关掉终端就停。OpenCode 在前面放 HTTP 服务并用 opencode.db 存状态，终端关了还能从 Web 接上。Hermes 把环境知识和用户偏好拆成 MEMORY.md 与 USER.md，OpenClaw 用 BM25 加向量检索，三十天衰减加 MMR，晚上再跑轻、深、REM 三阶段整理。编码 agent 用 AGENTS.md 常常够，常驻助手才需要这套。</p><p>技能层把复用做成可检查的数据。Hermes 有五十多个技能和工具，平时只加载 YAML 头，需要时再展开正文，会话里工具调用超过十次才叫 review agent 判断要不要沉淀。作者把 Voyager 的成长型技能库和 Reflexion 的自我反思接在一起，目标是下次把十几次调用压到三次。边界也在这里，OpenClaw 的三十多个通道、半小时心跳和私聊群聊隔离适合常驻助手，放到最小编码 harness 上就是多余重量。</p><p>收口时看 TinyAgent 到 OpenClaw 的演进顺序，每一层只加一类能力，能照着挑到自己需要的那一层为止。</p></div>
+  <h3 class="essay-title">五分钟和三十分钟之间，藏着一份缓存账单</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener">https://www.requesty.ai/blog/claude-5-minute-prompt-cache</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">Requesty 把三十天 coding agent 流量按缓存命中率拆开，读完能拿走的是一条排班规则，暂停超过五分钟，Claude 的提示缓存就重写，GPT 的三十分钟窗口还能接着读。实验窗口从十月二十四日到十一月二十二日，只取 token 和账单计数器，不读 prompt 文本，覆盖 Claude Code、OpenCode、Codex、Pi 与 Kilo。</p><p>悬崖画得很清楚。Anthropic API 上四到五分钟仍命中九成八，五点一刻到五点半只剩百分之六点五；Vertex 从九十二点二掉到五点零；Azure 上 GPT 到二十七至二十九分钟还有九十五点八，三十一到三十三分钟降到一点九。冷写按一点二五倍输入计价，热读只有零点零五倍，两者差二十五倍，所以一次错过窗口的代价被放大。</p><p>账单跟着停顿走。五到三十分钟的暂停在 Opus 5.5 上中位提示二十万七千 token，中位损失一点零六美元，每次暂停期望成本零点八六美元；Sonnet 5.5 约十四万 token，期望零点二八美元；GPT-6.1 Sol 同样十四万 token，期望只有零点零零八美元。文章按每月八十次这类暂停估算，Claude 用户多付的部分主要来自这里。</p><p>修法分三类。keep-alive 用 max_tokens 为零的请求在四点半左右重发请求体，实测能保住十三点五分钟，但 harness 要留存最后一个请求体约三十分钟，开发者离开终端后那些 ping 纯属浪费，回放里四成三到五成二的会话单看 ping 就亏。冷切成一小时缓存需要先吃一次 miss，初始切法还读到零 token。全量一小时缓存净省只有百分之一到十，却有八成七到八成九的会话付更多钱。</p><p>心跳密度要按会话长度定。固定 ping 在短会话上白白花请求，adaptive keep-alive 先看会话长度再决定，回放里整体 coding spend 能降百分之八到九，但长会话单独看仍亏。harness 还要在 1 小时 marker 之前放 5 分钟 marker，顺序反了会收到 HTTP 400，warm 缓存中途升级也读到零 token。</p><p>别把这套结论当服务商承诺。采样只覆盖 coding agent，换别的负载要重测；Bedrock 有四次未文档化例外，五分钟前缀十二分钟后还活着；Anthropic 与 Vertex 从请求开始计时，慢推理会吃掉窗口，这类 turn 占当前输入开销的百分之零点一九。文章还假设每次超时都按冷写重建，回放高估了 Claude 的失效率，实测二十三比模拟二十七点五。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>原文对各框架版本号与代码位置的标注，读的时候可以直接跳到 Pi 的 agent-loop.ts 与 OpenCode 的 plan mode 实现。</p>
+          <p>收口再看那张 TTL 悬崖曲线，五分钟与三十分钟两列并排，能直接决定自己的 agent 该在哪个间隔上安排心跳。</p>
         </aside>
   
 </article>
@@ -730,21 +730,21 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
 
 <footer class="foot">
-  <p><strong>EveryNews.</strong> · Issue No.022 · 每日 AI 讀報雜誌</p>
+  <p><strong>EveryNews.</strong> · Issue No.023 · 每日 AI 讀報雜誌</p>
   <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
 </footer>
 
 <button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
 <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
   <div class="mobile-sheet">
-    <div class="sheet-head"><strong>本期目錄 · Issue No.022</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    <div class="sheet-head"><strong>本期目錄 · Issue No.023</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#anthropic-lattices" data-toc="anthropic-lattices"><span class="toc-no">01</span><span>四篇格密码论文上线，两方都把实际影响划到零</span></a></li><li><a class="toc-link" href="#nvidia-autofa" data-toc="nvidia-autofa"><span class="toc-no">02</span><span>四千条失败拆出三十一种机制，AutoFA 把评分器也拉进账</span></a></li><li><a class="toc-link" href="#netflix-glownet" data-toc="netflix-glownet"><span class="toc-no">03</span><span>八位 SDR 抬到十六位场景参考，GlowNet 进的是调色台</span></a></li><li><a class="toc-link" href="#ibm-docling-v2" data-toc="ibm-docling-v2"><span class="toc-no">04</span><span>二十亿版赢准确，五亿版跑十八页每秒</span></a></li><li><a class="toc-link" href="#nvdriver-rust" data-toc="nvdriver-rust"><span class="toc-no">05</span><span>Rust 重写的英伟达驱动，八卡 V100 先跑通</span></a></li>
+    <li><a class="toc-link" href="#amazon-ergo" data-toc="amazon-ergo"><span class="toc-no">01</span><span>输入一美元每百万 token，Ergo 把一点一万亿参数放进开放权重</span></a></li><li><a class="toc-link" href="#cellgemma" data-toc="cellgemma"><span class="toc-no">02</span><span>五点六四亿细胞状态，CellGemma 把信号多抓五成</span></a></li><li><a class="toc-link" href="#dr-tulu2" data-toc="dr-tulu2"><span class="toc-no">03</span><span>模拟搜索花十七美元，DR Tulu 2 把四B模型推到九项第一</span></a></li><li><a class="toc-link" href="#caveling-2mini" data-toc="caveling-2mini"><span class="toc-no">04</span><span>只动一百六十八个张量，Caveling 把思考砍掉四成三</span></a></li><li><a class="toc-link" href="#hf-oss-fall26" data-toc="hf-oss-fall26"><span class="toc-no">05</span><span>三百万模型与十分之一成本，科学任务还差五十点</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>让模型把统计编译成表，梯度只训上层一亿参数</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>同一个模型换 harness，行为能差出一整套产品</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>不换模型改配置，多跳任务从十九走到五十二</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>五分钟和三十分钟之间，藏着一份缓存账单</span></a></li>
          </ul>
 
   </div>
@@ -917,7 +917,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
     var list = window.EVERYNEWS_ISSUES || [];
     var pager = document.getElementById('issue-pager');
     if (!pager || !list.length) return;
-    var curFile = '20261201.html';
+    var curFile = '20261202.html';
     var idx = list.findIndex(function(x){ return x.file === curFile; });
     if (idx === -1) idx = 0;
     var prevIssue = list[idx + 1];

@@ -1,0 +1,39 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "About Amazon · 12-01",
+  "date": "2026.12.02",
+  "noImageReason": "已跑 grab.sh 查 About Amazon 发布页，唯一候选是 AWS Continuum 推荐位缩略图，正文没有信息图。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "OPEN WEIGHTS · 開放權重",
+      "headline": ["一点一万亿", "只激活五百五十亿"],
+      "accentLine": 1,
+      "sub": "Amazon Ergo 把 MoE 权重免费开放，Bedrock 按每百万 token 计价。",
+      "num": "1.1T",
+      "unit": "总参数",
+      "numLabel": "每 token 激活 55B",
+      "rows": [
+        { "k": "输入", "v": "1 美元", "d": "缓存输入 0.03 美元" },
+        { "k": "输出", "v": "3 美元", "d": "标准 400+ token/s" },
+        { "k": "Turbo", "v": "2200 token/s", "d": "Trainium3SR 限量预览" }
+      ],
+      "note": "1M 上下文，最大输出 128K，Turbo 价格尚未公布。"
+    },
+    {
+      "type": "versus",
+      "kicker": "SWE TASK · 軟體任務",
+      "headline": ["十四点三分钟", "一点四一美元"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "Ergo", "price": "14.3 min / $1.41", "width": 100, "tone": "fill" },
+        { "label": "Kimi K3.1 Pro", "price": "21.7 min / $1.58", "width": 66, "tone": "muted" }
+      ],
+      "rows": [
+        { "k": "DeepSWE", "v": "74.2 pass@1" },
+        { "k": "长程任务", "v": "20.5 pass@1" }
+      ],
+      "note": "七项编码基准在美系开放权重模型里第一，科学基准仍低。"
+    }
+  ]
+}

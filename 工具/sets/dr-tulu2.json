@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "AllenAI on HF · 12-01",
+  "date": "2026.12.02",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，十一张候选都被判为推荐位缩略图，正文没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "SIMULATED SEARCH · 模擬搜索",
+      "headline": ["十七点五二美元", "对四千五百四十八"],
+      "accentLine": 1,
+      "sub": "DR Tulu 2 用本地网页环境替代真实搜索 API。",
+      "rows": [
+        { "k": "搜索账单", "v": "$17.52", "d": "真实网页为 $4,548", "on": true },
+        { "k": "等待", "v": "0.8 秒", "d": "真实网页为 186 秒" },
+        { "k": "成绩", "v": "9/10", "d": "十项基准均分 49.3" }
+      ],
+      "note": "无搜索时九项均分只有 7.9，许可证在博客里没写清。"
+    },
+    {
+      "type": "columns",
+      "kicker": "THREE STAGES · 三階段",
+      "headline": ["网页起步", "金融收尾"],
+      "accentLine": 1,
+      "sub": "从 Qwen3.5-4B 直接强化学习，不做教师蒸馏。",
+      "cols2": [
+        { "k": "训练顺序", "items": ["General Web", "Science", "Finance"] },
+        { "k": "留下的边界", "items": ["BM25 检索偏弱", "最多 150 次工具调用", "BrowseComp-Plus 落后 0.5 分"] }
+      ],
+      "note": "128K 上下文，权重、数据、代码与技术报告都已放出。"
+    }
+  ]
+}

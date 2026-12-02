@@ -1,0 +1,31 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Hugging Face · 11-30",
+  "date": "2026.12.02",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，三十六张候选全部是推荐位缩略图，正文没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "STATE OF OPEN SOURCE · 開源生態",
+      "headline": ["三百万模型", "十分之一成本"],
+      "accentLine": 1,
+      "sub": "2026 秋季盘点，开放权重在部分基准落后专有前沿两到五个月。",
+      "hero": { "num": "3M", "unit": "公开模型", "lines": ["100 万数据集", "150 万 Spaces"] },
+      "chips": ["科学基准 13% 对 63%", "agent 占新增仓库约七分之一"],
+      "note": "热度与能力要分开看，统计窗口并不一致。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "ADOPTION GAP · 採用落差",
+      "headline": ["采用在涨", "口径要分开"],
+      "accentLine": 1,
+      "sub": "报告同时列出价格、采用与能力缺口。",
+      "cells": [
+        { "n": "3.99", "l": "美元每任务", "d": "GLM-5.3 对 Fable 5 的 13.41" },
+        { "n": "6500", "l": "agent Spaces", "d": "9 月数字，4 月约 3000" },
+        { "n": "13%", "l": "终端科学", "d": "闭源前沿为 63%" }
+      ],
+      "verdict": "likes 与下载不等于生产使用，基准 harness 不同也别直接比。"
+    }
+  ]
+}

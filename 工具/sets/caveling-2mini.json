@@ -1,0 +1,28 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Caveman · 12-01",
+  "date": "2026.12.02",
+  "noImageReason": "已跑 grab.sh 查 Caveman 新闻页，唯一候选是推荐位缩略图，正文没有信息图。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "ATTENTION-ONLY TUNING · 注意力微調",
+      "kickerTop": "Caveman · 12-01",
+      "lines": ["只动一百六十八张量", "思考少[[四成三]]"],
+      "by": "Inkling-2-Mini 后训练，Apache-2.0"
+    },
+    {
+      "type": "specs",
+      "kicker": "WHAT MOVED · 改了什麼",
+      "headline": ["注意力在动", "专家没碰"],
+      "accentLine": 1,
+      "sub": "1298 个张量里只更新 168 个 BF16 注意力投影。",
+      "cells": [
+        { "k": "方法", "t": "自蒸馏", "d": "反向 KL 锚加 534 个已验证偏好对" },
+        { "k": "成绩", "t": "100.5%", "d": "xhigh 九项准确率保留，思考 token 减 43.1%" },
+        { "k": "边界", "t": "未跑代理", "d": "TTFA 是估算，Cave City 只是单任务单 seed" }
+      ],
+      "verdict": "low 档准确率降到 95.6%，难题建议留在 xhigh。"
+    }
+  ]
+}

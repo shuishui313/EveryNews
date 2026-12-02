@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google DeepMind · 12-01",
+  "date": "2026.12.02",
+  "noImageReason": "已跑 grab.sh 查 Google 博客，正文唯一图是 CellGemma 标题插画，没有数据或流程图，不能当信息图用。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "CELL MODEL · 細胞模型",
+      "headline": ["五点六四亿细胞", "一条模型"],
+      "accentLine": 1,
+      "sub": "CellGemma 预测细胞对药物与基因扰动的表达变化。",
+      "hero": { "num": "564", "unit": "M 细胞状态" },
+      "chips": ["近 2 万基因 token", "单卡工作站", "Apache 2.0"]
+    },
+    {
+      "type": "steps",
+      "kicker": "SCREEN TO BENCH · 篩選到驗證",
+      "headline": ["虚拟筛选", "活细胞验证"],
+      "accentLine": 1,
+      "sub": "模型给的是相对群体均值的治疗特异变化。",
+      "steps": [
+        { "n": "01", "t": "读入基线", "d": "患者肿瘤、免疫细胞或细胞系", "g": "输入" },
+        { "n": "02", "t": "四类扰动", "d": "小分子、细胞因子、CRISPR 与真实治疗", "g": "干预" },
+        { "n": "03", "t": "实验复核", "d": "GPNMB 候选药配合 CAR T 清除肿瘤", "g": "验证" }
+      ],
+      "note": "32 项评测都超过群体均值，完整分数表未给。"
+    }
+  ]
+}
