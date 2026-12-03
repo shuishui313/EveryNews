@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "AllenAI on HF · 12-02",
+  "date": "2026.12.03",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，七张候选都是推荐位缩略图，正文没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "VISUAL WEB AGENT · 視覺網頁代理",
+      "headline": ["三万四千条轨迹", "七十五点三"],
+      "accentLine": 1,
+      "sub": "MolmoWeb 2 用监督微调加强化学习训练网页代理。",
+      "num": "75.3",
+      "unit": "Online-Mind2Web",
+      "numLabel": "27B 强化学习后分数",
+      "rows": [
+        { "k": "监督微调", "v": "64.8", "d": "同一基准的起点" },
+        { "k": "拒绝率", "v": "61.9 → 95.5", "d": "4K 条一步式拒绝样例" },
+        { "k": "训练效率", "v": "约 3 倍", "d": "异步 RL 每步耗时" }
+      ],
+      "note": "模型从 4B 到 27B，许可证在博客里没写。"
+    },
+    {
+      "type": "columns",
+      "kicker": "RECIPE & GAP · 配方與缺口",
+      "headline": ["轨迹与裁判", "网站会变"],
+      "accentLine": 1,
+      "sub": "权重、数据、代码、评测工具与技术报告一起放出。",
+      "cols2": [
+        { "k": "已公开", "items": ["MolmoWebMix 2 约 3.4 万条轨迹", "整段浏览一次评判", "Odysseys 完美完成 46.0"] },
+        { "k": "未交代", "items": ["具体许可证", "硬件与上下文要求", "真实网站变动后的复现性"] }
+      ],
+      "note": "拒绝能力在 RL 后仍保持 95.5，安全与任务完成要分开看。"
+    }
+  ]
+}

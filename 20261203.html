@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EveryNews · Issue No.024 (2026-12-03)</title>
+<meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
+<script>
+(function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root{
+  --paper:#F6F3EC;
+  --paper-elev:#FCFBF8;
+  --paper-feature:#EFEBE1;
+  --ink:#141318;
+  --ink2:#3F3B4D;
+  --mute:#787287;
+  --line:rgba(20,19,24,.12);
+  --line-strong:#141318;
+  --accent:#3B28CC;
+  --accent-soft:rgba(59,40,204,.07);
+  --stamp:#C84B31;
+  --shadow:0 8px 24px rgba(20,19,24,.05),0 1px 3px rgba(20,19,24,.04);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang TC","PingFang SC","Noto Sans TC","Hiragino Sans GB","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="dark"]{
+  --paper:#0F0F13;
+  --paper-elev:#17171F;
+  --paper-feature:#1C1B26;
+  --ink:#EFECE4;
+  --ink2:#B8B3C7;
+  --mute:#857F96;
+  --line:rgba(255,255,255,.11);
+  --line-strong:#E2DDD2;
+  --accent:#9688FF;
+  --accent-soft:rgba(150,136,255,.12);
+  --stamp:#E06348;
+  --shadow:0 14px 34px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-variant-numeric:tabular-nums;line-height:1.82;font-size:16px;
+  -webkit-font-smoothing:antialiased;line-break:strict;
+  transition:background-color .3s var(--ease),color .3s var(--ease);
+}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button{cursor:pointer}
+
+/* 顶部阅读进度条 */
+.progress-rail{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:100;background:transparent}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--accent));transition:width .1s linear}
+
+/* 唯一合并的单层毛玻璃杂志顶栏（整合期次切换、归档入口、进度与日夜开关） */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1260px;margin:0 auto;padding:9px clamp(18px,4vw,52px);
+  display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mini-brand{font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.topbar-sep{color:var(--line);user-select:none}
+.issue-switcher{display:inline-flex;align-items:center;gap:8px}
+.issue-switcher select{
+  font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink);cursor:pointer;
+}
+.issue-switcher select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.archive-link{font-size:12.5px;font-weight:600;color:var(--accent);padding:3px 6px}
+.archive-link:hover{text-decoration:underline}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.issue-nav-hint{font-family:var(--mono);font-size:11px;color:var(--mute);display:none}
+@media(min-width:900px){.issue-nav-hint{display:inline}}
+.read-pct{font-family:var(--mono);font-size:11.5px;color:var(--mute);min-width:36px;text-align:right}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink2);
+  font-size:12px;font-weight:600;transition:border-color .2s,transform .2s var(--ease);
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-dot{width:7px;height:7px;border-radius:50%;background:var(--stamp)}
+
+/* 瑞士现代杂志报头 Masthead */
+.masthead{max-width:1260px;margin:0 auto;padding:clamp(28px,4.2vw,52px) clamp(18px,4vw,52px) 0}
+.masthead-meta{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;
+}
+.stamp-pill{display:inline-flex;align-items:center;gap:8px;color:var(--stamp);font-weight:700}
+.stamp-pill::before{content:"";width:7px;height:7px;border-radius:1.5px;background:var(--stamp)}
+.masthead-hero{
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;
+  padding:clamp(24px,3.6vw,42px) 0 clamp(24px,3.2vw,36px);
+  border-bottom:2px solid var(--line-strong);
+}
+.journal-name{
+  font-size:clamp(42px,6.8vw,82px);font-weight:900;
+  line-height:.95;letter-spacing:-.045em;margin:0;
+}
+.journal-name span{color:var(--accent)}
+.journal-sub{
+  margin:14px 0 0;font-size:clamp(15px,1.4vw,17.5px);color:var(--ink2);max-width:52ch;line-height:1.68;
+}
+.issue-box{
+  text-align:right;border-left:1px solid var(--line);padding-left:28px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+}
+.issue-box .ib-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--stamp);font-weight:700}
+.issue-box .ib-date{font-size:clamp(26px,2.8vw,34px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.stat{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin:4px 0 0}
+
+.jump-compat{display:none}
+
+/* 双栏瑞士网格：左侧吸附目录 + 右侧主内容区 */
+.mag-shell{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 80px;
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4.5vw,60px);align-items:start;
+}
+.toc-rail{
+  position:sticky;top:64px;padding:32px 22px 24px 0;
+  border-right:1px solid var(--line);
+}
+.toc-head{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+  text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;
+}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline;
+  padding:7px 10px;border-radius:5px;font-size:13px;line-height:1.45;color:var(--ink2);
+  border-left:2px solid transparent;transition:all .2s var(--ease);
+}
+.toc-link:hover{background:var(--accent-soft);color:var(--ink)}
+.toc-link.is-active{
+  background:var(--accent-soft);color:var(--ink);font-weight:700;
+  border-left-color:var(--stamp);transform:translateX(2px);
+}
+.toc-no{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.toc-link.is-active .toc-no{color:var(--stamp);font-weight:700}
+.toc-sec-label{
+  margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+}
+.toc-kbd{
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;color:var(--mute);line-height:1.6;
+}
+.toc-kbd kbd{
+  padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--paper-elev);font-size:10px;
+}
+
+/* 新闻条目版面 */
+.mag-main{min-width:0}
+.story{padding:clamp(34px,4.2vw,52px) 0;border-bottom:1px solid var(--line)}
+.story.is-lead{padding-top:clamp(28px,3.4vw,42px)}
+.story-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.story-folio{
+  font-size:24px;font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.04em;
+}
+.story-rubric{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);background:var(--paper-elev);
+}
+.lead-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;font-weight:700;
+  padding:3px 9px;border-radius:4px;background:var(--stamp);color:#FAF8F4;
+}
+.story-title{
+  font-size:clamp(22px,2.8vw,32px);font-weight:800;
+  line-height:1.28;letter-spacing:-.025em;margin:0 0 22px;color:var(--ink);
+}
+.story.is-lead .story-title{font-size:clamp(25px,3.2vw,36px)}
+
+/* 图版阵列：统一左对齐与满宽瑞士网格，与正文、档案卡、分割线右边缘严丝合缝对齐 */
+.plate-wrap{margin:0 0 24px;width:100%}
+.strip{display:grid;gap:clamp(12px,1.8vw,20px);width:100%}
+.strip-1{grid-template-columns:minmax(0,1fr);max-width:480px}
+.strip-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plate{margin:0;display:flex;flex-direction:column;gap:7px}
+.plate.wide{grid-column:span 2}
+.strip-1 .plate.wide{grid-column:span 1;max-width:680px}
+.shot{
+  position:relative;display:block;border-radius:6px;overflow:hidden;
+  border:1px solid var(--line);background:var(--paper-elev);box-shadow:var(--shadow);
+  cursor:zoom-in;transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .22s;
+}
+.shot:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 36px rgba(20,19,24,.11)}
+.shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .45s var(--ease),filter .3s}
+html[data-theme="dark"] .shot img{filter:brightness(.93) contrast(1.02)}
+html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
+.plate.wide .shot img{aspect-ratio:16/9;object-fit:contain}
+.shot:hover img{transform:scale(1.015)}
+.zoom-pill{
+  position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:99px;
+  background:rgba(20,19,24,.78);color:#FAF8F4;font-size:11px;font-family:var(--mono);
+  opacity:0;transform:translateY(4px);transition:all .22s var(--ease);pointer-events:none;
+}
+.shot:hover .zoom-pill{opacity:1;transform:translateY(0)}
+.plate figcaption{
+  display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.08em;color:var(--mute);padding:0 2px;
+}
+
+/* 正文与按钮区：100% 撑满主阅读栏，消除右侧参差留白 */
+.story-body{width:100%}
+.post p{margin:0 0 1em;font-size:16.5px;line-height:1.9;color:var(--ink);text-align:justify}
+.story-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.src-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:6px;
+  border:1px solid var(--line);background:var(--paper-elev);font-size:13px;font-weight:600;
+  transition:all .22s var(--ease);
+}
+.src-btn small{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+.src-btn i{font-style:normal;color:var(--accent);transition:transform .22s var(--ease)}
+.src-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.src-btn:hover i{transform:translate(2px,-2px)}
+.share-btn{
+  padding:7px 12px;border-radius:6px;border:1px solid transparent;background:transparent;
+  color:var(--mute);font-size:12.5px;transition:all .2s;
+}
+.share-btn:hover{border-color:var(--line);background:var(--paper-elev);color:var(--ink)}
+
+/* 手风琴核验档案卡 */
+.dossier{margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);overflow:hidden}
+.dossier-btn{
+  width:100%;display:flex;align-items:center;gap:10px;padding:10px 15px;
+  background:transparent;border:none;color:var(--ink2);text-align:left;transition:background .2s;
+}
+.dossier-btn:hover{background:var(--accent-soft)}
+.dossier-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em}
+.dossier-label i{width:6px;height:6px;border-radius:1px;background:var(--accent);display:inline-block}
+.dossier-count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.dossier-icon{
+  width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:15px;color:var(--accent);transition:transform .28s var(--ease);
+}
+.dossier[data-open="true"] .dossier-icon{transform:rotate(45deg)}
+.dossier-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.dossier[data-open="true"] .dossier-panel{grid-template-rows:1fr}
+.dossier-inner{overflow:hidden}
+.dossier-inner table{width:100%;border-collapse:collapse;border-top:1px solid var(--line);font-size:13.5px}
+.dossier-inner th{
+  text-align:left;vertical-align:top;white-space:nowrap;color:var(--mute);
+  font-family:var(--mono);font-weight:600;padding:8px 18px 8px 15px;width:1%;
+}
+.dossier-inner td{padding:8px 15px 8px 0;border-bottom:1px solid var(--line);color:var(--ink2);overflow-wrap:anywhere}
+.dossier-inner tr:last-child td{border-bottom:none}
+.inline-url{color:var(--accent);word-break:break-all}
+.inline-url:hover{text-decoration:underline}
+
+/* 深度专栏 Feature Well（东方现代编辑感：顶线规格栏 + 首段导语竖线提亮） */
+.feature-well{
+  margin-top:52px;padding:clamp(28px,4vw,48px);border-radius:8px;
+  background:var(--paper-feature);border-top:2px solid var(--line-strong);
+}
+.feature-header{
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;
+  padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.feature-header h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0;letter-spacing:-.025em}
+.feature-header span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--stamp);font-weight:700}
+.essay{padding:34px 0;border-bottom:1px solid var(--line)}
+.essay:last-child{border-bottom:none;padding-bottom:4px}
+.essay-kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.essay-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;font-weight:700;
+  padding:3px 8px;background:var(--ink);color:var(--paper);border-radius:3px;
+}
+.essay-stat{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.essay-title{
+  font-size:clamp(21px,2.5vw,28px);font-weight:800;
+  margin:0 0 20px;line-height:1.3;letter-spacing:-.02em;
+}
+.essay-brief{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  margin:0 0 26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.brief-cell{display:flex;flex-direction:column;gap:5px}
+.brief-cell .bk{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--stamp);font-weight:700}
+.brief-cell .bv{font-size:13px;line-height:1.58;color:var(--ink2);overflow-wrap:anywhere}
+.essay-prose{width:100%}
+.essay-prose p{margin:0 0 1.12em;font-size:16.5px;line-height:1.92;color:var(--ink);text-align:justify}
+.essay-prose p.essay-lead{
+  font-size:17.2px;font-weight:500;padding-left:16px;
+  border-left:3px solid var(--accent);color:var(--ink);
+}
+.editor-note{
+  margin:22px 0 16px;padding:14px 18px;border-left:3px solid var(--stamp);
+  background:var(--paper-elev);border-radius:0 6px 6px 0;width:100%;
+}
+.editor-note .en-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--stamp);font-weight:700;margin-bottom:5px}
+.editor-note p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink2)}
+
+/* 前后期翻页与页脚 */
+.issue-pager{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 36px;
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.pager-card{
+  padding:18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);
+  display:flex;flex-direction:column;gap:4px;transition:all .22s var(--ease);
+}
+.pager-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager-card.next{text-align:right}
+.pager-card small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.pager-card strong{font-size:17px;font-weight:700}
+
+.foot{
+  max-width:1260px;margin:0 auto;padding:26px clamp(18px,4vw,52px) 60px;
+  border-top:2px solid var(--line-strong);color:var(--mute);font-size:13px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.foot p{margin:0}
+
+/* 移动端悬浮目录抽屉 */
+.fab-toc{
+  display:none;position:fixed;right:18px;bottom:20px;z-index:85;
+  padding:10px 16px;border-radius:99px;border:1px solid var(--line);
+  background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;
+  box-shadow:0 10px 26px rgba(0,0,0,.22);
+}
+.mobile-drawer{
+  position:fixed;inset:0;z-index:95;background:rgba(12,11,16,.58);
+  backdrop-filter:blur(4px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;
+  transition:opacity .26s var(--ease);
+}
+.mobile-drawer.is-open{opacity:1;pointer-events:auto}
+.mobile-sheet{
+  width:100%;max-height:76vh;overflow-y:auto;background:var(--paper-elev);
+  border-radius:16px 16px 0 0;padding:20px 20px 30px;
+  transform:translateY(100%);transition:transform .3s var(--ease);
+}
+.mobile-drawer.is-open .mobile-sheet{transform:translateY(0)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sheet-head strong{font-size:16px;font-weight:800}
+.sheet-close{border:none;background:transparent;color:var(--mute);font-size:22px;line-height:1}
+
+/* 灯箱 */
+.lightbox{
+  position:fixed;inset:0;background:rgba(12,11,18,.92);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:110;padding:24px;opacity:0;pointer-events:none;transition:opacity .24s var(--ease);
+}
+.lightbox.is-open{opacity:1;pointer-events:auto}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;max-width:92vw;max-height:82vh}
+.lb-stage img{max-width:92vw;max-height:82vh;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .28s var(--ease)}
+.lightbox.is-open .lb-stage img{transform:scale(1)}
+.lb-nav{
+  position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;
+  font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.lb-nav:hover{background:rgba(255,255,255,.2)}
+.lb-prev{left:20px}
+.lb-next{right:20px}
+.lb-close{
+  position:fixed;top:18px;right:22px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:20px;
+}
+.lb-bar{margin-top:14px;color:rgba(255,255,255,.82);font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-align:center}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;
+  background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:99px;
+  font-size:13px;font-weight:600;z-index:120;pointer-events:none;transition:all .26s var(--ease);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:1024px){
+  .mag-shell{grid-template-columns:1fr}
+  .toc-rail{display:none}
+  .fab-toc{display:inline-flex;align-items:center;gap:6px}
+}
+@media (max-width:760px){
+  .masthead-hero{grid-template-columns:1fr;gap:16px}
+  .issue-box{text-align:left;border-left:none;border-top:1px solid var(--line);padding:14px 0 0}
+  .strip-2,.strip-3,.essay-brief{grid-template-columns:1fr}
+  .plate.wide{grid-column:span 1}
+  .issue-pager{grid-template-columns:1fr}
+  .pager-card.next{text-align:left}
+  .lb-nav{bottom:18px;top:auto;transform:none}
+  .lb-prev{left:28%}
+  .lb-next{right:28%}
+}
+</style>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+<header class="topbar issue-nav" data-current="20261203.html">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a href="index.html" class="mini-brand">EveryNews.</a>
+      <span class="topbar-sep">/</span>
+      <div class="issue-switcher">
+        <select id="issue-select" aria-label="切換期次"><option value="20261203.html" selected>No.024 · 2026-12-03</option><option value="archive.html">往期刊物架</option></select>
+        <a href="archive.html" class="archive-link">往期刊物架 →</a>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="issue-nav-hint" id="issue-nav-hint"></span>
+      <span class="read-pct" id="read-pct">0%</span>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換紙本與夜讀模式">
+        <span class="theme-dot"></span><span id="theme-label">夜讀</span>
+      </button>
+    </div>
+  </div>
+</header>
+<script src="issues.js"></script>
+
+<section class="masthead">
+  <div class="masthead-meta">
+    <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
+    <span>THU · 03 DEC 2026 · 約 5 分鐘讀完</span>
+  </div>
+  <div class="masthead-hero">
+    <div>
+      <h1 class="journal-name">EveryNews<span>.</span></h1>
+      <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
+    </div>
+    <div class="issue-box">
+      <span class="ib-kicker">ISSUE NO. 024 · 週四</span>
+      <div class="ib-date">2026-12-03</div>
+      <p class="stat">5 篇快訊 · 10 張圖版 · 2 篇專欄</p>
+    </div>
+  </div>
+</section>
+
+<nav class="jump jump-compat" aria-hidden="true"><a href="#openai-dots">① dots 扩到 Plus 与 Business，动钱前仍要逐笔批准</a><a href="#molmoweb2">② 三万四千条轨迹，把网页代理推到七十五点三</a><a href="#eva-multilingual">③ 二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点</a><a href="#amber-eye">④ 一千三百八十万局自对局，Amber Eye 把胜率堆到九成</a><a href="#voice-code-bench">⑤ WER 同为百分之十，实体匹配却差八点五个点</a></nav>
+
+<div class="mag-shell">
+  <aside class="toc-rail" aria-label="本期目錄">
+    <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#openai-dots" data-toc="openai-dots"><span class="toc-no">01</span><span>dots 扩到 Plus 与 Business，动钱前仍要逐笔批准</span></a></li><li><a class="toc-link" href="#molmoweb2" data-toc="molmoweb2"><span class="toc-no">02</span><span>三万四千条轨迹，把网页代理推到七十五点三</span></a></li><li><a class="toc-link" href="#eva-multilingual" data-toc="eva-multilingual"><span class="toc-no">03</span><span>二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点</span></a></li><li><a class="toc-link" href="#amber-eye" data-toc="amber-eye"><span class="toc-no">04</span><span>一千三百八十万局自对局，Amber Eye 把胜率堆到九成</span></a></li><li><a class="toc-link" href="#voice-code-bench" data-toc="voice-code-bench"><span class="toc-no">05</span><span>WER 同为百分之十，实体匹配却差八点五个点</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>让代理写代码，先把证明写进包里</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>代理提算法，Lean 来盖章</span></a></li>
+         </ul>
+
+    <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
+  </aside>
+
+  <main class="mag-main">
+    <section class="dispatches">
+      <article class="story reveal is-lead" id="openai-dots" data-spy="openai-dots">
+  <div class="story-meta">
+    <span class="story-folio">01</span>
+    <span class="story-rubric">OpenAI</span>
+    <span class="lead-badge">COVER STORY · 本期頭條</span>
+  </div>
+  <h3 class="story-title">dots 扩到 Plus 与 Business，动钱前仍要逐笔批准</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261203/01-openai-dots-01.webp" data-group="openai-dots" data-index="0" data-caption="① dots 扩到 Plus 与 Business，动钱前仍要逐笔批准 — 圖版 1/2">
+              <img src="cards/20261203/01-openai-dots-01.webp" alt="dots 扩到 Plus 与 Business，动钱前仍要逐笔批准" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261203/01-openai-dots-02.webp" data-group="openai-dots" data-index="1" data-caption="① dots 扩到 Plus 与 Business，动钱前仍要逐笔批准 — 圖版 2/2">
+              <img src="cards/20261203/01-openai-dots-02.webp" alt="dots 扩到 Plus 与 Business，动钱前仍要逐笔批准" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>主动助理 dots 十二月二日扩到 ChatGPT Plus、Pro、Business Standard 与 Business Premium，并在欧洲经济区、英国和瑞士上线，Enterprise 工作区默认启用，免费试用开到明年一月十三日。它能在 ChatGPT 与 Slack 里接着做任务，也能通过 CarPlay 呼叫，符合条件的 Pro 用户还能用 iMessage 或 RCS 发短信。报销、退款、登录与购买都要逐笔批准，Wallet 目前只给美国境内的 Plus 与 Pro 用户，dot 启动的 Codex 与 Work 线程仍按原套餐另算额度。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>openai.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#openai-dots">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-openai-dots">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-openai-dots">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>OpenAI，ChatGPT 主动助理 dots</td></tr><tr><th>公开节点</th><td>12 月 2 日产品更新，9 月首次推出</td></tr><tr><th>范围</th><td>Plus、Pro、Business Standard、Business Premium，新增 EEA、英国、瑞士，Enterprise 默认启用</td></tr><tr><th>入口</th><td>ChatGPT、Slack、CarPlay 呼叫，符合条件的 Pro 可用 iMessage 与 RCS</td></tr><tr><th>权限</th><td>退款、价格匹配、登录、发邮件、购买都要用户批准，Wallet 只给美国境内 Plus 与 Pro</td></tr><tr><th>额度</th><td>dots 是临时扩展额度，dot 启动的 Codex 与 Work 线程仍计原套餐</td></tr><tr><th>时间</th><td>Enterprise 免费试用期到 2027 年 1 月 13 日，1 月 14 日起计费</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank" rel="noopener">https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="molmoweb2" data-spy="molmoweb2">
+  <div class="story-meta">
+    <span class="story-folio">02</span>
+    <span class="story-rubric">AllenAI</span>
+    
+  </div>
+  <h3 class="story-title">三万四千条轨迹，把网页代理推到七十五点三</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261203/02-molmoweb2-01.webp" data-group="molmoweb2" data-index="0" data-caption="② 三万四千条轨迹，把网页代理推到七十五点三 — 圖版 1/2">
+              <img src="cards/20261203/02-molmoweb2-01.webp" alt="三万四千条轨迹，把网页代理推到七十五点三" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261203/02-molmoweb2-02.webp" data-group="molmoweb2" data-index="1" data-caption="② 三万四千条轨迹，把网页代理推到七十五点三 — 圖版 2/2">
+              <img src="cards/20261203/02-molmoweb2-02.webp" alt="三万四千条轨迹，把网页代理推到七十五点三" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>艾伦人工智能研究所十二月二日发布 MolmoWeb 2，基于 Qwen3.5 做两阶段监督微调再上强化学习，模型从四B到二十七B，权重、数据、代码与评测工具一起开放。数据集约三万四千条浏览轨迹，其中加了四千条一步式拒绝样例，WebTailBench-Refusals 的拒绝率从六十一点九升到九十五点五，RL 后没掉。二十七B 版在 Online-Mind2Web 上从六十四点八涨到七十五点三，异步 RL 让每步快约三倍，许可证在博客里没写。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>huggingface.co</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#molmoweb2">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-molmoweb2">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-molmoweb2">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>AllenAI，MolmoWeb 2</td></tr><tr><th>公开节点</th><td>12 月 2 日 Hugging Face 博客，权重、数据、代码、评测工具与技术报告同放</td></tr><tr><th>规格</th><td>基于 Qwen3.5，三档尺寸从 4B 到 27B</td></tr><tr><th>训练</th><td>两阶段 SFT 后上强化学习，MolmoWebMix 2 约 3.4 万条浏览轨迹，外加 4K 条一步式拒绝样例</td></tr><tr><th>成绩</th><td>Online-Mind2Web 27B 从 64.8 升到 75.3，Odysseys 完美完成从 37.8 升到 46.0，WebVoyager 94.2</td></tr><tr><th>拒绝率</th><td>WebTailBench-Refusals 从 61.9 到 95.5，RL 后仍为 95.5</td></tr><tr><th>效率</th><td>异步 RL 每步约快 3 倍，裁判按整段浏览过程一次评估</td></tr><tr><th>边界</th><td>博客未写许可证，真实网站会变，评测裁判不同会影响分数</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener">https://huggingface.co/blog/allenai/molmoweb2</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="eva-multilingual" data-spy="eva-multilingual">
+  <div class="story-meta">
+    <span class="story-folio">03</span>
+    <span class="story-rubric">ServiceNow-AI</span>
+    
+  </div>
+  <h3 class="story-title">二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261203/03-eva-multilingual-01.webp" data-group="eva-multilingual" data-index="0" data-caption="③ 二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点 — 圖版 1/2">
+              <img src="cards/20261203/03-eva-multilingual-01.webp" alt="二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261203/03-eva-multilingual-02.webp" data-group="eva-multilingual" data-index="1" data-caption="③ 二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点 — 圖版 2/2">
+              <img src="cards/20261203/03-eva-multilingual-02.webp" alt="二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>ServiceNow 十二月二日把 EVA-Bench 扩到九种语言，保留原有二百一十三个企业场景，测了六套语音代理。所有系统非英语都低于英语，准确率平均掉十七分，体验平均掉十一分，日韩最难，日语准确率平均低三十五分。英语榜首的 Cartesia 到日语从零点八六掉到零点三二，另一套系统韩语体验只低四点二分，它却低六十一点二分。九语全过的场景没人超过十二，场景从英语本地化而来，合成语音也盖不住真实口音。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>huggingface.co</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#eva-multilingual">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-eva-multilingual">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-eva-multilingual">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>ServiceNow-AI，EVA-Bench 多语言扩展</td></tr><tr><th>公开节点</th><td>12 月 2 日 Hugging Face 博客</td></tr><tr><th>覆盖</th><td>9 种语言 × 213 个企业场景，6 套语音代理，3 个企业域</td></tr><tr><th>总体</th><td>EVA-A 准确率平均比英语低 17 分，EVA-X 体验平均低 11 分，384 对差距中 153 对显著为负</td></tr><tr><th>语言</th><td>日语准确率平均低 35 分、韩语 26 分，德语只低 6 分</td></tr><tr><th>排名</th><td>Cartesia 英语准确率 0.86 到日语 0.32，韩语体验从 0.96 到 0.35，另一套系统只低 4.2 分</td></tr><tr><th>一致性</th><td>九语全过的场景，准确率没有系统超过 12%</td></tr><tr><th>边界</th><td>场景由英语本地化，合成语音缺真实口音与噪声，英语每场景 3 次而其他语言 1 次</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual" target="_blank" rel="noopener">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="amber-eye" data-spy="amber-eye">
+  <div class="story-meta">
+    <span class="story-folio">04</span>
+    <span class="story-rubric">8e9f</span>
+    
+  </div>
+  <h3 class="story-title">一千三百八十万局自对局，Amber Eye 把胜率堆到九成</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261203/04-amber-eye-01.webp" data-group="amber-eye" data-index="0" data-caption="④ 一千三百八十万局自对局，Amber Eye 把胜率堆到九成 — 圖版 1/2">
+              <img src="cards/20261203/04-amber-eye-01.webp" alt="一千三百八十万局自对局，Amber Eye 把胜率堆到九成" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261203/04-amber-eye-02.webp" data-group="amber-eye" data-index="1" data-caption="④ 一千三百八十万局自对局，Amber Eye 把胜率堆到九成 — 圖版 2/2">
+              <img src="cards/20261203/04-amber-eye-02.webp" alt="一千三百八十万局自对局，Amber Eye 把胜率堆到九成" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>一个叫 Amber Eye 的工程十二月二日登上 Hacker News 首页，用 AlphaZero 式自我博弈从零学《杀戮尖塔》Ironclad A20H，总训练约一个月、一千三百八十万局，样本一百局赢九十局，最高连胜十九局。它每步给二十六万两千个局面做搜索，一局要三十到六十分钟，作者自评人类高手胜率只有三到四成，而它的微操常掉无谓血量、浪费药水。模拟器复刻的是理想规则，真实游戏里的若干 bug 没照搬，只训了一个角色，后期搜索预算翻四倍才换一个点。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://8e9f.github.io/amber_eye/" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>8e9f.github.io</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#amber-eye">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-amber-eye">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-amber-eye">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>8e9f，Amber Eye</td></tr><tr><th>公开节点</th><td>12 月 2 日登上 Hacker News 首页，项目页无日期</td></tr><tr><th>方法</th><td>AlphaZero 式自我博弈，Transformer 统一编码战斗内外状态，Gumbel AlphaZero 搜索</td></tr><tr><th>训练</th><td>约 1 个月、1380 万局，网络从 0.44M 到 5.4M 参数，自对局胜率 55% 到 85%</td></tr><tr><th>评测</th><td>样本 100 局赢 90 局，最高连胜 19 局，每步 262k 局面，单局 30 至 60 分钟</td></tr><tr><th>对照</th><td>作者自评高水平人类 Ironclad A20H 胜率约 30% 至 40%，引擎微操常掉血浪费药水</td></tr><tr><th>边界</th><td>只训 Ironclad A20H，模拟器未复刻若干游戏 bug，后期搜索预算翻四倍只换一个点</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://8e9f.github.io/amber_eye/" target="_blank" rel="noopener">https://8e9f.github.io/amber_eye/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="voice-code-bench" data-spy="voice-code-bench">
+  <div class="story-meta">
+    <span class="story-folio">05</span>
+    <span class="story-rubric">Voice Code Bench</span>
+    
+  </div>
+  <h3 class="story-title">WER 同为百分之十，实体匹配却差八点五个点</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261203/05-voice-code-bench-01.webp" data-group="voice-code-bench" data-index="0" data-caption="⑤ WER 同为百分之十，实体匹配却差八点五个点 — 圖版 1/2">
+              <img src="cards/20261203/05-voice-code-bench-01.webp" alt="WER 同为百分之十，实体匹配却差八点五个点" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261203/05-voice-code-bench-02.webp" data-group="voice-code-bench" data-index="1" data-caption="⑤ WER 同为百分之十，实体匹配却差八点五个点 — 圖版 2/2">
+              <img src="cards/20261203/05-voice-code-bench-02.webp" alt="WER 同为百分之十，实体匹配却差八点五个点" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>语音识别榜十二月二日多了一列关键实体指标，Voice Code Bench 用三百条人工录制的工作场景音频和一千四百八十二个标注值，专测命令行参数、文件路径和电话号码这些错一个就坏事的片段。Whisper large-v3 与 Parakeet TDT 0.6B v3 的 WER 都在百分之十左右，Entity Match 却是八十七点三一对七十八点八一，差八点五个点。裁判用固定的 Qwen3.8-27B，数据只有英语短音频，精确值允许不同写法只要能还原。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://huggingface.co/blog/voice-code-bench" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>huggingface.co</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#voice-code-bench">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-voice-code-bench">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-voice-code-bench">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>Voice Code Bench，加入 Open ASR Leaderboard</td></tr><tr><th>公开节点</th><td>12 月 2 日 Hugging Face 博客</td></tr><tr><th>数据</th><td>300 条人工录制的英语工作场景音频，1482 个标注实体，覆盖命令行参数、路径、电话号码</td></tr><tr><th>WER</th><td>Whisper large-v3 约 10%，Parakeet TDT 0.6B v3 约 10%</td></tr><tr><th>Entity Match</th><td>Whisper 87.31%，Parakeet 78.81%，相差 8.5 个百分点</td></tr><tr><th>裁判</th><td>固定 Qwen3.8-27B 开放权重检查点，榜单与 WER 并列展示新指标</td></tr><tr><th>边界</th><td>只有英语短音频，精确值允许不同写法只要能从转写恢复，未给音频时长与说话人分布</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/voice-code-bench" target="_blank" rel="noopener">https://huggingface.co/blog/voice-code-bench</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article>
+    </section>
+
+    <section class="feature-well reveal">
+            <div class="feature-header">
+              <h2>深度專欄 · Feature Essays</h2>
+              <span>DEEP DIVES · 每日兩篇</span>
+            </div>
+            <article class="essay reveal" id="lect-01" data-spy="lect-01">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 01</span>
+    <span class="essay-stat">610 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">让代理写代码，先把证明写进包里</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://github.com/finiteloop/truss" target="_blank" rel="noopener">https://github.com/finiteloop/truss</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">Bret Taylor 把 Truss 放到 GitHub 时说得很直白，这是给代理写软件用的语言原型，人类负责验证，编辑交给代理。读完能拿走的是一条设计线索，当代码主要由代理生成，语言重心会从打字速度挪到证明成本。仓库现在只有八个提交，许可证 Apache-2.0，别把它当成可用工具链。</p><p>基本单位是 contract。它把数据结构、函数与行为证明写在一起，返回值、可访问内存、可改状态、终止性和副作用都要声明。provider 负责实现契约，同一个 Map 可以挂 HashMap 与 SortedMap，每个 provider 都得交出 package.proof。客户端基于契约生成证明，绑定具体 provider 时只验那份证据，省掉重跑整套推理。</p><p>验证串成三段。provider 证明自己合契约，编译器证明代码变换保持可观察行为，链接规则再证明换实现后保证还成立。语法层用 requires 与 ensures 写前后条件，terminates 管终止，effects 声明读写范围，old、snapshot 与 update 描述状态变化。算力花在写证明上，换的是长期可验证性，这一点和人类手写代码的取舍相反。</p><p>这套账能落地的前提是代理肯在生成时多花 token。作者把 Rust 的编译期内存安全看作一小步，Truss 想把形式化验证推到内存之外，覆盖副作用、终止性和状态不变式。对一次性脚本这么干很亏，对长期运行的服务才有回本机会。语言本身不帮你写对契约，contract 设计差，provider 证明再厚也守不住。</p><p>拿它跟已有工具比更清楚。Rust 把内存安全前移到编译期，Truss 想把同一套证明摊到行为、副作用和终止性，代价是包作者要先写 provider 证明。传统语言把验证压到测试和运行期，这个项目把验证压到生成期，代理多花的 token 能不能换回少返工，得按服务寿命算。</p><p>边界写得也很明白。README 自称原型，没有正式 Release，也没有发布时间。star 五百八十、fork 四十、提交八个，社区规模还很小。用起来要理解 proof、依赖锁定和 provider 绑定，客户端验证省下的时间是从包作者那边挪来的。编译器与链接规则的正确性自己也要被证明，这条链上任何一环松了，端到端保证就断。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>收口看它的命令表，lock、fetch、proof、check、build、run、test、format、verify 九组能力排得很齐，照着这条顺序就能判断一个代理语言原型该先做哪层。</p>
+        </aside>
+  
+</article><article class="essay reveal" id="lect-02" data-spy="lect-02">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 02</span>
+    <span class="essay-stat">649 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">代理提算法，Lean 来盖章</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" target="_blank" rel="noopener">https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">DeepMind 与 Google Quantum AI 把一组代理团队放进量子算法搜索里，再用 Lean 定理证明器当闸门。读完能拿走的是一条可复用的分工线，代理负责提出改进，形式化验证负责判死活，人类只定问题和监督。论文十一月二十三日挂出，代码与验证库都开源，十二月初又回到首页讨论。</p><p>流程并不玄。研究人员给出若干优化问题，每个问题派独立代理团队找电路改进，想法先过 Lean，证明通过才进共享笔记本。各队每四小时开一次虚拟会议，交换、辩论、比较，计算成本一点点往下走。量子电路太贵，经典机和现有小量子处理器都验不了，数学证明成了唯一能信的验收单。</p><p>结果按应用列得很具体。惯性约束聚变相关计算成本降十一点八倍，错误纠正量子比特从五千六百五十降到四千三百三十八。常见光敏分子模拟降八倍，细胞色素 P450 酶提升二点五倍，内存需求从四百八十一降到三百三十三。基础模块里，某个 Grover 实现快二点五七倍，arcsin 算术例程快二百九十倍。</p><p>分工的边界比数字更值得抄。代理有自由提出方案，却没有权力把未验证的想法塞进下一轮；共享笔记本只收 Lean 通过的条目，等于给群体搜索加了硬性质量门。人类没有退场，问题规格、领域知识和方向把关仍在人手里。开源库把问题规格和已验证解一起放出，别人可以接着在同一个底座上搜。</p><p>搜索的节奏也值得抄。各队先各自跑，不共享半成品；四小时一次会议只交换已经过 Lean 的想法，避免一个错误前提被多队同时放大。共享笔记本相当于只进不出的证据库，后面的人接着搜时不必重验旧结论，也不会被未证明的漂亮思路带偏。</p><p>别把倍数读成硬件可用。文章自己写明，改进后的电路仍超出早期容错量子计算机的资源，不能在近期硬件上跑。结果靠数学证明，不等于工程部署；增益集中在特定实现，不能外推到所有 Grover 或所有分子模拟。Lean 保证的是定义下的正确性，规格写错它一样放行。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>收尾看那张开源清单，Lean 框架、问题规格和验证解都在同一个仓库，想复现就先拿最小问题跑通证明链，再谈让代理接管搜索。</p>
+        </aside>
+  
+</article>
+          </section>
+  </main>
+</div>
+
+<nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
+
+<footer class="foot">
+  <p><strong>EveryNews.</strong> · Issue No.024 · 每日 AI 讀報雜誌</p>
+  <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
+</footer>
+
+<button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-sheet">
+    <div class="sheet-head"><strong>本期目錄 · Issue No.024</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#openai-dots" data-toc="openai-dots"><span class="toc-no">01</span><span>dots 扩到 Plus 与 Business，动钱前仍要逐笔批准</span></a></li><li><a class="toc-link" href="#molmoweb2" data-toc="molmoweb2"><span class="toc-no">02</span><span>三万四千条轨迹，把网页代理推到七十五点三</span></a></li><li><a class="toc-link" href="#eva-multilingual" data-toc="eva-multilingual"><span class="toc-no">03</span><span>二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点</span></a></li><li><a class="toc-link" href="#amber-eye" data-toc="amber-eye"><span class="toc-no">04</span><span>一千三百八十万局自对局，Amber Eye 把胜率堆到九成</span></a></li><li><a class="toc-link" href="#voice-code-bench" data-toc="voice-code-bench"><span class="toc-no">05</span><span>WER 同为百分之十，实体匹配却差八点五个点</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>让代理写代码，先把证明写进包里</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>代理提算法，Lean 来盖章</span></a></li>
+         </ul>
+
+  </div>
+</div>
+
+<div class="lightbox" id="lb" aria-hidden="true">
+  <button type="button" class="lb-close" id="lb-close" aria-label="關閉">×</button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一張">‹</button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一張">›</button>
+  <div class="lb-bar" id="lb-cap"></div>
+</div>
+
+<div class="toast" id="toast">已複製連結</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var tBtn = document.getElementById('theme-toggle');
+  var tLab = document.getElementById('theme-label');
+  function toggleTheme(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('everynews-theme', next); } catch(e){}
+    syncThemeLabel();
+  }
+  function syncThemeLabel(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (tLab) tLab.textContent = dark ? '紙本' : '夜讀';
+  }
+  syncThemeLabel();
+  if (tBtn) tBtn.addEventListener('click', toggleTheme);
+
+  var pBar = document.getElementById('progress-bar');
+  var pTxt = document.getElementById('read-pct');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / h) * 100))) : 0;
+    if (pBar) pBar.style.width = pct + '%';
+    if (pTxt) pTxt.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reveals = document.querySelectorAll('.reveal');
+  var spyTargets = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+  var activeSpyIdx = 0;
+
+  if ('IntersectionObserver' in window) {
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          revObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el){ revObs.observe(el); });
+
+    var tocLinks = document.querySelectorAll('[data-toc]');
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = en.target.getAttribute('data-spy');
+          var found = spyTargets.indexOf(en.target);
+          if (found !== -1) activeSpyIdx = found;
+          tocLinks.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('data-toc') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px' });
+    spyTargets.forEach(function(el){ spyObs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  document.querySelectorAll('.dossier-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.dossier');
+      var open = box.getAttribute('data-open') === 'true';
+      box.setAttribute('data-open', open ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-on'); }, 1800);
+  }
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var hash = btn.getAttribute('data-copy') || '';
+      var url = location.origin + location.pathname + hash;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ showToast('已複製本節連結'); });
+      } else {
+        location.hash = hash;
+        showToast('已定位至本節');
+      }
+    });
+  });
+
+  var drawer = document.getElementById('mobile-drawer');
+  var fab = document.getElementById('fab-toc');
+  var sClose = document.getElementById('sheet-close');
+  function closeDrawer(){ if (drawer) drawer.classList.remove('is-open'); }
+  if (fab && drawer) fab.addEventListener('click', function(){ drawer.classList.add('is-open'); });
+  if (sClose) sClose.addEventListener('click', closeDrawer);
+  if (drawer) {
+    drawer.addEventListener('click', function(e){
+      if (e.target === drawer || e.target.closest('[data-toc]')) closeDrawer();
+    });
+  }
+
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lbClose = document.getElementById('lb-close');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var curIdx = -1;
+
+  function openAt(idx){
+    if (!shots.length || idx < 0 || idx >= shots.length) return;
+    curIdx = idx;
+    var a = shots[curIdx];
+    lbImg.src = a.getAttribute('href') || a.querySelector('img').src;
+    lbCap.textContent = (a.getAttribute('data-caption') || '') + '  ·  全刊圖版 ' + (curIdx + 1) + ' / ' + shots.length;
+    lb.classList.add('is-open');
+    lbPrev.style.display = shots.length > 1 ? '' : 'none';
+    lbNext.style.display = shots.length > 1 ? '' : 'none';
+  }
+  function closeLb(){ lb.classList.remove('is-open'); curIdx = -1; }
+  shots.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); openAt(i); });
+  });
+  if (lbPrev) lbPrev.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx - 1 + shots.length) % shots.length); });
+  if (lbNext) lbNext.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx + 1) % shots.length); });
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  if (lb) lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) || '';
+    if (lb && lb.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') openAt((curIdx - 1 + shots.length) % shots.length);
+      if (e.key === 'ArrowRight') openAt((curIdx + 1) % shots.length);
+      return;
+    }
+    if (/INPUT|SELECT|TEXTAREA/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 't' || e.key === 'T') { toggleTheme(); showToast(root.getAttribute('data-theme') === 'dark' ? '已切換至夜讀模式' : '已切換至紙本模式'); }
+    if ((e.key === 'j' || e.key === 'J') && spyTargets.length) {
+      activeSpyIdx = Math.min(spyTargets.length - 1, activeSpyIdx + 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if ((e.key === 'k' || e.key === 'K') && spyTargets.length) {
+      activeSpyIdx = Math.max(0, activeSpyIdx - 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', function(){
+    var list = window.EVERYNEWS_ISSUES || [];
+    var pager = document.getElementById('issue-pager');
+    if (!pager || !list.length) return;
+    var curFile = '20261203.html';
+    var idx = list.findIndex(function(x){ return x.file === curFile; });
+    if (idx === -1) idx = 0;
+    var prevIssue = list[idx + 1];
+    var nextIssue = idx > 0 ? list[idx - 1] : null;
+    var html = '';
+    if (prevIssue) {
+      html += '<a class="pager-card prev" href="' + prevIssue.file + '"><small>← PREVIOUS ISSUE · 上一刊</small><strong>' + prevIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card prev" href="archive.html"><small>BACK ISSUES · 往期刊物架</small><strong>查看全部歷史期次</strong></a>';
+    }
+    if (nextIssue) {
+      html += '<a class="pager-card next" href="' + nextIssue.file + '"><small>NEXT ISSUE · 下一刊 →</small><strong>' + nextIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card next" href="archive.html"><small>ALL ISSUES · 共 ' + list.length + ' 期 →</small><strong>進入往期刊物架篩選</strong></a>';
+    }
+    pager.innerHTML = html;
+  });
+})();
+</script>
+</body>
+</html>

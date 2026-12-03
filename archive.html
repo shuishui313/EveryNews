@@ -99,7 +99,7 @@ footer{border-top:4px double var(--line-strong);padding:26px 0 56px;color:var(--
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="back" href="index.html">← 回到今日最新一刊（Issue No.023）</a>
+    <a class="back" href="index.html">← 回到今日最新一刊（Issue No.024）</a>
     <button type="button" class="theme-btn" id="theme-toggle">切換夜讀 / 紙本</button>
   </div>
 
@@ -110,17 +110,17 @@ footer{border-top:4px double var(--line-strong);padding:26px 0 56px;color:var(--
       <p class="lede">每天更新一期。可切換雜誌封面牆與編年索引表，或直接搜尋任意議題。</p>
     </div>
     <div class="count-box">
-      <b>23</b>
-      <span>ISSUES PUBLISHED · 2026-11-03 — 2026-12-02</span>
+      <b>24</b>
+      <span>ISSUES PUBLISHED · 2026-11-03 — 2026-12-03</span>
     </div>
   </header>
 
   <section class="toolbar">
     <label>ISSUE · 期次
-      <select id="date"><option value="">全部刊期</option><option value="2026-12-02">No.023 · 2026-12-02</option><option value="2026-12-01">No.022 · 2026-12-01</option><option value="2026-11-30">No.021 · 2026-11-30</option><option value="2026-11-29">No.020 · 2026-11-29</option><option value="2026-11-28">No.019 · 2026-11-28</option><option value="2026-11-27">No.018 · 2026-11-27</option><option value="2026-11-26">No.017 · 2026-11-26</option><option value="2026-11-25">No.016 · 2026-11-25</option><option value="2026-11-24">No.015 · 2026-11-24</option><option value="2026-11-23">No.014 · 2026-11-23</option><option value="2026-11-22">No.013 · 2026-11-22</option><option value="2026-11-21">No.012 · 2026-11-21</option><option value="2026-11-19">No.011 · 2026-11-19</option><option value="2026-11-18">No.010 · 2026-11-18</option><option value="2026-11-17">No.009 · 2026-11-17</option><option value="2026-11-16">No.008 · 2026-11-16</option><option value="2026-11-09">No.007 · 2026-11-09</option><option value="2026-11-08">No.006 · 2026-11-08</option><option value="2026-11-07">No.005 · 2026-11-07</option><option value="2026-11-06">No.004 · 2026-11-06</option><option value="2026-11-05">No.003 · 2026-11-05</option><option value="2026-11-04">No.002 · 2026-11-04</option><option value="2026-11-03">No.001 · 2026-11-03</option></select>
+      <select id="date"><option value="">全部刊期</option><option value="2026-12-03">No.024 · 2026-12-03</option><option value="2026-12-02">No.023 · 2026-12-02</option><option value="2026-12-01">No.022 · 2026-12-01</option><option value="2026-11-30">No.021 · 2026-11-30</option><option value="2026-11-29">No.020 · 2026-11-29</option><option value="2026-11-28">No.019 · 2026-11-28</option><option value="2026-11-27">No.018 · 2026-11-27</option><option value="2026-11-26">No.017 · 2026-11-26</option><option value="2026-11-25">No.016 · 2026-11-25</option><option value="2026-11-24">No.015 · 2026-11-24</option><option value="2026-11-23">No.014 · 2026-11-23</option><option value="2026-11-22">No.013 · 2026-11-22</option><option value="2026-11-21">No.012 · 2026-11-21</option><option value="2026-11-19">No.011 · 2026-11-19</option><option value="2026-11-18">No.010 · 2026-11-18</option><option value="2026-11-17">No.009 · 2026-11-17</option><option value="2026-11-16">No.008 · 2026-11-16</option><option value="2026-11-09">No.007 · 2026-11-09</option><option value="2026-11-08">No.006 · 2026-11-08</option><option value="2026-11-07">No.005 · 2026-11-07</option><option value="2026-11-06">No.004 · 2026-11-06</option><option value="2026-11-05">No.003 · 2026-11-05</option><option value="2026-11-04">No.002 · 2026-11-04</option><option value="2026-11-03">No.001 · 2026-11-03</option></select>
     </label>
     <label>DATE · 指定日期
-      <input type="date" id="pick" min="2026-11-03" max="2026-12-02">
+      <input type="date" id="pick" min="2026-11-03" max="2026-12-03">
     </label>
     <label>SEARCH · 搜尋標題或刊號
       <input type="search" id="q" placeholder="輸入關鍵字，如 GLM、Anthropic、量化…">
@@ -130,14 +130,28 @@ footer{border-top:4px double var(--line-strong);padding:26px 0 56px;color:var(--
       <button type="button" id="v-grid" class="is-on">封面牆</button>
       <button type="button" id="v-list">編年表</button>
     </div>
-    <div id="hint">SHOWING 23 OF 23 ISSUES</div>
+    <div id="hint">SHOWING 24 OF 24 ISSUES</div>
   </section>
 
   <main class="rack" id="rack">
-    <a class="issue-card" href="20261202.html" data-date="2026-12-02" data-text="023 2026-12-02 5 篇快訊 · 10 張圖版 · 2 篇專欄 ① 输入一美元每百万 token，ergo 把一点一万亿参数放进开放权重 ② 五点六四亿细胞状态，cellgemma 把信号多抓五成 ③ 模拟搜索花十七美元，dr tulu 2 把四b模型推到九项第一 ④ 只动一百六十八个张量，caveling 把思考砍掉四成三 ⑤ 三百万模型与十分之一成本，科学任务还差五十点">
+    <a class="issue-card" href="20261203.html" data-date="2026-12-03" data-text="024 2026-12-03 5 篇快訊 · 10 張圖版 · 2 篇專欄 ① dots 扩到 plus 与 business，动钱前仍要逐笔批准 ② 三万四千条轨迹，把网页代理推到七十五点三 ③ 二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点 ④ 一千三百八十万局自对局，amber eye 把胜率堆到九成 ⑤ wer 同为百分之十，实体匹配却差八点五个点">
   <div>
     <div class="ic-top">
-      <span class="ic-no">ISSUE NO.023 · LATEST</span>
+      <span class="ic-no">ISSUE NO.024 · LATEST</span>
+      <span class="ic-wk">週四</span>
+    </div>
+    <div class="ic-date"><b>03</b><span>DEC 2026</span></div>
+    <ol class="ic-list"><li>dots 扩到 Plus 与 Business，动钱前仍要逐笔批准</li><li>三万四千条轨迹，把网页代理推到七十五点三</li><li>二百一十三个场景翻成九种语言，英语榜首到日语掉三十五点</li><li>一千三百八十万局自对局，Amber Eye 把胜率堆到九成</li><li>WER 同为百分之十，实体匹配却差八点五个点</li></ol>
+  </div>
+  <div class="ic-foot">
+    <span>5 篇快訊 · 10 張圖版 · 2 篇專欄</span>
+    <span class="ic-go">翻閱本刊 ↗</span>
+  </div>
+</a>
+<a class="issue-card" href="20261202.html" data-date="2026-12-02" data-text="023 2026-12-02 5 篇快訊 · 10 張圖版 · 2 篇專欄 ① 输入一美元每百万 token，ergo 把一点一万亿参数放进开放权重 ② 五点六四亿细胞状态，cellgemma 把信号多抓五成 ③ 模拟搜索花十七美元，dr tulu 2 把四b模型推到九项第一 ④ 只动一百六十八个张量，caveling 把思考砍掉四成三 ⑤ 三百万模型与十分之一成本，科学任务还差五十点">
+  <div>
+    <div class="ic-top">
+      <span class="ic-no">ISSUE NO.023</span>
       <span class="ic-wk">週三</span>
     </div>
     <div class="ic-date"><b>02</b><span>DEC 2026</span></div>

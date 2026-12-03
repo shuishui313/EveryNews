@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "OpenAI · 12-02",
+  "date": "2026.12.03",
+  "noImageReason": "已跑 grab.sh 查 OpenAI 产品页，页面只有文字与装饰图，没有正文信息图。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "PROACTIVE ASSISTANT · 主動助理",
+      "headline": ["主动助理 dots", "扩到四类套餐"],
+      "accentLine": 1,
+      "sub": "Plus、Pro 与两类 Business 都能用，EEA、英国、瑞士同步上线。",
+      "hero": { "num": "4", "unit": "类套餐" },
+      "chips": ["Enterprise 默认启用", "逐笔批准", "Wallet 限美国"]
+    },
+    {
+      "type": "steps",
+      "kicker": "PERMISSION PATH · 權限路徑",
+      "headline": ["先接入口", "再谈动钱"],
+      "accentLine": 1,
+      "sub": "主动任务可以后台跑，关键动作仍要人点头。",
+      "steps": [
+        { "n": "01", "t": "ChatGPT 与 Slack", "d": "也可经 CarPlay 呼叫，Pro 可用 iMessage 或 RCS", "g": "入口" },
+        { "n": "02", "t": "逐笔批准", "d": "退款、价格匹配、登录与购买都要确认", "g": "权限" },
+        { "n": "03", "t": "额度分开", "d": "dot 启动的 Codex 与 Work 线程按原套餐另算", "g": "账单" }
+      ],
+      "note": "Enterprise 免费试用至 2027 年 1 月 13 日，次日开始计费。"
+    }
+  ]
+}

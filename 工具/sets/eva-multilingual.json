@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "ServiceNow-AI on HF · 12-02",
+  "date": "2026.12.03",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，八张候选都是推荐位缩略图，正文没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "MULTILINGUAL EVAL · 多語言評測",
+      "headline": ["英语榜首", "日语掉三十五"],
+      "accentLine": 1,
+      "sub": "EVA-Bench 把 213 个企业场景扩到 9 种语言，测了 6 套语音代理。",
+      "cells": [
+        { "n": "-17", "l": "准确率平均分", "d": "非英语相对英语" },
+        { "n": "-35", "l": "日语准确率", "d": "六个系统全部显著下降" },
+        { "n": "12%", "l": "九语全过", "d": "准确率没有系统跨过" }
+      ],
+      "verdict": "德语只低 6 分，语言之间的落差并不均匀。"
+    },
+    {
+      "type": "ledger",
+      "kicker": "RANKING SHIFT · 排名錯位",
+      "headline": ["零点八六", "掉到零点三二"],
+      "accentLine": 1,
+      "sub": "英语准确率最高的 Cartesia，换了语言就换位置。",
+      "rows": [
+        { "k": "Cartesia", "v": "0.86 → 0.32", "d": "英语到日语的准确率", "on": true },
+        { "k": "韩语体验", "v": "-61.2 分", "d": "Cartesia；另一套系统只低 4.2 分" },
+        { "k": "采样", "v": "3 次 / 1 次", "d": "英语与其他语言每场景次数" }
+      ],
+      "note": "场景由英语本地化，合成语音盖不住真实口音与噪声。"
+    }
+  ]
+}

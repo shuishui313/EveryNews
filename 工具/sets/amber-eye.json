@@ -1,0 +1,28 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "8e9f · 12-02",
+  "date": "2026.12.03",
+  "noImageReason": "已跑 grab.sh 查 Amber Eye 项目页，页面由文字与表格组成，没有可引用的正文信息图。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "SELF-PLAY ENGINE · 自對博弈擎",
+      "kickerTop": "8e9f · 12-02",
+      "lines": ["一千三百八十万局", "胜率[[堆到九成]]"],
+      "by": "AlphaZero 式自我博弈，Ironclad A20H"
+    },
+    {
+      "type": "specs",
+      "kicker": "COST & LIMIT · 成本與邊界",
+      "headline": ["宏观像高手", "微操仍粗糙"],
+      "accentLine": 1,
+      "sub": "样本 100 局赢 90 局，最高连胜 19 局。",
+      "cells": [
+        { "k": "训练", "t": "约 1 个月", "d": "1380 万局，网络 0.44M 增至 5.4M 参数" },
+        { "k": "搜索", "t": "262k 局面", "d": "每步预算，单局要 30 至 60 分钟" },
+        { "k": "边界", "t": "只训一角", "d": "微操常掉血，模拟器未复刻若干游戏 bug" }
+      ],
+      "verdict": "后期搜索预算翻四倍，换来的胜率只有一个点。"
+    }
+  ]
+}

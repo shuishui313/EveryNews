@@ -1,0 +1,31 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Voice Code Bench on HF · 12-02",
+  "date": "2026.12.03",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，两张候选都是推荐位缩略图，正文没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "CRITICAL ENTITY · 關鍵實體",
+      "headline": ["WER 同为百分之十", "实体差八点五"],
+      "accentLine": 1,
+      "sub": "Voice Code Bench 加入 Open ASR Leaderboard，与 WER 并列展示。",
+      "hero": { "num": "8.5", "unit": "个百分点", "lines": ["300 条人工音频", "1482 个标注值"] },
+      "chips": ["命令行参数", "文件路径", "电话号码"],
+      "note": "裁判是固定的 Qwen3.8-27B 检查点，数据只有英语短音频。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "SCORE SPLIT · 分數錯位",
+      "headline": ["同 WER", "不同实体匹配"],
+      "accentLine": 1,
+      "sub": "错一个邮箱或路径，下游代理就接不住任务。",
+      "cells": [
+        { "n": "10%", "l": "WER", "d": "Whisper large-v3 与 Parakeet 相近" },
+        { "n": "87.31", "l": "Whisper 实体", "d": "Entity Match" },
+        { "n": "78.81", "l": "Parakeet 实体", "d": "低 8.5 个百分点" }
+      ],
+      "verdict": "精确值允许不同写法，只要能从转写里恢复。"
+    }
+  ]
+}
