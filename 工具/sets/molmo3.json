@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "AllenAI on HF · 12-03",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，十五张候选都被判为推荐位缩略图，正文没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "3D GROUNDING · 三維定位",
+      "headline": ["深度八十三", "三D多视角六十六点六"],
+      "accentLine": 1,
+      "sub": "Molmo 3 把指向、分割与深度图并进同一套视觉语言模型。",
+      "cells": [
+        { "n": "83.0", "l": "Depth-Eval", "d": "Gemini 4 Argon 为 62.0" },
+        { "n": "66.6", "l": "3D MVP-Eval", "d": "GPT-6 Astra 为 12.3" },
+        { "n": "28.7", "l": "RoboTwin Hard", "d": "Qwen3.5-4B 为 16.3" }
+      ],
+      "verdict": "训练样本 2232 万，另放 11 个数据集与 11 个评测。"
+    },
+    {
+      "type": "specs",
+      "kicker": "WHAT MOVED · 改了什麼",
+      "headline": ["指向当 token", "分割共享头"],
+      "accentLine": 1,
+      "sub": "4B 与 8B 两档都支持深度图与多视角定位。",
+      "cells": [
+        { "k": "几何", "t": "pointing", "d": "特殊 token 表示位置，不把坐标当文本生成" },
+        { "k": "分割", "t": "mask token", "d": "与指向头共享组件，轻量细化边界" },
+        { "k": "边界", "t": "长视频回退", "d": "指向与分割个别基准落后 Gemini 4 Argon" }
+      ],
+      "verdict": "博客未写许可证，训练数据与 vLLM 实现已放出。"
+    }
+  ]
+}

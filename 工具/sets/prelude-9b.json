@@ -1,0 +1,29 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "OpenEuroLLM · 12-03",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 OpenEuroLLM 官方博客，页面只有文字与字标，没有正文信息图。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "OPEN BASE MODEL · 開放基座",
+      "headline": ["十万亿 token", "三十五种语言"],
+      "accentLine": 1,
+      "sub": "Prelude 9B 是 OpenEuroLLM 放出的第一个稠密基座模型。",
+      "hero": { "num": "9", "unit": "B 参数" },
+      "chips": ["Apache 2.0", "256K 词表", "Leonardo 1024 GPU"]
+    },
+    {
+      "type": "columns",
+      "kicker": "WHAT SHIPPED · 交付了什麼",
+      "headline": ["全量公开", "还没给分"],
+      "accentLine": 1,
+      "sub": "训练数据、配置、代码与 W&B 日志都随权重放出。",
+      "cols2": [
+        { "k": "已公开", "items": ["base 与前后 anneal 检查点", "35 种语言的数据配方", "4K 训练并扩到 256K 上下文"] },
+        { "k": "还缺", "items": ["具体评测分数", "指令微调与对齐", "拒答与安全过滤"] }
+      ],
+      "note": "instruct 版本仍在开发，基座不宜直接当聊天机器人部署。"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "QVAC on HF · 12-03",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 Hugging Face 博客，五张候选都是推荐位缩略图，正文没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "ON-DEVICE VLM · 端側視覺模型",
+      "kickerTop": "QVAC / Tether AI Research · 12-03",
+      "lines": ["四亿九千万参数", "峰值[[九百九十八 MiB]]"],
+      "by": "Apache 2.0，含 safetensors 与 GGUF Q4/Q8"
+    },
+    {
+      "type": "ledger",
+      "kicker": "PHONE BENCH · 手機實測",
+      "headline": ["首字一点八六秒", "每秒一百二十点五 token"],
+      "accentLine": 1,
+      "sub": "Galaxy S26+ 上以 Q4_0 GGUF 与单张 512×512 图像测得。",
+      "rows": [
+        { "k": "解码", "v": "120.5 tok/s", "d": "490M，850M 为 74.9", "on": true },
+        { "k": "分数", "v": "60.98", "d": "26 项基准均分，850M 为 69.30" },
+        { "k": "代价", "v": "词表偏拉丁", "d": "非拉丁与多语言场景需要重测" }
+      ],
+      "note": "剪枝版保住旗舰版约 88% 成绩，不适合高风险医疗与法律自动化。"
+    }
+  ]
+}

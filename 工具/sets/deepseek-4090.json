@@ -1,0 +1,31 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Axel Labs · 12-03",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 Axel Labs 研究页，页面只有文字与视频链接，没有可引用的正文信息图。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "SINGLE GPU RUN · 單卡實跑",
+      "headline": ["单张 4090", "跑完 748B"],
+      "accentLine": 1,
+      "sub": "官方 FP8 加 MXFP4 原始精度，52 个发布文件全部通过校验。",
+      "hero": { "num": "468.1", "unit": "GiB 主机内存", "lines": ["显卡占 22.7 GiB", "swap 为 0"] },
+      "chips": ["未重新量化", "长上下文首字 196.9 秒", "结果只是 baseline"],
+      "note": "省的是显存，付的是主机内存与长等待。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "THROUGHPUT SPLIT · 吞吐落差",
+      "headline": ["六千八六十二 token", "首字等三分钟"],
+      "accentLine": 1,
+      "sub": "同一模型在不同工作负载上差出一个量级。",
+      "cells": [
+        { "n": "78.76", "l": "SVG decode", "d": "token/s，总用时 91.6 秒" },
+        { "n": "42.81", "l": "短请求", "d": "18 个请求聚合 decode token/s" },
+        { "n": "196.9", "l": "长上下文", "d": "127993 token 日志的首字秒数" }
+      ],
+      "verdict": "三个值都从长日志里答对，但首字代价很高。"
+    }
+  ]
+}

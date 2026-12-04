@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "MiniMax-AI/MiniMax-M4 · 12-03",
+  "date": "2026.12.04",
+  "slides": [
+    {
+      "type": "shot",
+      "kicker": "BENCHMARK FIGURE · 跑分圖",
+      "image": "img/minimax-m4-01.png",
+      "wide": true,
+      "cap": "README 的六项代理基准与 Ascend 架构吞吐对比图",
+      "caption": "厂商自测图，PosttrainBench v1.2 为 78.2，Finance Agent v2.1 为 66.7",
+      "creditLabel": "截图",
+      "credit": "github.com/MiniMax-AI"
+    },
+    {
+      "type": "bigfact",
+      "kicker": "WEIGHTS SOON · 權重待發",
+      "headline": ["二点七四万亿", "只激活六百六十亿"],
+      "accentLine": 1,
+      "sub": "原生多模态 MoE，上下文一百万，报告与图先到。",
+      "num": "2.74T",
+      "unit": "总参数",
+      "numLabel": "每 token 激活 66B",
+      "rows": [
+        { "k": "吞吐图", "v": "1589 token/s", "d": "Ascend 950DT 每芯片解码" },
+        { "k": "KV cache", "v": "卸到 SSD", "d": "MSA2 与 MFlashKV" },
+        { "k": "权重", "v": "soon", "d": "许可证与测试配置未给" }
+      ],
+      "note": "分数来自厂商自测图，权重、部署代码与硬件要求还在路上。"
+    }
+  ]
+}
