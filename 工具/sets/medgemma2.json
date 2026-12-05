@@ -1,0 +1,29 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google Research · 12-03",
+  "date": "2026.12.04",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "MODEL SIZES · 尺寸分工",
+      "headline": ["三档显存", "按场地选"],
+      "accentLine": 0,
+      "sub": "MedGemma 2 给出三种精度与硬件组合，最小一档落在手机。",
+      "cells": [
+        { "n": "58", "l": "GB 显存", "d": "26B MoE，单张 80GB 卡，每 token 激活 4B" },
+        { "n": "18", "l": "GB 显存", "d": "E4B 十六位，24GB 卡或 MacBook Pro" },
+        { "n": "4-5", "l": "GB 显存", "d": "E4B 混合精度，Android 与 iOS 离线跑" }
+      ],
+      "verdict": "官方要求下游验证，输出不能直接拿去做诊断或治疗建议。"
+    },
+    {
+      "type": "shot",
+      "kicker": "BENCHMARKS · 基準對照",
+      "image": "img/medgemma2-01.png",
+      "wide": true,
+      "cap": "官方基准图对比 MedGemma 2 与 Gemma 4 的四项成绩",
+      "caption": "旗舰版 MedAgentBench 86.3，E4B 版 53.3，基线同为 Gemma 4。",
+      "credit": "research.google"
+    }
+  ]
+}

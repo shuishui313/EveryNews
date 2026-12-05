@@ -1,0 +1,25 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Hugging Face Blog · 12-04",
+  "date": "2026.12.04",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "MODEL ARCHITECTURE · 架構拆解",
+      "headline": ["三十五B主參數", "百萬上下文落地"],
+      "accentLine": 1,
+      "sub": "Qwen4-35B-A3B 把百万上下文、图文视频输入与 Apache-2.0 权重放进同一份发布。",
+      "hero": { "num": "3.8", "unit": "B 激活 / token" },
+      "chips": ["Apache-2.0", "256 专家选 8", "文本图像视频"]
+    },
+    {
+      "type": "shot",
+      "kicker": "INSIDE THE BLOCK · 塊內結構",
+      "image": "img/qwen4-ondevice-01.png",
+      "wide": true,
+      "cap": "官方架构图把稀疏注意力与专家路由画在同一张图上",
+      "caption": "架构图给出十段重复块，每层 256 个专家取 8 个。",
+      "credit": "huggingface.co/blog"
+    }
+  ]
+}

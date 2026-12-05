@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Black Forest Labs · 12-03",
+  "date": "2026.12.04",
+  "noImageReason": "已抓官方质量速度对照图，图上横轴按对数秒数且未标 1MP 口径，本套改用博客正文的速度与单价数字排卡。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "IMAGE GENERATION · 圖像生成",
+      "headline": ["一MP三秒", "十六MP不到十五秒"],
+      "accentLine": 1,
+      "sub": "FLUX 3.1 Image 把生成与编辑放在同一档速度上。",
+      "num": "0.015",
+      "numLabel": "美元每张 1MP，fast 档",
+      "rows": [
+        { "k": "quality 档", "v": "$0.030", "d": "排版文字与多参考图一致性" },
+        { "k": "输入图", "v": "含在价内", "d": "编辑任务不另收费" }
+      ],
+      "note": "16MP 计价与第三方 Elo 绝对分数官方没给。"
+    },
+    {
+      "type": "table",
+      "kicker": "ELO / LICENSE · 排名與授權",
+      "headline": ["名次升十四位", "权重走授权"],
+      "accentLine": 0,
+      "sub": "官方把名次变化写在博客正文，绝对分数没有公开。",
+      "head": ["项目", "口径与说明"],
+      "rows": [
+        { "a": "Elo", "b": "升 14 位", "c": "较 FLUX 3 Image，未给绝对分", "hot": true },
+        { "a": "对照", "b": "Nano Banana 2.1", "c": "官方称排名比它更高" },
+        { "a": "权重", "b": "企业授权", "c": "可按自有数据微调并自托管" }
+      ],
+      "note": "速度与排名均为厂商自述。"
+    }
+  ]
+}

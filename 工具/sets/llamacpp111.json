@@ -1,0 +1,28 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "ggml-org/llama.cpp · 12-04",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 GitHub Release 页面，整页只有 logo 与图标，没有信息图。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "LOCAL RUNTIME · 本地運行時",
+      "kickerTop": "v1.1.1 · 12-04",
+      "lines": ["新模型当天", "就能在本地[[跑起来]]"],
+      "by": "ggml-org/llama.cpp"
+    },
+    {
+      "type": "list",
+      "kicker": "RELEASE NOTES · 版本記錄",
+      "headline": ["模型接着上", "接口换一层"],
+      "accentLine": 1,
+      "sub": "这次更新同时动了模型覆盖、Metal 内核与决策模型 API。",
+      "items": [
+        { "k": "Qwen4-35B-A3B", "v": "新增 chat template、词表与解析器" },
+        { "k": "Metal", "v": "移除头维不是 32 倍数的量化 FlashAttention kernel" },
+        { "k": "决策模型", "v": "pool spans 与 attention scopes 替换旧批处理字段" }
+      ],
+      "verdict": "API 字段改名会影响旧调用，升级前要核一遍批处理代码。"
+    }
+  ]
+}

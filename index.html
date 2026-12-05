@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EveryNews · Issue No.025 (2026-12-04)</title>
+<title>EveryNews · Issue No.026 (2026-12-05)</title>
 <meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
 <script>
 (function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -405,13 +405,13 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <body>
 <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
 
-<header class="topbar issue-nav" data-current="20261204.html">
+<header class="topbar issue-nav" data-current="20261205.html">
   <div class="topbar-inner">
     <div class="topbar-left">
       <a href="index.html" class="mini-brand">EveryNews.</a>
       <span class="topbar-sep">/</span>
       <div class="issue-switcher">
-        <select id="issue-select" aria-label="切換期次"><option value="20261204.html" selected>No.025 · 2026-12-04</option><option value="archive.html">往期刊物架</option></select>
+        <select id="issue-select" aria-label="切換期次"><option value="20261205.html" selected>No.026 · 2026-12-05</option><option value="archive.html">往期刊物架</option></select>
         <a href="archive.html" class="archive-link">往期刊物架 →</a>
       </div>
     </div>
@@ -429,7 +429,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <section class="masthead">
   <div class="masthead-meta">
     <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
-    <span>FRI · 04 DEC 2026 · 約 5 分鐘讀完</span>
+    <span>SAT · 05 DEC 2026 · 約 5 分鐘讀完</span>
   </div>
   <div class="masthead-hero">
     <div>
@@ -437,25 +437,25 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
       <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
     </div>
     <div class="issue-box">
-      <span class="ib-kicker">ISSUE NO. 025 · 週五</span>
-      <div class="ib-date">2026-12-04</div>
+      <span class="ib-kicker">ISSUE NO. 026 · 週六</span>
+      <div class="ib-date">2026-12-05</div>
       <p class="stat">5 篇快訊 · 10 張圖版 · 2 篇專欄</p>
     </div>
   </div>
 </section>
 
-<nav class="jump jump-compat" aria-hidden="true"><a href="#prelude-9b">① 十万亿 token 与三十五种语言，Prelude 9B 先交基座</a><a href="#minimax-m4">② 二点七四万亿参数先发报告，M4 权重还说 soon</a><a href="#molmo3">③ 指向 token 把深度和分割塞进视觉模型，Molmo 3 拿到八十三</a><a href="#visionpsy2">④ 四亿九千万参数，VisionPsy2 把端侧峰值内存压到九百九十八 MiB</a><a href="#deepseek-4090">⑤ 单张 4090 跑 748B，代价是四百六十八 GiB 主机内存</a></nav>
+<nav class="jump jump-compat" aria-hidden="true"><a href="#qwen4-ondevice">① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</a><a href="#medgemma2">② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</a><a href="#flux31">③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</a><a href="#mai-transcribe">④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里</a><a href="#llamacpp111">⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</a></nav>
 
 <div class="mag-shell">
   <aside class="toc-rail" aria-label="本期目錄">
     <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#prelude-9b" data-toc="prelude-9b"><span class="toc-no">01</span><span>十万亿 token 与三十五种语言，Prelude 9B 先交基座</span></a></li><li><a class="toc-link" href="#minimax-m4" data-toc="minimax-m4"><span class="toc-no">02</span><span>二点七四万亿参数先发报告，M4 权重还说 soon</span></a></li><li><a class="toc-link" href="#molmo3" data-toc="molmo3"><span class="toc-no">03</span><span>指向 token 把深度和分割塞进视觉模型，Molmo 3 拿到八十三</span></a></li><li><a class="toc-link" href="#visionpsy2" data-toc="visionpsy2"><span class="toc-no">04</span><span>四亿九千万参数，VisionPsy2 把端侧峰值内存压到九百九十八 MiB</span></a></li><li><a class="toc-link" href="#deepseek-4090" data-toc="deepseek-4090"><span class="toc-no">05</span><span>单张 4090 跑 748B，代价是四百六十八 GiB 主机内存</span></a></li>
+    <li><a class="toc-link" href="#qwen4-ondevice" data-toc="qwen4-ondevice"><span class="toc-no">01</span><span>三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</span></a></li><li><a class="toc-link" href="#medgemma2" data-toc="medgemma2"><span class="toc-no">02</span><span>从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</span></a></li><li><a class="toc-link" href="#flux31" data-toc="flux31"><span class="toc-no">03</span><span>一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</span></a></li><li><a class="toc-link" href="#mai-transcribe" data-toc="mai-transcribe"><span class="toc-no">04</span><span>一百万像素三秒出图，FLUX 3.1 把价格写在两档里</span></a></li><li><a class="toc-link" href="#llamacpp111" data-toc="llamacpp111"><span class="toc-no">05</span><span>Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>开放权重落后几个月，先把尺子说清</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>四万次碰撞仿真，把小时级 FEA 压到秒级</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>七个代理先把密码清单交出来，再谈迁移</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>长会话里换规则，让旧轮次继续按缓存计费</span></a></li>
          </ul>
 
     <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
@@ -463,227 +463,227 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 
   <main class="mag-main">
     <section class="dispatches">
-      <article class="story reveal is-lead" id="prelude-9b" data-spy="prelude-9b">
+      <article class="story reveal is-lead" id="qwen4-ondevice" data-spy="qwen4-ondevice">
   <div class="story-meta">
     <span class="story-folio">01</span>
-    <span class="story-rubric">OpenEuroLLM consortium</span>
+    <span class="story-rubric">阿里 Qwen 团队</span>
     <span class="lead-badge">COVER STORY · 本期頭條</span>
   </div>
-  <h3 class="story-title">十万亿 token 与三十五种语言，Prelude 9B 先交基座</h3>
+  <h3 class="story-title">三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261204/01-prelude-9b-01.webp" data-group="prelude-9b" data-index="0" data-caption="① 十万亿 token 与三十五种语言，Prelude 9B 先交基座 — 圖版 1/2">
-              <img src="cards/20261204/01-prelude-9b-01.webp" alt="十万亿 token 与三十五种语言，Prelude 9B 先交基座" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261205/01-qwen4-ondevice-01.webp" data-group="qwen4-ondevice" data-index="0" data-caption="① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重 — 圖版 1/2">
+              <img src="cards/20261205/01-qwen4-ondevice-01.webp" alt="三十五亿主参数之外，Qwen4 把百万上下文装进本地权重" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
-          </figure><figure class="plate">
-            <a class="shot" href="cards/20261204/01-prelude-9b-02.webp" data-group="prelude-9b" data-index="1" data-caption="① 十万亿 token 与三十五种语言，Prelude 9B 先交基座 — 圖版 2/2">
-              <img src="cards/20261204/01-prelude-9b-02.webp" alt="十万亿 token 与三十五种语言，Prelude 9B 先交基座" loading="lazy" decoding="async">
+          </figure><figure class="plate wide">
+            <a class="shot" href="cards/20261205/01-qwen4-ondevice-02.webp" data-group="qwen4-ondevice" data-index="1" data-caption="① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重 — 圖版 2/2">
+              <img src="cards/20261205/01-qwen4-ondevice-02.webp" alt="三十五亿主参数之外，Qwen4 把百万上下文装进本地权重" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>欧洲开放模型联盟十二月三日放出 Prelude 9B，九B稠密基座在意大利 Leonardo 超算上用一千零二十四张 GPU 训了约十万亿 token，覆盖三十五种语言，词表二十六万，训练上下文四K、后续扩到二十五万六千。数据配方把八成留给英语、数学和代码，两成分给其他语言，权重、训练数据、配置和日志全按 Apache 2.0 放出。页面没有给具体跑分，只说多语言基准稳定在开放模型前列，instruct 版还要等几周，基座没有拒答和安全过滤。</p></div>
+    <div class="post"><p>阿里 Qwen 团队十二月四日在 Hugging Face 放出 Qwen4-35B-A3B，主参数三百五十亿，加上每层 n-gram 嵌入后总参数约五百六十亿，每个 token 只激活三十八亿，原生支持文本、图像与视频输入，上下文一百万，权重按 Apache-2.0 开放。显存账另算。官方架构图把十段重复块画得很清楚，稀疏注意力先给 prefix 分组打分，再挑最多五百一十二组参与计算，每层二百五十六个专家取八个。llama.cpp、vLLM、SGLang 与 MLX 当天都给了运行路径，混合注意力层眼下不被 LMCache 支持，视频输入还要另装解码组件。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://openeurollm.eu/blog/prelude-announcement" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>openeurollm.eu</small>
+              <small>huggingface.co</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#prelude-9b">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#qwen4-ondevice">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-prelude-9b">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-qwen4-ondevice">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-count">9 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-prelude-9b">
+        <div class="dossier-panel" id="facts-qwen4-ondevice">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>OpenEuroLLM consortium，Prelude 9B</td></tr><tr><th>公开节点</th><td>12 月 3 日官方博客与 Hugging Face 权重</td></tr><tr><th>规格</th><td>9B 稠密 decoder-only，36 层，RoPE，WSD，训练上下文 4K 后扩到 256K，词表 256K</td></tr><tr><th>算力</th><td>意大利 CINECA 的 Leonardo 超算，1024 张 GPU，约 10 万亿 token</td></tr><tr><th>数据</th><td>35 种语言，顶层 80% 英语、数学与代码，20% 其他语言</td></tr><tr><th>开放</th><td>Apache 2.0，权重、训练数据、配置、代码、W&amp;B 日志与评测结果</td></tr><tr><th>边界</th><td>无具体跑分，只是多语言基准前列；base 模型无指令微调、无对齐、无拒答，instruct 版仍在开发中</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://openeurollm.eu/blog/prelude-announcement" target="_blank" rel="noopener">https://openeurollm.eu/blog/prelude-announcement</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>阿里 Qwen 团队，Qwen4-35B-A3B</td></tr><tr><th>公开节点</th><td>12 月 4 日 Hugging Face 博客与权重</td></tr><tr><th>规格</th><td>主参数约 35B，每 token 激活约 3.8B，另有约 20.5B PLE 参数，总计约 56B</td></tr><tr><th>结构</th><td>256 个路由专家取 8 个加一个共享专家，十段重复块含门控残差与稀疏注意力，原生 1M 上下文</td></tr><tr><th>模态</th><td>文本、图像、视频输入，文本输出，视频需 torchcodec 与 ffmpeg</td></tr><tr><th>开放</th><td>Apache-2.0，BF16、FP8、GGUF Q4_K_M / Q6_K / Q8_0 与 MLX 量化</td></tr><tr><th>生态</th><td>Transformers、llama.cpp、vLLM、SGLang、MLX、TRL 首日适配</td></tr><tr><th>边界</th><td>混合注意力层不被 LMCache 支持，H200 141GB 等是已测配方而非最低配置</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">https://huggingface.co/blog/qwen4</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="minimax-m4" data-spy="minimax-m4">
+</article><article class="story reveal" id="medgemma2" data-spy="medgemma2">
   <div class="story-meta">
     <span class="story-folio">02</span>
-    <span class="story-rubric">MiniMax-AI/MiniMax-M4</span>
+    <span class="story-rubric">Google Research</span>
     
   </div>
-  <h3 class="story-title">二点七四万亿参数先发报告，M4 权重还说 soon</h3>
+  <h3 class="story-title">从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</h3>
   <div class="plate-wrap">
-    <div class="strip strip-2"><figure class="plate wide">
-            <a class="shot" href="cards/20261204/02-minimax-m4-01.webp" data-group="minimax-m4" data-index="0" data-caption="② 二点七四万亿参数先发报告，M4 权重还说 soon — 圖版 1/2">
-              <img src="cards/20261204/02-minimax-m4-01.webp" alt="二点七四万亿参数先发报告，M4 权重还说 soon" loading="lazy" decoding="async">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261205/02-medgemma2-01.webp" data-group="medgemma2" data-index="0" data-caption="② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付 — 圖版 1/2">
+              <img src="cards/20261205/02-medgemma2-01.webp" alt="从五十八GB服务器到四GB手机，MedGemma 2 分三档交付" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
-          </figure><figure class="plate">
-            <a class="shot" href="cards/20261204/02-minimax-m4-02.webp" data-group="minimax-m4" data-index="1" data-caption="② 二点七四万亿参数先发报告，M4 权重还说 soon — 圖版 2/2">
-              <img src="cards/20261204/02-minimax-m4-02.webp" alt="二点七四万亿参数先发报告，M4 权重还说 soon" loading="lazy" decoding="async">
+          </figure><figure class="plate wide">
+            <a class="shot" href="cards/20261205/02-medgemma2-02.webp" data-group="medgemma2" data-index="1" data-caption="② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付 — 圖版 2/2">
+              <img src="cards/20261205/02-medgemma2-02.webp" alt="从五十八GB服务器到四GB手机，MedGemma 2 分三档交付" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>MiniMax 十二月三日在 GitHub 挂出 M4 仓库，原生多模态 MoE 总参数二点七四万亿，每 token 激活六百六十亿，上下文一百万。README 的对比图自己报了六项分数，PosttrainBench v1.2 七十八点二、Finance Agent v2.1 六十六点七，代码与代理榜单也排在开放权重前面；右侧架构图给出 Ascend 950DT 上每芯片每秒一千五百八十九 token。技术报告写了 MSA2 与 MFlashKV，能把 KV cache 卸到 SSD，但权重仍写 soon，许可证、部署代码和测试配置都还没给。</p></div>
+    <div class="post"><p>谷歌十二月三日发布 MedGemma 2，基于 Gemma 4 做了三档尺寸，二十六B MoE 每 token 激活四十亿、bf16 推理要约五十八GB 显存，E4B 十六位约十八GB，四到八位混合精度的检查点压到四到五GB，能装进手机离线跑。官方基准图里，旗舰版 MedAgentBench 八十六点三，E4B 版五十三点三，都高过对应的 Gemma 4 基线；AgentEHR 上 E4B 的 F1 从十点二升到二十七点七。模型把链式推理、工具调用和引用原文绑在一起，博客同时写明这些只是基线成绩，输出不能直接拿去指导诊断或治疗。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>github.com</small>
+              <small>research.google</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#minimax-m4">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#medgemma2">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-minimax-m4">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-medgemma2">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-count">7 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-minimax-m4">
+        <div class="dossier-panel" id="facts-medgemma2">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>MiniMax-AI/MiniMax-M4</td></tr><tr><th>公开节点</th><td>12 月 3 日 GitHub 仓库与 Hugging Face 讨论，仓库 8 个提交</td></tr><tr><th>规格</th><td>原生多模态 MoE，2.74T 总参数、66B 每 token 激活，1M 上下文</td></tr><tr><th>技术</th><td>MSA2 稀疏注意力与 MFlashKV，运行时 KV cache 可卸到 SSD；scale-out-then-scale-in 加多教师在线蒸馏</td></tr><tr><th>跑分图</th><td>README 图报 FrontierCode-AA 2.0 54.0、Code Arena 1725、Agent Arena 1194、PosttrainBench v1.2 78.2、Finance Agent v2.1 66.7、Design Arena 1440</td></tr><tr><th>架构图</th><td>Ascend 950DT 上每芯片解码吞吐 1589 token/s，每用户 100 token/s</td></tr><tr><th>边界</th><td>权重仍写 soon，无许可证、无推理代码、无测试配置，分数来自厂商自测图</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">https://github.com/MiniMax-AI/MiniMax-M4</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Google Research，MedGemma 2</td></tr><tr><th>公开节点</th><td>12 月 3 日官方博客，基于 Gemma 4</td></tr><tr><th>规格</th><td>26B MoE 每 token 激活 4B，bf16 推理约 58GB；E4B bf16 约 18GB；E4B 4/8-bit 混合精度约 4 至 5GB</td></tr><tr><th>成绩</th><td>MedAgentBench 26B 86.3 对 Gemma 4 的 81.3，E4B 53.3 对 48.7；AgentEHR F1 26B 30.7 对 23.5，E4B 27.7 对 10.2</td></tr><tr><th>能力</th><td>链式推理、结构化工具调用、按给定资料回答并引用段落</td></tr><tr><th>边界</th><td>博客未写具体许可证，输出不得直接指导诊断、患者管理或治疗，结果只是基线</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="molmo3" data-spy="molmo3">
+</article><article class="story reveal" id="flux31" data-spy="flux31">
   <div class="story-meta">
     <span class="story-folio">03</span>
-    <span class="story-rubric">AllenAI</span>
+    <span class="story-rubric">Microsoft AI</span>
     
   </div>
-  <h3 class="story-title">指向 token 把深度和分割塞进视觉模型，Molmo 3 拿到八十三</h3>
+  <h3 class="story-title">一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261204/03-molmo3-01.webp" data-group="molmo3" data-index="0" data-caption="③ 指向 token 把深度和分割塞进视觉模型，Molmo 3 拿到八十三 — 圖版 1/2">
-              <img src="cards/20261204/03-molmo3-01.webp" alt="指向 token 把深度和分割塞进视觉模型，Molmo 3 拿到八十三" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261205/03-flux31-01.webp" data-group="flux31" data-index="0" data-caption="③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元 — 圖版 1/2">
+              <img src="cards/20261205/03-flux31-01.webp" alt="一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261204/03-molmo3-02.webp" data-group="molmo3" data-index="1" data-caption="③ 指向 token 把深度和分割塞进视觉模型，Molmo 3 拿到八十三 — 圖版 2/2">
-              <img src="cards/20261204/03-molmo3-02.webp" alt="指向 token 把深度和分割塞进视觉模型，Molmo 3 拿到八十三" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261205/03-flux31-02.webp" data-group="flux31" data-index="1" data-caption="③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元 — 圖版 2/2">
+              <img src="cards/20261205/03-flux31-02.webp" alt="一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>艾伦人工智能研究所十二月三日发布 Molmo 3，四B与八B两档把指向、分割、深度图和多视角定位并进同一套视觉语言模型，训练样本两千二百三十二万，另放十一个数据集与十一个评测。八B 版在 Depth-Eval 拿八十三，Gemini 4 Argon 是六十二；3D 多视角榜六十六点六，闭源最好的 GPT-6 Astra 只有十二点三。四B 在 RoboTwin 2.0 Hard 上二十八点七，对 Qwen3.5-4B 的十六点三。长视频能力略降，许可证在博客里没写。</p></div>
+    <div class="post"><p>微软十二月四日发布 MAI Transcribe 2.5，把支持语种从六十种扩到六十五种，单次请求最多塞一万个关键词或术语，价格写在发布页上，每小时音频一毛美元。术语表终于能进请求。官方称一小时音频六秒转完，原先那六十种语言上的 WER 相对降了百分之二十三，复杂会议里说话人分离错误降了百分之六十六，FLEURS 榜在六十四种语言上平均四点五。发布页给的是相对数字和内部测量，各家对照的绝对指标没列出来，塞尔维亚语因为文字系统不统一被排除在 FLEURS 平均之外。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>huggingface.co</small>
+              <small>microsoft.ai</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#molmo3">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#flux31">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-molmo3">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-flux31">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
           <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-molmo3">
+        <div class="dossier-panel" id="facts-flux31">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>AllenAI，Molmo 3</td></tr><tr><th>公开节点</th><td>12 月 3 日 Hugging Face 博客，权重、数据、代码与 11 个新数据集同放</td></tr><tr><th>规格</th><td>4B 与 8B，基于 MolmoPoint 的指向注意力，特殊 mask token 共享指向头，可吃 depth map</td></tr><tr><th>训练</th><td>2232 万个独立样本，两阶段训练，3D 数据来自 30 多个源数据集</td></tr><tr><th>成绩</th><td>Depth-Eval 8B 83.0 对 Gemini 4 Argon 62.0，3D MVP-Eval 66.6 对 GPT-6 Astra 12.3，NYUv2 法向 67.8%</td></tr><tr><th>机器人</th><td>LIBERO 4B 98.2%，LIBERO-Plus 86.2%，RoboTwin 2.0 Hard 28.7% 对 Qwen3.5-4B 16.3%</td></tr><tr><th>边界</th><td>长视频能力略降，指向与分割个别基准落后 Gemini 4 Argon，博客未写许可证</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener">https://huggingface.co/blog/allenai/molmo3</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Microsoft AI，MAI Transcribe 2.5</td></tr><tr><th>公开节点</th><td>12 月 4 日官方发布页</td></tr><tr><th>规格</th><td>65 种语言与自动检测，单次最多 10000 个关键词偏置</td></tr><tr><th>价格与速度</th><td>每小时音频 0.10 美元，官方称一小时音频六秒转完</td></tr><tr><th>对照</th><td>原 60 语 WER 相对降 23%，复杂会议 WDER 降 66%，FLEURS 64 语平均 WER 4.5%</td></tr><tr><th>渠道</th><td>Microsoft Foundry、OpenRouter、Microsoft Labs、Vercel</td></tr><tr><th>边界</th><td>速度对比来自微软内部测量，竞品绝对 WER 未列；FLEURS 排除塞尔维亚语，其文字系统不统一</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">https://microsoft.ai/news/mai-transcribe-2-5/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="visionpsy2" data-spy="visionpsy2">
+</article><article class="story reveal" id="mai-transcribe" data-spy="mai-transcribe">
   <div class="story-meta">
     <span class="story-folio">04</span>
-    <span class="story-rubric">QVAC / Tether AI Research</span>
+    <span class="story-rubric">Black Forest Labs</span>
     
   </div>
-  <h3 class="story-title">四亿九千万参数，VisionPsy2 把端侧峰值内存压到九百九十八 MiB</h3>
+  <h3 class="story-title">一百万像素三秒出图，FLUX 3.1 把价格写在两档里</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261204/04-visionpsy2-01.webp" data-group="visionpsy2" data-index="0" data-caption="④ 四亿九千万参数，VisionPsy2 把端侧峰值内存压到九百九十八 MiB — 圖版 1/2">
-              <img src="cards/20261204/04-visionpsy2-01.webp" alt="四亿九千万参数，VisionPsy2 把端侧峰值内存压到九百九十八 MiB" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261205/04-mai-transcribe-01.webp" data-group="mai-transcribe" data-index="0" data-caption="④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里 — 圖版 1/2">
+              <img src="cards/20261205/04-mai-transcribe-01.webp" alt="一百万像素三秒出图，FLUX 3.1 把价格写在两档里" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261204/04-visionpsy2-02.webp" data-group="visionpsy2" data-index="1" data-caption="④ 四亿九千万参数，VisionPsy2 把端侧峰值内存压到九百九十八 MiB — 圖版 2/2">
-              <img src="cards/20261204/04-visionpsy2-02.webp" alt="四亿九千万参数，VisionPsy2 把端侧峰值内存压到九百九十八 MiB" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261205/04-mai-transcribe-02.webp" data-group="mai-transcribe" data-index="1" data-caption="④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里 — 圖版 2/2">
+              <img src="cards/20261205/04-mai-transcribe-02.webp" alt="一百万像素三秒出图，FLUX 3.1 把价格写在两档里" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>QVAC 团队十二月三日放出 VisionPsy2 两款端侧视觉模型，八亿五千万参数版用完整 Qwen3.5 骨干，四亿九千万版经深度剪枝和词表手术，都按 Apache 2.0 提供 safetensors 与 GGUF。小型版在 Galaxy S26+ 上首字一点八六秒、解码每秒一百二十点五 token，峰值内存九百九十八 MiB，保住旗舰版约八成八的成绩。二十六项基准归一化均分六十点九八，旗舰版六十九点三，剪枝版词表偏拉丁，非拉丁语言要重测。</p></div>
+    <div class="post"><p>Black Forest Labs 十二月三日放出 FLUX 3.1 Image，一百万像素图像三秒内出图或编辑，一千六百万像素不到十五秒，fast 档每张一分五美元，quality 档三分美元，输入图都算在价里。按张计价写得清楚。官方称在第三方 Elo 排名里比 FLUX 3 Image 高了十四位，也压过 Nano Banana 2.1，但没有给出绝对分数，速度同样是企业自述。权重走企业授权路线，可以按自家素材微调并部署在自己的基础设施上，公开 API 与 Image Studio 先开，高分辨率的单价还没写。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://huggingface.co/blog/qvac/visionpsy2-blog" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>huggingface.co</small>
+              <small>bfl.ai</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#visionpsy2">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#mai-transcribe">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-visionpsy2">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-mai-transcribe">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-visionpsy2">
+        <div class="dossier-panel" id="facts-mai-transcribe">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>QVAC / Tether AI Research，VisionPsy2</td></tr><tr><th>公开节点</th><td>12 月 3 日 Hugging Face 博客，Apache 2.0</td></tr><tr><th>规格</th><td>850M 完整 Qwen3.5 骨干，490M 经 2-Sign Test 深度剪枝、MLP 剪枝与词表手术，131K 上下文</td></tr><tr><th>端侧</th><td>Galaxy S26+ 上 490M 首字 1.86 秒、解码 120.5 tok/s，峰值 RSS 998 MiB；850M 为 2.08 秒、74.9 tok/s、1429 MiB</td></tr><tr><th>评测</th><td>26 项基准归一化均分 850M 69.30、490M 60.98，Qwen3.5-2B 为 69.25</td></tr><tr><th>边界</th><td>490M 词表偏拉丁，非拉丁与多语言需重测；不适用于安全关键医疗与法律自动化</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/qvac/visionpsy2-blog" target="_blank" rel="noopener">https://huggingface.co/blog/qvac/visionpsy2-blog</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Black Forest Labs，FLUX 3.1 Image</td></tr><tr><th>公开节点</th><td>12 月 3 日官方博客</td></tr><tr><th>速度</th><td>官方称 1MP 三秒内生成或编辑，16MP 不到十五秒</td></tr><tr><th>价格</th><td>fast 档每 1MP 0.015 美元，quality 档 0.030 美元，输入图含在价内</td></tr><tr><th>排名</th><td>官方称第三方 Elo 较 FLUX 3 Image 升 14 位，高于 Nano Banana 2.1</td></tr><tr><th>渠道</th><td>Image Studio 与 BFL API，企业可授权权重并用自有数据微调</td></tr><tr><th>边界</th><td>未给绝对 Elo 分数，16MP 单价未写，速度与排名均为厂商自述</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener">https://bfl.ai/blog/flux-3-1</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="deepseek-4090" data-spy="deepseek-4090">
+</article><article class="story reveal" id="llamacpp111" data-spy="llamacpp111">
   <div class="story-meta">
     <span class="story-folio">05</span>
-    <span class="story-rubric">Axel Labs</span>
+    <span class="story-rubric">ggml 团队</span>
     
   </div>
-  <h3 class="story-title">单张 4090 跑 748B，代价是四百六十八 GiB 主机内存</h3>
+  <h3 class="story-title">Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261204/05-deepseek-4090-01.webp" data-group="deepseek-4090" data-index="0" data-caption="⑤ 单张 4090 跑 748B，代价是四百六十八 GiB 主机内存 — 圖版 1/2">
-              <img src="cards/20261204/05-deepseek-4090-01.webp" alt="单张 4090 跑 748B，代价是四百六十八 GiB 主机内存" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261205/05-llamacpp111-01.webp" data-group="llamacpp111" data-index="0" data-caption="⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处 — 圖版 1/2">
+              <img src="cards/20261205/05-llamacpp111-01.webp" alt="Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261204/05-deepseek-4090-02.webp" data-group="deepseek-4090" data-index="1" data-caption="⑤ 单张 4090 跑 748B，代价是四百六十八 GiB 主机内存 — 圖版 2/2">
-              <img src="cards/20261204/05-deepseek-4090-02.webp" alt="单张 4090 跑 748B，代价是四百六十八 GiB 主机内存" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261205/05-llamacpp111-02.webp" data-group="llamacpp111" data-index="1" data-caption="⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处 — 圖版 2/2">
+              <img src="cards/20261205/05-llamacpp111-02.webp" alt="Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>一台机器一张 4090 跑完七百四十八B DeepSeek-V4.1-Flash 的实跑记录十二月三日上线，权重保持官方 FP8 加 MXFP4，没有重新量化，五十二个发布文件里五十二个过了 SHA-256。模型主体靠主机内存撑着，常驻四百六十八点一 GiB，显卡只占二十二点七 GiB。生成六千八百六十二 token 的 SVG 用时九十一点六秒，短请求解码每秒四十二点八一 token；十二万七千九百九十三 token 日志检索首字等了一百九十六点九秒，三个值都答对。</p></div>
+    <div class="post"><p>ggml 团队十二月四日发布 llama.cpp v1.1.1，Qwen4-35B-A3B 的聊天模板、词表和解析器当天进版本，Amazon 的一点一万亿参数 Ergo、Apertus v1.5 和 MiniCPM5 MoE 也一起补上。旧脚本要留意两处改动，Metal 移除了头维不是三十二倍数的量化 FlashAttention 内核，决策模型批处理改用 pool spans 与 attention scopes，原先的 decision order 字段被换掉。发布页列的是一串合并记录，新增模型与内核修正混在同一批更新里，没有给跨版本跑分，升级前对着自己的批处理代码核一遍更稳。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>axel-labs.com</small>
+              <small>github.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#deepseek-4090">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#llamacpp111">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-deepseek-4090">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-llamacpp111">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-count">7 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-deepseek-4090">
+        <div class="dossier-panel" id="facts-llamacpp111">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Axel Labs，Axel Engine 实跑记录</td></tr><tr><th>公开节点</th><td>12 月 3 日研究页与演示视频</td></tr><tr><th>模型</th><td>DeepSeek-V4.1-Flash-1017，748B，官方 FP8 + MXFP4 原始精度，未重新量化</td></tr><tr><th>校验</th><td>发布体积 510.3 GB，52 个文件中 52 个通过 SHA-256</td></tr><tr><th>内存</th><td>主机内存常驻 468.1 GiB，swap 为 0，活跃 4090 占 22.7 / 24.0 GiB</td></tr><tr><th>速度</th><td>SVG 输出 6862 token 用时 91.6 秒，decode 78.76 tok/s；18 个短请求聚合 42.81 tok/s</td></tr><tr><th>长上下文</th><td>127993 token 日志检索，首字 196.9 秒，输出 183 token，三个值全对</td></tr><tr><th>边界</th><td>靠大容量主机内存而非 24 GB 显存，长上下文首字很高，结果只是 baseline</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank" rel="noopener">https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>ggml 团队，llama.cpp v1.1.1</td></tr><tr><th>公开节点</th><td>12 月 4 日 GitHub Release，提交 1579b02</td></tr><tr><th>模型</th><td>新增 Qwen4-35B-A3B 聊天模板与解析器，Amazon 1.1T MoE Ergo 的 MXFP4 转换，Apertus v1.5、MiniCPM5 MoE 与 Inkling-2-Mini 的 DFlash2 draft head</td></tr><tr><th>内核</th><td>Metal 移除头维不是 32 倍数的量化 FlashAttention kernel，另修 ADD chain fusion 与 MoE slot 权重缩放</td></tr><tr><th>API</th><td>#33305 以 pool spans 与 attention scopes 替换 decision order 和 group batch 字段，函数改为 llama_batch_ext_set_pool_span_type</td></tr><tr><th>边界</th><td>发布页列的是合并记录，没有跨版本吞吐对照，改名字段会影响旧批处理代码</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1" target="_blank" rel="noopener">https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
@@ -699,27 +699,27 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
             <article class="essay reveal" id="lect-01" data-spy="lect-01">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 01</span>
-    <span class="essay-stat">618 漢字 · 深度拆解</span>
+    <span class="essay-stat">648 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">开放权重落后几个月，先把尺子说清</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank" rel="noopener">https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">Sebastian Raschka 把开放权重与闭源前沿的差距做成一条时间线，读完能拿走的是一把尺子，别拿今天的分数去比去年那次发布。他取每次开放模型权重公开的日子，再找第一个公开可得的专有模型达到同等分数的时间，两者相减才算落后多久。数据截至十二月三日，专有前沿是 Claude Fable 5.2 的三百六十八分，开放领先者 Kimi K3.1 Pro 是三百三十七分。</p><p>尺子先把版本问题处理掉。Artificial Analysis Intelligence Index 会换评测项，长期画一条线会错位，作者改用 Progress Index v1 当共同尺度，覆盖二〇二四年五月到二〇二六年十二月。阶梯线是最佳公开专有模型的分数，每个点是一次开放权重发布，点的水平回线指向首个达到该分数的专有模型。读图时先看回线的长度，再看点的上下位置。</p><p>数字摆出来才有判断。Kimi K3.1 Pro 在十一月四日放权重时落后六十四天，到十二月三日变成九十三天，约三个月。Amazon Ergo 十二月一日放权重时落后一百七十五天，约六个月。往前看，Llama 3.1 405B 落后七十一天，DeepSeek-R1 一百三十天，Kimi K3 九十五天。作者还把中美开放领先者放一起比，差约三个月。</p><p>这套算法能照着搬。先把候选模型按权重公开日排序，再给每个分数找到专有侧的首次达标日，两个日期相减得到发布时差。同一模型换观察日就换一个数，写进表格时要单独标出这个时点，否则读者会以为数字打架。要看趋势就在固定观察日重算一次，Kimi 的例子说明同一模型在发布日和一个月后的落后值会变。做内部汇报时把口径写在图旁边，免得有人拿另一个评测版本来争。</p><p>边界得念出来。比较只覆盖公开可得的专有模型，实验室内部可能更早达到同等分数，所以真实领先时间只会更长。Progress Index v1 是共同尺度，换了指数就要重算。开放权重本身也有口径差异，定制许可和模型即服务条款不等于完全开放。一个分数点也不能代表所有任务，科学和长程代理上的差距可能另算。</p></div>
+  <h3 class="essay-title">七个代理先把密码清单交出来，再谈迁移</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://factory.com/news/migrate-post-quantum" target="_blank" rel="noopener">https://factory.com/news/migrate-post-quantum</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">Factory 十二月把 migrate-post-quantum 技能开源，读完能拿走的是一条能搬进自己仓库的迁移路径，让代理先盘清经典公钥算法用在哪，再由人决定哪些改动进合并请求。这条路径把审计和修复拆开，前一段交清单，后一段交补丁，中间那道确认始终留给人。</p><p>技能本体是一份约一千七百词的清单，由一个主代理带六个助手跑。三个助手读产品代码，另外三个读依赖、发布链和文档，领队再看运行系统、合并重复事实、按紧迫程度排序。每条发现要附文件和行号，领队会重新打开高优先级条目试着反证。交付物落在几份文件里，排序后的 REPORT、修复计划、覆盖账本、待人工确认清单，还有 CycloneDX 1.6 格式的 cbom.json。</p><p>Zulip 是没参与技能开发的留存代码库，五次运行的均值摆在那里。用技能时参考项的发现率从百分之七十四点六升到百分之九十，困难项从百分之五十一升到百分之八十点五，审计时间从十八分钟变成二十二分钟。有技能那组最差的一次，找到的东西比没技能那组最好的一次还多。排序质量没有稳定改善，也没有出现误报，这两栏别顺手写成好处。</p><p>把这份清单当迁移起点比当审计报告更合适。代理只能看见它能读到的仓库和系统，供应商产品内部、多数企业内部工具都看不到，网页上的声明也验证不了。它不能生成或替换生产密钥，只能写操作说明，修复阶段开的合并请求停在人面前，不会自己合进去。带技能的发现率落在百分之八十二到九十之间，这个区间才是排工时的依据。</p><p>默认走 accelerated 威胁画像并开运行时观察，观察被限定为只读的云与身份查询、DNS 和每个端点一次握手。这一步靠指令约束，没有技术强制，拿只读凭证或者关掉观察更稳妥。目录里每个代码库只有一名评分者，评分者通常知道跑的是哪种方法，每个条件只跑了二到五次，样本量小，换到自己的代码库要重新抽样核对。技能装在支持 Agent Skills 的代理上，Node.js 十八以上就能跑。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>最值得看的是那张回线图，五十多个点从二〇二四年排到十二月，把每次开放发布的追赶距离压在同一条时间轴上。</p>
+          <p>留存代码库那张对照表，把全部参考项和困难项分开列，还把多出来的四分钟写在最后一行。</p>
         </aside>
   
 </article><article class="essay reveal" id="lect-02" data-spy="lect-02">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 02</span>
-    <span class="essay-stat">603 漢字 · 深度拆解</span>
+    <span class="essay-stat">614 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">四万次碰撞仿真，把小时级 FEA 压到秒级</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://mistral.ai/news/mistral-crash-dynamics/" target="_blank" rel="noopener">https://mistral.ai/news/mistral-crash-dynamics/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">Mistral 把首个物理基础模型 Crashtral 放在早期预览里，读完能拿走的是一条迁移路径，先用四万次全车碰撞 FEA 训一个通用模型，再拿少量新车的仿真把它拽到自己的网格上。正面碰撞场景里，模型秒级输出节点位移、von Mises 应力和塑性应变，参考高保真仿真要数小时到二十四小时。权重计划明年一月才上 Hugging Face。</p><p>网格先被切成 token。Armadillo 架构把数百万节点按节点、单元、部件组织，压成几千个 patch、part 与焊点 token，transformer 自注意力让车身不同区域交换信息，解码器再吐出每五毫秒一帧的位移和应力字段。三个尺寸里一点五B最准，二九M和三五八M用来看规模效应。输入除了网格，还要碰撞速度、初始障碍距离和查询时间。</p><p>跨车迁移的数字比参数更有意思。一点五B 在位移预测上比每辆车单独训的专家模型高百分之二点七，塑性应变高百分之四点八，应力基本持平。换到没见过的卡车，通用模型只要四十四次仿真，单车辆预训练的最佳模型要一百零八次。换到细五倍的网格，达到位移基准精度所需仿真少了十八倍，安全指标 OLC 控制在 1 g 内少了近十九倍。</p><p>落地顺序可以照着排。先拿自家历史 crash 数据评估通用模型，确认指标口径和网格格式对得上；再用 Mistral Forge 做企业内微调，数据留在自己的治理范围；最后只对最有潜力的设计跑传统高保真仿真和物理试验。早期筛选省下来的是小时数，签核环节省不掉，传统仿真与实测仍是认证基础。</p><p>边界必须说重。当前只做全车正面碰撞，侧面、后部和更多安全工况还停在路线图。模型输出每五毫秒一帧，连续时间分辨率不在当前范围；八万七千三百个 held-out 卡车碰撞样本上的平均误差很小，不等于所有车型和材料都覆盖。大规模网格依赖 H200 与 B200，一亿节点那条是外推估计，还没实测。页面也没给开放权重的具体许可条款。</p></div>
+  <h3 class="essay-title">长会话里换规则，让旧轮次继续按缓存计费</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">谷歌十二月三日给 Gemini API 的 Interactions API 加了会话中途改指令与工具的预览能力，读完能拿走一套做法，不改提示词前缀也能调整代理规则。长会话代理要换一条规则，过去要么把新指令塞进用户消息，权重压不住系统指令，要么重写系统指令，整个历史重新处理一遍，成本与延迟一起涨。</p><p>新做法在下一轮请求里带上一轮的 previous_interaction_id，再把 system_input 作为输入数组的一步放在 user_input 前面。这一步可以带文本，也可以带 added_tools 和 removed_tools。每轮只允许一个 system_input，追加进历史后在剩余会话里持续生效，冲突时最新那条优先。工具更新先删后加，顶层 tools 列表留着不动，就能原地换掉一个函数定义。用 client.interactions.get 可以按顺序取回系统步、用户步和模型输出，多轮代理的调用链有了可核对的轨迹。</p><p>缓存能保住的原因是顶层字段没动。system_input 追加在当前轮边界，先前轮次的 token 序列保持一致，后一轮仍能按缓存价格结算。新指令本身没有单独收费，里面的 token 按模型标准输入价计费，账单上会和缓存命中的部分分开列，查成本时能对上每一轮的花费。官方把这条能力给到全部 Gemini 4 模型，走 v1beta 端点，Gemini Enterprise Agent Platform 的支持还在路上。</p><p>把编排控制和权限控制分开看，这套接口才不会用错。system_input 与顶层系统指令同权，能压过用户消息，所以不受信任的外部内容不能塞进去。工具列表的增删只改模型能看到什么，每一次函数调用仍要应用后端自己授权。眼下只支持函数工具，MCP 服务器工具不在范围内，靠 MCP 接外部系统的代理得另找办法。</p><p>预览状态意味着字段和行为还可能变，代码里把 system_input 的构造收在一处，方便跟着接口调整。把新指令放进用户消息看着省事，优先级和缓存两头都吃亏。移除工具时官方建议附一句说明，让模型能解释某项操作为什么忽然不可用。这些细节写在博客的示例里，落到生产环境还要跑一遍多轮对话核对缓存命中。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>收尾看那串网格上限，单卡 H200 三千万节点、四卡六千万节点，给评估自己硬件的人一条起跑线。</p>
+          <p>官方示例里 removed_tools 与 added_tools 写在同一条 system_input 的那段，删了再加的顺序决定工具能否原地替换。</p>
         </aside>
   
 </article>
@@ -730,21 +730,21 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
 
 <footer class="foot">
-  <p><strong>EveryNews.</strong> · Issue No.025 · 每日 AI 讀報雜誌</p>
+  <p><strong>EveryNews.</strong> · Issue No.026 · 每日 AI 讀報雜誌</p>
   <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
 </footer>
 
 <button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
 <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
   <div class="mobile-sheet">
-    <div class="sheet-head"><strong>本期目錄 · Issue No.025</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    <div class="sheet-head"><strong>本期目錄 · Issue No.026</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#prelude-9b" data-toc="prelude-9b"><span class="toc-no">01</span><span>十万亿 token 与三十五种语言，Prelude 9B 先交基座</span></a></li><li><a class="toc-link" href="#minimax-m4" data-toc="minimax-m4"><span class="toc-no">02</span><span>二点七四万亿参数先发报告，M4 权重还说 soon</span></a></li><li><a class="toc-link" href="#molmo3" data-toc="molmo3"><span class="toc-no">03</span><span>指向 token 把深度和分割塞进视觉模型，Molmo 3 拿到八十三</span></a></li><li><a class="toc-link" href="#visionpsy2" data-toc="visionpsy2"><span class="toc-no">04</span><span>四亿九千万参数，VisionPsy2 把端侧峰值内存压到九百九十八 MiB</span></a></li><li><a class="toc-link" href="#deepseek-4090" data-toc="deepseek-4090"><span class="toc-no">05</span><span>单张 4090 跑 748B，代价是四百六十八 GiB 主机内存</span></a></li>
+    <li><a class="toc-link" href="#qwen4-ondevice" data-toc="qwen4-ondevice"><span class="toc-no">01</span><span>三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</span></a></li><li><a class="toc-link" href="#medgemma2" data-toc="medgemma2"><span class="toc-no">02</span><span>从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</span></a></li><li><a class="toc-link" href="#flux31" data-toc="flux31"><span class="toc-no">03</span><span>一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</span></a></li><li><a class="toc-link" href="#mai-transcribe" data-toc="mai-transcribe"><span class="toc-no">04</span><span>一百万像素三秒出图，FLUX 3.1 把价格写在两档里</span></a></li><li><a class="toc-link" href="#llamacpp111" data-toc="llamacpp111"><span class="toc-no">05</span><span>Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>开放权重落后几个月，先把尺子说清</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>四万次碰撞仿真，把小时级 FEA 压到秒级</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>七个代理先把密码清单交出来，再谈迁移</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>长会话里换规则，让旧轮次继续按缓存计费</span></a></li>
          </ul>
 
   </div>
@@ -917,7 +917,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
     var list = window.EVERYNEWS_ISSUES || [];
     var pager = document.getElementById('issue-pager');
     if (!pager || !list.length) return;
-    var curFile = '20261204.html';
+    var curFile = '20261205.html';
     var idx = list.findIndex(function(x){ return x.file === curFile; });
     if (idx === -1) idx = 0;
     var prevIssue = list[idx + 1];

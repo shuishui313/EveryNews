@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Microsoft AI · 12-04",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查微软官方发布页，页面只有一张抽象配图，没有可引用的图表或界面截图。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "SPEECH RECOGNITION · 語音識別",
+      "headline": ["五种新增语种", "每小时一角美元"],
+      "accentLine": 1,
+      "ghost": "0.10",
+      "num": "0.10",
+      "numLabel": "美元每小时音频",
+      "sub": "MAI Transcribe 2.5 把语言覆盖、关键词偏置和转录价格一起写进发布页。",
+      "rows": [
+        { "k": "速度", "v": "1 小时音频 6 秒转完" },
+        { "k": "关键词", "v": "单次最多 10000 个" }
+      ],
+      "verdict": "FLEURS 榜取 64 语平均，塞尔维亚语因文字系统不同被排除。"
+    },
+    {
+      "type": "specs",
+      "kicker": "WHAT CHANGED · 改了什麼",
+      "headline": ["术语偏置一万", "说话人错误降六成"],
+      "accentLine": 1,
+      "sub": "原先支持的 60 种语言上，词错误率相对下降 23%。",
+      "cells": [
+        { "k": "语言", "t": "65", "d": "自动检测，FLEURS 64 语平均 WER 4.5%" },
+        { "k": "错误率", "t": "-66%", "d": "复杂会议词级说话人分离错误率" },
+        { "k": "渠道", "t": "四处", "d": "Foundry、OpenRouter、Microsoft Labs、Vercel" }
+      ],
+      "note": "速度对比来自微软内部测量，竞品绝对 WER 未公布。"
+    }
+  ]
+}

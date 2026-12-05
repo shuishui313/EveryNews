@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EveryNews · Issue No.026 (2026-12-05)</title>
+<meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
+<script>
+(function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root{
+  --paper:#F6F3EC;
+  --paper-elev:#FCFBF8;
+  --paper-feature:#EFEBE1;
+  --ink:#141318;
+  --ink2:#3F3B4D;
+  --mute:#787287;
+  --line:rgba(20,19,24,.12);
+  --line-strong:#141318;
+  --accent:#3B28CC;
+  --accent-soft:rgba(59,40,204,.07);
+  --stamp:#C84B31;
+  --shadow:0 8px 24px rgba(20,19,24,.05),0 1px 3px rgba(20,19,24,.04);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang TC","PingFang SC","Noto Sans TC","Hiragino Sans GB","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="dark"]{
+  --paper:#0F0F13;
+  --paper-elev:#17171F;
+  --paper-feature:#1C1B26;
+  --ink:#EFECE4;
+  --ink2:#B8B3C7;
+  --mute:#857F96;
+  --line:rgba(255,255,255,.11);
+  --line-strong:#E2DDD2;
+  --accent:#9688FF;
+  --accent-soft:rgba(150,136,255,.12);
+  --stamp:#E06348;
+  --shadow:0 14px 34px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-variant-numeric:tabular-nums;line-height:1.82;font-size:16px;
+  -webkit-font-smoothing:antialiased;line-break:strict;
+  transition:background-color .3s var(--ease),color .3s var(--ease);
+}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button{cursor:pointer}
+
+/* 顶部阅读进度条 */
+.progress-rail{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:100;background:transparent}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--accent));transition:width .1s linear}
+
+/* 唯一合并的单层毛玻璃杂志顶栏（整合期次切换、归档入口、进度与日夜开关） */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1260px;margin:0 auto;padding:9px clamp(18px,4vw,52px);
+  display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mini-brand{font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.topbar-sep{color:var(--line);user-select:none}
+.issue-switcher{display:inline-flex;align-items:center;gap:8px}
+.issue-switcher select{
+  font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink);cursor:pointer;
+}
+.issue-switcher select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.archive-link{font-size:12.5px;font-weight:600;color:var(--accent);padding:3px 6px}
+.archive-link:hover{text-decoration:underline}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.issue-nav-hint{font-family:var(--mono);font-size:11px;color:var(--mute);display:none}
+@media(min-width:900px){.issue-nav-hint{display:inline}}
+.read-pct{font-family:var(--mono);font-size:11.5px;color:var(--mute);min-width:36px;text-align:right}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink2);
+  font-size:12px;font-weight:600;transition:border-color .2s,transform .2s var(--ease);
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-dot{width:7px;height:7px;border-radius:50%;background:var(--stamp)}
+
+/* 瑞士现代杂志报头 Masthead */
+.masthead{max-width:1260px;margin:0 auto;padding:clamp(28px,4.2vw,52px) clamp(18px,4vw,52px) 0}
+.masthead-meta{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;
+}
+.stamp-pill{display:inline-flex;align-items:center;gap:8px;color:var(--stamp);font-weight:700}
+.stamp-pill::before{content:"";width:7px;height:7px;border-radius:1.5px;background:var(--stamp)}
+.masthead-hero{
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;
+  padding:clamp(24px,3.6vw,42px) 0 clamp(24px,3.2vw,36px);
+  border-bottom:2px solid var(--line-strong);
+}
+.journal-name{
+  font-size:clamp(42px,6.8vw,82px);font-weight:900;
+  line-height:.95;letter-spacing:-.045em;margin:0;
+}
+.journal-name span{color:var(--accent)}
+.journal-sub{
+  margin:14px 0 0;font-size:clamp(15px,1.4vw,17.5px);color:var(--ink2);max-width:52ch;line-height:1.68;
+}
+.issue-box{
+  text-align:right;border-left:1px solid var(--line);padding-left:28px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+}
+.issue-box .ib-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--stamp);font-weight:700}
+.issue-box .ib-date{font-size:clamp(26px,2.8vw,34px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.stat{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin:4px 0 0}
+
+.jump-compat{display:none}
+
+/* 双栏瑞士网格：左侧吸附目录 + 右侧主内容区 */
+.mag-shell{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 80px;
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4.5vw,60px);align-items:start;
+}
+.toc-rail{
+  position:sticky;top:64px;padding:32px 22px 24px 0;
+  border-right:1px solid var(--line);
+}
+.toc-head{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+  text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;
+}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline;
+  padding:7px 10px;border-radius:5px;font-size:13px;line-height:1.45;color:var(--ink2);
+  border-left:2px solid transparent;transition:all .2s var(--ease);
+}
+.toc-link:hover{background:var(--accent-soft);color:var(--ink)}
+.toc-link.is-active{
+  background:var(--accent-soft);color:var(--ink);font-weight:700;
+  border-left-color:var(--stamp);transform:translateX(2px);
+}
+.toc-no{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.toc-link.is-active .toc-no{color:var(--stamp);font-weight:700}
+.toc-sec-label{
+  margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+}
+.toc-kbd{
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;color:var(--mute);line-height:1.6;
+}
+.toc-kbd kbd{
+  padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--paper-elev);font-size:10px;
+}
+
+/* 新闻条目版面 */
+.mag-main{min-width:0}
+.story{padding:clamp(34px,4.2vw,52px) 0;border-bottom:1px solid var(--line)}
+.story.is-lead{padding-top:clamp(28px,3.4vw,42px)}
+.story-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.story-folio{
+  font-size:24px;font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.04em;
+}
+.story-rubric{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);background:var(--paper-elev);
+}
+.lead-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;font-weight:700;
+  padding:3px 9px;border-radius:4px;background:var(--stamp);color:#FAF8F4;
+}
+.story-title{
+  font-size:clamp(22px,2.8vw,32px);font-weight:800;
+  line-height:1.28;letter-spacing:-.025em;margin:0 0 22px;color:var(--ink);
+}
+.story.is-lead .story-title{font-size:clamp(25px,3.2vw,36px)}
+
+/* 图版阵列：统一左对齐与满宽瑞士网格，与正文、档案卡、分割线右边缘严丝合缝对齐 */
+.plate-wrap{margin:0 0 24px;width:100%}
+.strip{display:grid;gap:clamp(12px,1.8vw,20px);width:100%}
+.strip-1{grid-template-columns:minmax(0,1fr);max-width:480px}
+.strip-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plate{margin:0;display:flex;flex-direction:column;gap:7px}
+.plate.wide{grid-column:span 2}
+.strip-1 .plate.wide{grid-column:span 1;max-width:680px}
+.shot{
+  position:relative;display:block;border-radius:6px;overflow:hidden;
+  border:1px solid var(--line);background:var(--paper-elev);box-shadow:var(--shadow);
+  cursor:zoom-in;transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .22s;
+}
+.shot:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 36px rgba(20,19,24,.11)}
+.shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .45s var(--ease),filter .3s}
+html[data-theme="dark"] .shot img{filter:brightness(.93) contrast(1.02)}
+html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
+.plate.wide .shot img{aspect-ratio:16/9;object-fit:contain}
+.shot:hover img{transform:scale(1.015)}
+.zoom-pill{
+  position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:99px;
+  background:rgba(20,19,24,.78);color:#FAF8F4;font-size:11px;font-family:var(--mono);
+  opacity:0;transform:translateY(4px);transition:all .22s var(--ease);pointer-events:none;
+}
+.shot:hover .zoom-pill{opacity:1;transform:translateY(0)}
+.plate figcaption{
+  display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.08em;color:var(--mute);padding:0 2px;
+}
+
+/* 正文与按钮区：100% 撑满主阅读栏，消除右侧参差留白 */
+.story-body{width:100%}
+.post p{margin:0 0 1em;font-size:16.5px;line-height:1.9;color:var(--ink);text-align:justify}
+.story-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.src-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:6px;
+  border:1px solid var(--line);background:var(--paper-elev);font-size:13px;font-weight:600;
+  transition:all .22s var(--ease);
+}
+.src-btn small{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+.src-btn i{font-style:normal;color:var(--accent);transition:transform .22s var(--ease)}
+.src-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.src-btn:hover i{transform:translate(2px,-2px)}
+.share-btn{
+  padding:7px 12px;border-radius:6px;border:1px solid transparent;background:transparent;
+  color:var(--mute);font-size:12.5px;transition:all .2s;
+}
+.share-btn:hover{border-color:var(--line);background:var(--paper-elev);color:var(--ink)}
+
+/* 手风琴核验档案卡 */
+.dossier{margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);overflow:hidden}
+.dossier-btn{
+  width:100%;display:flex;align-items:center;gap:10px;padding:10px 15px;
+  background:transparent;border:none;color:var(--ink2);text-align:left;transition:background .2s;
+}
+.dossier-btn:hover{background:var(--accent-soft)}
+.dossier-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em}
+.dossier-label i{width:6px;height:6px;border-radius:1px;background:var(--accent);display:inline-block}
+.dossier-count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.dossier-icon{
+  width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:15px;color:var(--accent);transition:transform .28s var(--ease);
+}
+.dossier[data-open="true"] .dossier-icon{transform:rotate(45deg)}
+.dossier-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.dossier[data-open="true"] .dossier-panel{grid-template-rows:1fr}
+.dossier-inner{overflow:hidden}
+.dossier-inner table{width:100%;border-collapse:collapse;border-top:1px solid var(--line);font-size:13.5px}
+.dossier-inner th{
+  text-align:left;vertical-align:top;white-space:nowrap;color:var(--mute);
+  font-family:var(--mono);font-weight:600;padding:8px 18px 8px 15px;width:1%;
+}
+.dossier-inner td{padding:8px 15px 8px 0;border-bottom:1px solid var(--line);color:var(--ink2);overflow-wrap:anywhere}
+.dossier-inner tr:last-child td{border-bottom:none}
+.inline-url{color:var(--accent);word-break:break-all}
+.inline-url:hover{text-decoration:underline}
+
+/* 深度专栏 Feature Well（东方现代编辑感：顶线规格栏 + 首段导语竖线提亮） */
+.feature-well{
+  margin-top:52px;padding:clamp(28px,4vw,48px);border-radius:8px;
+  background:var(--paper-feature);border-top:2px solid var(--line-strong);
+}
+.feature-header{
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;
+  padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.feature-header h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0;letter-spacing:-.025em}
+.feature-header span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--stamp);font-weight:700}
+.essay{padding:34px 0;border-bottom:1px solid var(--line)}
+.essay:last-child{border-bottom:none;padding-bottom:4px}
+.essay-kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.essay-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;font-weight:700;
+  padding:3px 8px;background:var(--ink);color:var(--paper);border-radius:3px;
+}
+.essay-stat{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.essay-title{
+  font-size:clamp(21px,2.5vw,28px);font-weight:800;
+  margin:0 0 20px;line-height:1.3;letter-spacing:-.02em;
+}
+.essay-brief{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  margin:0 0 26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.brief-cell{display:flex;flex-direction:column;gap:5px}
+.brief-cell .bk{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--stamp);font-weight:700}
+.brief-cell .bv{font-size:13px;line-height:1.58;color:var(--ink2);overflow-wrap:anywhere}
+.essay-prose{width:100%}
+.essay-prose p{margin:0 0 1.12em;font-size:16.5px;line-height:1.92;color:var(--ink);text-align:justify}
+.essay-prose p.essay-lead{
+  font-size:17.2px;font-weight:500;padding-left:16px;
+  border-left:3px solid var(--accent);color:var(--ink);
+}
+.editor-note{
+  margin:22px 0 16px;padding:14px 18px;border-left:3px solid var(--stamp);
+  background:var(--paper-elev);border-radius:0 6px 6px 0;width:100%;
+}
+.editor-note .en-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--stamp);font-weight:700;margin-bottom:5px}
+.editor-note p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink2)}
+
+/* 前后期翻页与页脚 */
+.issue-pager{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 36px;
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.pager-card{
+  padding:18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);
+  display:flex;flex-direction:column;gap:4px;transition:all .22s var(--ease);
+}
+.pager-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager-card.next{text-align:right}
+.pager-card small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.pager-card strong{font-size:17px;font-weight:700}
+
+.foot{
+  max-width:1260px;margin:0 auto;padding:26px clamp(18px,4vw,52px) 60px;
+  border-top:2px solid var(--line-strong);color:var(--mute);font-size:13px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.foot p{margin:0}
+
+/* 移动端悬浮目录抽屉 */
+.fab-toc{
+  display:none;position:fixed;right:18px;bottom:20px;z-index:85;
+  padding:10px 16px;border-radius:99px;border:1px solid var(--line);
+  background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;
+  box-shadow:0 10px 26px rgba(0,0,0,.22);
+}
+.mobile-drawer{
+  position:fixed;inset:0;z-index:95;background:rgba(12,11,16,.58);
+  backdrop-filter:blur(4px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;
+  transition:opacity .26s var(--ease);
+}
+.mobile-drawer.is-open{opacity:1;pointer-events:auto}
+.mobile-sheet{
+  width:100%;max-height:76vh;overflow-y:auto;background:var(--paper-elev);
+  border-radius:16px 16px 0 0;padding:20px 20px 30px;
+  transform:translateY(100%);transition:transform .3s var(--ease);
+}
+.mobile-drawer.is-open .mobile-sheet{transform:translateY(0)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sheet-head strong{font-size:16px;font-weight:800}
+.sheet-close{border:none;background:transparent;color:var(--mute);font-size:22px;line-height:1}
+
+/* 灯箱 */
+.lightbox{
+  position:fixed;inset:0;background:rgba(12,11,18,.92);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:110;padding:24px;opacity:0;pointer-events:none;transition:opacity .24s var(--ease);
+}
+.lightbox.is-open{opacity:1;pointer-events:auto}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;max-width:92vw;max-height:82vh}
+.lb-stage img{max-width:92vw;max-height:82vh;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .28s var(--ease)}
+.lightbox.is-open .lb-stage img{transform:scale(1)}
+.lb-nav{
+  position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;
+  font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.lb-nav:hover{background:rgba(255,255,255,.2)}
+.lb-prev{left:20px}
+.lb-next{right:20px}
+.lb-close{
+  position:fixed;top:18px;right:22px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:20px;
+}
+.lb-bar{margin-top:14px;color:rgba(255,255,255,.82);font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-align:center}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;
+  background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:99px;
+  font-size:13px;font-weight:600;z-index:120;pointer-events:none;transition:all .26s var(--ease);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:1024px){
+  .mag-shell{grid-template-columns:1fr}
+  .toc-rail{display:none}
+  .fab-toc{display:inline-flex;align-items:center;gap:6px}
+}
+@media (max-width:760px){
+  .masthead-hero{grid-template-columns:1fr;gap:16px}
+  .issue-box{text-align:left;border-left:none;border-top:1px solid var(--line);padding:14px 0 0}
+  .strip-2,.strip-3,.essay-brief{grid-template-columns:1fr}
+  .plate.wide{grid-column:span 1}
+  .issue-pager{grid-template-columns:1fr}
+  .pager-card.next{text-align:left}
+  .lb-nav{bottom:18px;top:auto;transform:none}
+  .lb-prev{left:28%}
+  .lb-next{right:28%}
+}
+</style>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+<header class="topbar issue-nav" data-current="20261205.html">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a href="index.html" class="mini-brand">EveryNews.</a>
+      <span class="topbar-sep">/</span>
+      <div class="issue-switcher">
+        <select id="issue-select" aria-label="切換期次"><option value="20261205.html" selected>No.026 · 2026-12-05</option><option value="archive.html">往期刊物架</option></select>
+        <a href="archive.html" class="archive-link">往期刊物架 →</a>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="issue-nav-hint" id="issue-nav-hint"></span>
+      <span class="read-pct" id="read-pct">0%</span>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換紙本與夜讀模式">
+        <span class="theme-dot"></span><span id="theme-label">夜讀</span>
+      </button>
+    </div>
+  </div>
+</header>
+<script src="issues.js"></script>
+
+<section class="masthead">
+  <div class="masthead-meta">
+    <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
+    <span>SAT · 05 DEC 2026 · 約 5 分鐘讀完</span>
+  </div>
+  <div class="masthead-hero">
+    <div>
+      <h1 class="journal-name">EveryNews<span>.</span></h1>
+      <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
+    </div>
+    <div class="issue-box">
+      <span class="ib-kicker">ISSUE NO. 026 · 週六</span>
+      <div class="ib-date">2026-12-05</div>
+      <p class="stat">5 篇快訊 · 10 張圖版 · 2 篇專欄</p>
+    </div>
+  </div>
+</section>
+
+<nav class="jump jump-compat" aria-hidden="true"><a href="#qwen4-ondevice">① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</a><a href="#medgemma2">② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</a><a href="#flux31">③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</a><a href="#mai-transcribe">④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里</a><a href="#llamacpp111">⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</a></nav>
+
+<div class="mag-shell">
+  <aside class="toc-rail" aria-label="本期目錄">
+    <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#qwen4-ondevice" data-toc="qwen4-ondevice"><span class="toc-no">01</span><span>三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</span></a></li><li><a class="toc-link" href="#medgemma2" data-toc="medgemma2"><span class="toc-no">02</span><span>从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</span></a></li><li><a class="toc-link" href="#flux31" data-toc="flux31"><span class="toc-no">03</span><span>一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</span></a></li><li><a class="toc-link" href="#mai-transcribe" data-toc="mai-transcribe"><span class="toc-no">04</span><span>一百万像素三秒出图，FLUX 3.1 把价格写在两档里</span></a></li><li><a class="toc-link" href="#llamacpp111" data-toc="llamacpp111"><span class="toc-no">05</span><span>Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>七个代理先把密码清单交出来，再谈迁移</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>长会话里换规则，让旧轮次继续按缓存计费</span></a></li>
+         </ul>
+
+    <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
+  </aside>
+
+  <main class="mag-main">
+    <section class="dispatches">
+      <article class="story reveal is-lead" id="qwen4-ondevice" data-spy="qwen4-ondevice">
+  <div class="story-meta">
+    <span class="story-folio">01</span>
+    <span class="story-rubric">阿里 Qwen 团队</span>
+    <span class="lead-badge">COVER STORY · 本期頭條</span>
+  </div>
+  <h3 class="story-title">三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261205/01-qwen4-ondevice-01.webp" data-group="qwen4-ondevice" data-index="0" data-caption="① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重 — 圖版 1/2">
+              <img src="cards/20261205/01-qwen4-ondevice-01.webp" alt="三十五亿主参数之外，Qwen4 把百万上下文装进本地权重" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate wide">
+            <a class="shot" href="cards/20261205/01-qwen4-ondevice-02.webp" data-group="qwen4-ondevice" data-index="1" data-caption="① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重 — 圖版 2/2">
+              <img src="cards/20261205/01-qwen4-ondevice-02.webp" alt="三十五亿主参数之外，Qwen4 把百万上下文装进本地权重" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>阿里 Qwen 团队十二月四日在 Hugging Face 放出 Qwen4-35B-A3B，主参数三百五十亿，加上每层 n-gram 嵌入后总参数约五百六十亿，每个 token 只激活三十八亿，原生支持文本、图像与视频输入，上下文一百万，权重按 Apache-2.0 开放。显存账另算。官方架构图把十段重复块画得很清楚，稀疏注意力先给 prefix 分组打分，再挑最多五百一十二组参与计算，每层二百五十六个专家取八个。llama.cpp、vLLM、SGLang 与 MLX 当天都给了运行路径，混合注意力层眼下不被 LMCache 支持，视频输入还要另装解码组件。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>huggingface.co</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#qwen4-ondevice">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-qwen4-ondevice">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-qwen4-ondevice">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>阿里 Qwen 团队，Qwen4-35B-A3B</td></tr><tr><th>公开节点</th><td>12 月 4 日 Hugging Face 博客与权重</td></tr><tr><th>规格</th><td>主参数约 35B，每 token 激活约 3.8B，另有约 20.5B PLE 参数，总计约 56B</td></tr><tr><th>结构</th><td>256 个路由专家取 8 个加一个共享专家，十段重复块含门控残差与稀疏注意力，原生 1M 上下文</td></tr><tr><th>模态</th><td>文本、图像、视频输入，文本输出，视频需 torchcodec 与 ffmpeg</td></tr><tr><th>开放</th><td>Apache-2.0，BF16、FP8、GGUF Q4_K_M / Q6_K / Q8_0 与 MLX 量化</td></tr><tr><th>生态</th><td>Transformers、llama.cpp、vLLM、SGLang、MLX、TRL 首日适配</td></tr><tr><th>边界</th><td>混合注意力层不被 LMCache 支持，H200 141GB 等是已测配方而非最低配置</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">https://huggingface.co/blog/qwen4</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="medgemma2" data-spy="medgemma2">
+  <div class="story-meta">
+    <span class="story-folio">02</span>
+    <span class="story-rubric">Google Research</span>
+    
+  </div>
+  <h3 class="story-title">从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261205/02-medgemma2-01.webp" data-group="medgemma2" data-index="0" data-caption="② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付 — 圖版 1/2">
+              <img src="cards/20261205/02-medgemma2-01.webp" alt="从五十八GB服务器到四GB手机，MedGemma 2 分三档交付" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate wide">
+            <a class="shot" href="cards/20261205/02-medgemma2-02.webp" data-group="medgemma2" data-index="1" data-caption="② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付 — 圖版 2/2">
+              <img src="cards/20261205/02-medgemma2-02.webp" alt="从五十八GB服务器到四GB手机，MedGemma 2 分三档交付" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>谷歌十二月三日发布 MedGemma 2，基于 Gemma 4 做了三档尺寸，二十六B MoE 每 token 激活四十亿、bf16 推理要约五十八GB 显存，E4B 十六位约十八GB，四到八位混合精度的检查点压到四到五GB，能装进手机离线跑。官方基准图里，旗舰版 MedAgentBench 八十六点三，E4B 版五十三点三，都高过对应的 Gemma 4 基线；AgentEHR 上 E4B 的 F1 从十点二升到二十七点七。模型把链式推理、工具调用和引用原文绑在一起，博客同时写明这些只是基线成绩，输出不能直接拿去指导诊断或治疗。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>research.google</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#medgemma2">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-medgemma2">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-medgemma2">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>Google Research，MedGemma 2</td></tr><tr><th>公开节点</th><td>12 月 3 日官方博客，基于 Gemma 4</td></tr><tr><th>规格</th><td>26B MoE 每 token 激活 4B，bf16 推理约 58GB；E4B bf16 约 18GB；E4B 4/8-bit 混合精度约 4 至 5GB</td></tr><tr><th>成绩</th><td>MedAgentBench 26B 86.3 对 Gemma 4 的 81.3，E4B 53.3 对 48.7；AgentEHR F1 26B 30.7 对 23.5，E4B 27.7 对 10.2</td></tr><tr><th>能力</th><td>链式推理、结构化工具调用、按给定资料回答并引用段落</td></tr><tr><th>边界</th><td>博客未写具体许可证，输出不得直接指导诊断、患者管理或治疗，结果只是基线</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="flux31" data-spy="flux31">
+  <div class="story-meta">
+    <span class="story-folio">03</span>
+    <span class="story-rubric">Microsoft AI</span>
+    
+  </div>
+  <h3 class="story-title">一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261205/03-flux31-01.webp" data-group="flux31" data-index="0" data-caption="③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元 — 圖版 1/2">
+              <img src="cards/20261205/03-flux31-01.webp" alt="一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261205/03-flux31-02.webp" data-group="flux31" data-index="1" data-caption="③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元 — 圖版 2/2">
+              <img src="cards/20261205/03-flux31-02.webp" alt="一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>微软十二月四日发布 MAI Transcribe 2.5，把支持语种从六十种扩到六十五种，单次请求最多塞一万个关键词或术语，价格写在发布页上，每小时音频一毛美元。术语表终于能进请求。官方称一小时音频六秒转完，原先那六十种语言上的 WER 相对降了百分之二十三，复杂会议里说话人分离错误降了百分之六十六，FLEURS 榜在六十四种语言上平均四点五。发布页给的是相对数字和内部测量，各家对照的绝对指标没列出来，塞尔维亚语因为文字系统不统一被排除在 FLEURS 平均之外。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>microsoft.ai</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#flux31">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-flux31">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-flux31">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>Microsoft AI，MAI Transcribe 2.5</td></tr><tr><th>公开节点</th><td>12 月 4 日官方发布页</td></tr><tr><th>规格</th><td>65 种语言与自动检测，单次最多 10000 个关键词偏置</td></tr><tr><th>价格与速度</th><td>每小时音频 0.10 美元，官方称一小时音频六秒转完</td></tr><tr><th>对照</th><td>原 60 语 WER 相对降 23%，复杂会议 WDER 降 66%，FLEURS 64 语平均 WER 4.5%</td></tr><tr><th>渠道</th><td>Microsoft Foundry、OpenRouter、Microsoft Labs、Vercel</td></tr><tr><th>边界</th><td>速度对比来自微软内部测量，竞品绝对 WER 未列；FLEURS 排除塞尔维亚语，其文字系统不统一</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">https://microsoft.ai/news/mai-transcribe-2-5/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="mai-transcribe" data-spy="mai-transcribe">
+  <div class="story-meta">
+    <span class="story-folio">04</span>
+    <span class="story-rubric">Black Forest Labs</span>
+    
+  </div>
+  <h3 class="story-title">一百万像素三秒出图，FLUX 3.1 把价格写在两档里</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261205/04-mai-transcribe-01.webp" data-group="mai-transcribe" data-index="0" data-caption="④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里 — 圖版 1/2">
+              <img src="cards/20261205/04-mai-transcribe-01.webp" alt="一百万像素三秒出图，FLUX 3.1 把价格写在两档里" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261205/04-mai-transcribe-02.webp" data-group="mai-transcribe" data-index="1" data-caption="④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里 — 圖版 2/2">
+              <img src="cards/20261205/04-mai-transcribe-02.webp" alt="一百万像素三秒出图，FLUX 3.1 把价格写在两档里" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>Black Forest Labs 十二月三日放出 FLUX 3.1 Image，一百万像素图像三秒内出图或编辑，一千六百万像素不到十五秒，fast 档每张一分五美元，quality 档三分美元，输入图都算在价里。按张计价写得清楚。官方称在第三方 Elo 排名里比 FLUX 3 Image 高了十四位，也压过 Nano Banana 2.1，但没有给出绝对分数，速度同样是企业自述。权重走企业授权路线，可以按自家素材微调并部署在自己的基础设施上，公开 API 与 Image Studio 先开，高分辨率的单价还没写。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>bfl.ai</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#mai-transcribe">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-mai-transcribe">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-mai-transcribe">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>Black Forest Labs，FLUX 3.1 Image</td></tr><tr><th>公开节点</th><td>12 月 3 日官方博客</td></tr><tr><th>速度</th><td>官方称 1MP 三秒内生成或编辑，16MP 不到十五秒</td></tr><tr><th>价格</th><td>fast 档每 1MP 0.015 美元，quality 档 0.030 美元，输入图含在价内</td></tr><tr><th>排名</th><td>官方称第三方 Elo 较 FLUX 3 Image 升 14 位，高于 Nano Banana 2.1</td></tr><tr><th>渠道</th><td>Image Studio 与 BFL API，企业可授权权重并用自有数据微调</td></tr><tr><th>边界</th><td>未给绝对 Elo 分数，16MP 单价未写，速度与排名均为厂商自述</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener">https://bfl.ai/blog/flux-3-1</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="llamacpp111" data-spy="llamacpp111">
+  <div class="story-meta">
+    <span class="story-folio">05</span>
+    <span class="story-rubric">ggml 团队</span>
+    
+  </div>
+  <h3 class="story-title">Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261205/05-llamacpp111-01.webp" data-group="llamacpp111" data-index="0" data-caption="⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处 — 圖版 1/2">
+              <img src="cards/20261205/05-llamacpp111-01.webp" alt="Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261205/05-llamacpp111-02.webp" data-group="llamacpp111" data-index="1" data-caption="⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处 — 圖版 2/2">
+              <img src="cards/20261205/05-llamacpp111-02.webp" alt="Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>ggml 团队十二月四日发布 llama.cpp v1.1.1，Qwen4-35B-A3B 的聊天模板、词表和解析器当天进版本，Amazon 的一点一万亿参数 Ergo、Apertus v1.5 和 MiniCPM5 MoE 也一起补上。旧脚本要留意两处改动，Metal 移除了头维不是三十二倍数的量化 FlashAttention 内核，决策模型批处理改用 pool spans 与 attention scopes，原先的 decision order 字段被换掉。发布页列的是一串合并记录，新增模型与内核修正混在同一批更新里，没有给跨版本跑分，升级前对着自己的批处理代码核一遍更稳。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>github.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#llamacpp111">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-llamacpp111">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-llamacpp111">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>ggml 团队，llama.cpp v1.1.1</td></tr><tr><th>公开节点</th><td>12 月 4 日 GitHub Release，提交 1579b02</td></tr><tr><th>模型</th><td>新增 Qwen4-35B-A3B 聊天模板与解析器，Amazon 1.1T MoE Ergo 的 MXFP4 转换，Apertus v1.5、MiniCPM5 MoE 与 Inkling-2-Mini 的 DFlash2 draft head</td></tr><tr><th>内核</th><td>Metal 移除头维不是 32 倍数的量化 FlashAttention kernel，另修 ADD chain fusion 与 MoE slot 权重缩放</td></tr><tr><th>API</th><td>#33305 以 pool spans 与 attention scopes 替换 decision order 和 group batch 字段，函数改为 llama_batch_ext_set_pool_span_type</td></tr><tr><th>边界</th><td>发布页列的是合并记录，没有跨版本吞吐对照，改名字段会影响旧批处理代码</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1" target="_blank" rel="noopener">https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article>
+    </section>
+
+    <section class="feature-well reveal">
+            <div class="feature-header">
+              <h2>深度專欄 · Feature Essays</h2>
+              <span>DEEP DIVES · 每日兩篇</span>
+            </div>
+            <article class="essay reveal" id="lect-01" data-spy="lect-01">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 01</span>
+    <span class="essay-stat">648 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">七个代理先把密码清单交出来，再谈迁移</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://factory.com/news/migrate-post-quantum" target="_blank" rel="noopener">https://factory.com/news/migrate-post-quantum</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">Factory 十二月把 migrate-post-quantum 技能开源，读完能拿走的是一条能搬进自己仓库的迁移路径，让代理先盘清经典公钥算法用在哪，再由人决定哪些改动进合并请求。这条路径把审计和修复拆开，前一段交清单，后一段交补丁，中间那道确认始终留给人。</p><p>技能本体是一份约一千七百词的清单，由一个主代理带六个助手跑。三个助手读产品代码，另外三个读依赖、发布链和文档，领队再看运行系统、合并重复事实、按紧迫程度排序。每条发现要附文件和行号，领队会重新打开高优先级条目试着反证。交付物落在几份文件里，排序后的 REPORT、修复计划、覆盖账本、待人工确认清单，还有 CycloneDX 1.6 格式的 cbom.json。</p><p>Zulip 是没参与技能开发的留存代码库，五次运行的均值摆在那里。用技能时参考项的发现率从百分之七十四点六升到百分之九十，困难项从百分之五十一升到百分之八十点五，审计时间从十八分钟变成二十二分钟。有技能那组最差的一次，找到的东西比没技能那组最好的一次还多。排序质量没有稳定改善，也没有出现误报，这两栏别顺手写成好处。</p><p>把这份清单当迁移起点比当审计报告更合适。代理只能看见它能读到的仓库和系统，供应商产品内部、多数企业内部工具都看不到，网页上的声明也验证不了。它不能生成或替换生产密钥，只能写操作说明，修复阶段开的合并请求停在人面前，不会自己合进去。带技能的发现率落在百分之八十二到九十之间，这个区间才是排工时的依据。</p><p>默认走 accelerated 威胁画像并开运行时观察，观察被限定为只读的云与身份查询、DNS 和每个端点一次握手。这一步靠指令约束，没有技术强制，拿只读凭证或者关掉观察更稳妥。目录里每个代码库只有一名评分者，评分者通常知道跑的是哪种方法，每个条件只跑了二到五次，样本量小，换到自己的代码库要重新抽样核对。技能装在支持 Agent Skills 的代理上，Node.js 十八以上就能跑。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>留存代码库那张对照表，把全部参考项和困难项分开列，还把多出来的四分钟写在最后一行。</p>
+        </aside>
+  
+</article><article class="essay reveal" id="lect-02" data-spy="lect-02">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 02</span>
+    <span class="essay-stat">614 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">长会话里换规则，让旧轮次继续按缓存计费</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">谷歌十二月三日给 Gemini API 的 Interactions API 加了会话中途改指令与工具的预览能力，读完能拿走一套做法，不改提示词前缀也能调整代理规则。长会话代理要换一条规则，过去要么把新指令塞进用户消息，权重压不住系统指令，要么重写系统指令，整个历史重新处理一遍，成本与延迟一起涨。</p><p>新做法在下一轮请求里带上一轮的 previous_interaction_id，再把 system_input 作为输入数组的一步放在 user_input 前面。这一步可以带文本，也可以带 added_tools 和 removed_tools。每轮只允许一个 system_input，追加进历史后在剩余会话里持续生效，冲突时最新那条优先。工具更新先删后加，顶层 tools 列表留着不动，就能原地换掉一个函数定义。用 client.interactions.get 可以按顺序取回系统步、用户步和模型输出，多轮代理的调用链有了可核对的轨迹。</p><p>缓存能保住的原因是顶层字段没动。system_input 追加在当前轮边界，先前轮次的 token 序列保持一致，后一轮仍能按缓存价格结算。新指令本身没有单独收费，里面的 token 按模型标准输入价计费，账单上会和缓存命中的部分分开列，查成本时能对上每一轮的花费。官方把这条能力给到全部 Gemini 4 模型，走 v1beta 端点，Gemini Enterprise Agent Platform 的支持还在路上。</p><p>把编排控制和权限控制分开看，这套接口才不会用错。system_input 与顶层系统指令同权，能压过用户消息，所以不受信任的外部内容不能塞进去。工具列表的增删只改模型能看到什么，每一次函数调用仍要应用后端自己授权。眼下只支持函数工具，MCP 服务器工具不在范围内，靠 MCP 接外部系统的代理得另找办法。</p><p>预览状态意味着字段和行为还可能变，代码里把 system_input 的构造收在一处，方便跟着接口调整。把新指令放进用户消息看着省事，优先级和缓存两头都吃亏。移除工具时官方建议附一句说明，让模型能解释某项操作为什么忽然不可用。这些细节写在博客的示例里，落到生产环境还要跑一遍多轮对话核对缓存命中。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>官方示例里 removed_tools 与 added_tools 写在同一条 system_input 的那段，删了再加的顺序决定工具能否原地替换。</p>
+        </aside>
+  
+</article>
+          </section>
+  </main>
+</div>
+
+<nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
+
+<footer class="foot">
+  <p><strong>EveryNews.</strong> · Issue No.026 · 每日 AI 讀報雜誌</p>
+  <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
+</footer>
+
+<button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-sheet">
+    <div class="sheet-head"><strong>本期目錄 · Issue No.026</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#qwen4-ondevice" data-toc="qwen4-ondevice"><span class="toc-no">01</span><span>三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</span></a></li><li><a class="toc-link" href="#medgemma2" data-toc="medgemma2"><span class="toc-no">02</span><span>从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</span></a></li><li><a class="toc-link" href="#flux31" data-toc="flux31"><span class="toc-no">03</span><span>一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</span></a></li><li><a class="toc-link" href="#mai-transcribe" data-toc="mai-transcribe"><span class="toc-no">04</span><span>一百万像素三秒出图，FLUX 3.1 把价格写在两档里</span></a></li><li><a class="toc-link" href="#llamacpp111" data-toc="llamacpp111"><span class="toc-no">05</span><span>Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>七个代理先把密码清单交出来，再谈迁移</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>长会话里换规则，让旧轮次继续按缓存计费</span></a></li>
+         </ul>
+
+  </div>
+</div>
+
+<div class="lightbox" id="lb" aria-hidden="true">
+  <button type="button" class="lb-close" id="lb-close" aria-label="關閉">×</button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一張">‹</button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一張">›</button>
+  <div class="lb-bar" id="lb-cap"></div>
+</div>
+
+<div class="toast" id="toast">已複製連結</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var tBtn = document.getElementById('theme-toggle');
+  var tLab = document.getElementById('theme-label');
+  function toggleTheme(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('everynews-theme', next); } catch(e){}
+    syncThemeLabel();
+  }
+  function syncThemeLabel(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (tLab) tLab.textContent = dark ? '紙本' : '夜讀';
+  }
+  syncThemeLabel();
+  if (tBtn) tBtn.addEventListener('click', toggleTheme);
+
+  var pBar = document.getElementById('progress-bar');
+  var pTxt = document.getElementById('read-pct');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / h) * 100))) : 0;
+    if (pBar) pBar.style.width = pct + '%';
+    if (pTxt) pTxt.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reveals = document.querySelectorAll('.reveal');
+  var spyTargets = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+  var activeSpyIdx = 0;
+
+  if ('IntersectionObserver' in window) {
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          revObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el){ revObs.observe(el); });
+
+    var tocLinks = document.querySelectorAll('[data-toc]');
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = en.target.getAttribute('data-spy');
+          var found = spyTargets.indexOf(en.target);
+          if (found !== -1) activeSpyIdx = found;
+          tocLinks.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('data-toc') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px' });
+    spyTargets.forEach(function(el){ spyObs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  document.querySelectorAll('.dossier-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.dossier');
+      var open = box.getAttribute('data-open') === 'true';
+      box.setAttribute('data-open', open ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-on'); }, 1800);
+  }
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var hash = btn.getAttribute('data-copy') || '';
+      var url = location.origin + location.pathname + hash;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ showToast('已複製本節連結'); });
+      } else {
+        location.hash = hash;
+        showToast('已定位至本節');
+      }
+    });
+  });
+
+  var drawer = document.getElementById('mobile-drawer');
+  var fab = document.getElementById('fab-toc');
+  var sClose = document.getElementById('sheet-close');
+  function closeDrawer(){ if (drawer) drawer.classList.remove('is-open'); }
+  if (fab && drawer) fab.addEventListener('click', function(){ drawer.classList.add('is-open'); });
+  if (sClose) sClose.addEventListener('click', closeDrawer);
+  if (drawer) {
+    drawer.addEventListener('click', function(e){
+      if (e.target === drawer || e.target.closest('[data-toc]')) closeDrawer();
+    });
+  }
+
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lbClose = document.getElementById('lb-close');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var curIdx = -1;
+
+  function openAt(idx){
+    if (!shots.length || idx < 0 || idx >= shots.length) return;
+    curIdx = idx;
+    var a = shots[curIdx];
+    lbImg.src = a.getAttribute('href') || a.querySelector('img').src;
+    lbCap.textContent = (a.getAttribute('data-caption') || '') + '  ·  全刊圖版 ' + (curIdx + 1) + ' / ' + shots.length;
+    lb.classList.add('is-open');
+    lbPrev.style.display = shots.length > 1 ? '' : 'none';
+    lbNext.style.display = shots.length > 1 ? '' : 'none';
+  }
+  function closeLb(){ lb.classList.remove('is-open'); curIdx = -1; }
+  shots.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); openAt(i); });
+  });
+  if (lbPrev) lbPrev.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx - 1 + shots.length) % shots.length); });
+  if (lbNext) lbNext.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx + 1) % shots.length); });
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  if (lb) lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) || '';
+    if (lb && lb.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') openAt((curIdx - 1 + shots.length) % shots.length);
+      if (e.key === 'ArrowRight') openAt((curIdx + 1) % shots.length);
+      return;
+    }
+    if (/INPUT|SELECT|TEXTAREA/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 't' || e.key === 'T') { toggleTheme(); showToast(root.getAttribute('data-theme') === 'dark' ? '已切換至夜讀模式' : '已切換至紙本模式'); }
+    if ((e.key === 'j' || e.key === 'J') && spyTargets.length) {
+      activeSpyIdx = Math.min(spyTargets.length - 1, activeSpyIdx + 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if ((e.key === 'k' || e.key === 'K') && spyTargets.length) {
+      activeSpyIdx = Math.max(0, activeSpyIdx - 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', function(){
+    var list = window.EVERYNEWS_ISSUES || [];
+    var pager = document.getElementById('issue-pager');
+    if (!pager || !list.length) return;
+    var curFile = '20261205.html';
+    var idx = list.findIndex(function(x){ return x.file === curFile; });
+    if (idx === -1) idx = 0;
+    var prevIssue = list[idx + 1];
+    var nextIssue = idx > 0 ? list[idx - 1] : null;
+    var html = '';
+    if (prevIssue) {
+      html += '<a class="pager-card prev" href="' + prevIssue.file + '"><small>← PREVIOUS ISSUE · 上一刊</small><strong>' + prevIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card prev" href="archive.html"><small>BACK ISSUES · 往期刊物架</small><strong>查看全部歷史期次</strong></a>';
+    }
+    if (nextIssue) {
+      html += '<a class="pager-card next" href="' + nextIssue.file + '"><small>NEXT ISSUE · 下一刊 →</small><strong>' + nextIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card next" href="archive.html"><small>ALL ISSUES · 共 ' + list.length + ' 期 →</small><strong>進入往期刊物架篩選</strong></a>';
+    }
+    pager.innerHTML = html;
+  });
+})();
+</script>
+</body>
+</html>
