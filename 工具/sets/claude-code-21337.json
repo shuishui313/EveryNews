@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Anthropic · Claude Code 2.1.337 · 12-05",
+  "date": "2026.12.05",
+  "noImageReason": "已跑 grab.sh 查 Claude Code 官方 CHANGELOG，页面是纯文本更新记录，没有信息图或界面截图。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "DEV TOOLING · 開發工具",
+      "headline": ["插件地址直接粘", "运行中的技能转后台"],
+      "accentLine": 1,
+      "sub": "2.1.337 把 git@、https 与 owner/repo 三种写法都接进 /plugin install。",
+      "num": "2.1.337",
+      "numLabel": "版本号",
+      "chips": [
+        { "t": "Desktop" },
+        { "t": "云端会话" },
+        { "t": "Remote Control" }
+      ],
+      "note": "第三方模型服务 provider 不支持后台技能。"
+    },
+    {
+      "type": "steps",
+      "kicker": "HOW TO USE · 怎么用",
+      "headline": ["装插件只差一个地址", "后台开关按技能设定"],
+      "accentLine": 1,
+      "steps": [
+        { "n": "01", "t": "粘地址", "d": "/plugin install 后面接 git@、https 或 owner/repo" },
+        { "n": "02", "t": "转后台", "d": "运行中的技能选 Run in background，当前工作不中断" },
+        { "n": "03", "t": "留前台", "d": "技能 frontmatter 写 background false 就不转后台" }
+      ],
+      "verdict": "后台能力覆盖桌面、云端与远程控制会话，第三方供应商不在范围内。"
+    }
+  ]
+}

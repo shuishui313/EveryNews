@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Anthropic Research · 12-04",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 Anthropic 研究原文，页面曲线由脚本绘制，抓不到可引用的静态图片文件。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "FRONTIER PACING · 前沿節奏",
+      "headline": ["loss 量不到全部能力", "算力线也画不住"],
+      "accentLine": 1,
+      "sub": "Anthropic 公开自研模型 loss 曲线，回应 OpenAI 用单一损失值设共同减速线的提议。",
+      "rows": [
+        { "k": "训练算力", "v": "多数 Claude 低于 1e26 FLOPs", "d": "今年发布的型号，含前沿能力模型", "on": false },
+        { "k": "能力跳变", "v": "AECI 127 → 142.5 → 149", "d": "GPT-4o、o1、o3，loss 几乎没动", "on": true },
+        { "k": "下降速度", "v": "约快 4 至 10 倍", "d": "METR 估 OpenAI loss 自 2026 年初的加速", "on": false }
+      ],
+      "note": "两家评估集与计量单位不同，绝对 loss 不能直接横比。"
+    },
+    {
+      "type": "quote",
+      "kicker": "WHAT THE CURVE MISSES · 曲線之外",
+      "headline": ["曲线只量到压缩能力", "强化学习的跃迁藏在别处"],
+      "accentLine": 0,
+      "quote": [
+        "[[预训练 loss]] 是有用的指标，单独拿来做减速线不够",
+        "只压住 loss 会把能力增长推向强化学习那条更难观察的路"
+      ],
+      "by": "Jared Kaplan · Anthropic 联合创始人兼首席科学官",
+      "rows": [
+        { "k": "可操纵", "v": "训练日程与评估分布都能改动 loss" },
+        { "k": "替代读数", "v": "ECI、规避监控评估、AI 研发加速程度" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "GitHub Changelog · 12-04",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 GitHub Changelog 条目页，正文是纯文本规则说明，没有信息图或截图。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "APP SECURITY · 應用安全",
+      "kicker": "TOKEN EXPIRY · 令牌到期",
+      "headline": ["新应用不能关掉过期", "令牌八小时换一把"],
+      "accentLine": 1,
+      "lines": [
+        "[[2027 年 1 月 5 日]] 起，新注册的 GitHub Apps 与 OAuth apps 只能签发过期用户令牌",
+        "GitHub.com 与 GHE.com 同步执行，注册页不再提供关闭过期的选项"
+      ],
+      "by": "已经签发的令牌不受影响"
+    },
+    {
+      "type": "diagram",
+      "kicker": "MIGRATION PATH · 遷移路徑",
+      "headline": ["续期动作落在应用侧", "用户不必重新登录"],
+      "accentLine": 1,
+      "nodes": [
+        { "box": "注册新应用", "lab": "过期选项被移除" },
+        { "box": "用户授权", "lab": "签发 access token" },
+        { "box": "八小时后", "lab": "refresh token 续期", "tone": "fill" },
+        { "box": "继续调用", "lab": "SDK 需支持刷新流程" }
+      ],
+      "arrows": [
+        { "label": "新注册起" },
+        { "label": "令牌到期" },
+        { "label": "换新令牌" }
+      ],
+      "sub": "迁移工作集中在认证 SDK 与刷新流程，旧令牌按原有效期走完。",
+      "verdict": "上线前核对 SDK 是否已经实现 refresh token flow。"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Cognition Blog · 12-03",
+  "date": "2026.12.03",
+  "noImageReason": "已跑 grab.sh 查 Cognition 官方融资公告，正文没有图表或界面截图，只有品牌标识。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "FUNDING · 融資",
+      "headline": ["估值七百八十亿美元", "年化收入十四亿美元"],
+      "accentLine": 1,
+      "ghost": "78B",
+      "num": "78",
+      "numLabel": "十亿美元估值",
+      "sub": "Cognition 官方博客公布超过 30 亿美元新融资，五家机构联合领投。",
+      "rows": [
+        { "k": "收入", "v": "9 亿 → 超 14 亿美元", "d": "相对上一轮融资时点" },
+        { "k": "用量", "v": "每日合并 PR 增 95%", "d": "约两成会话涉及安全" }
+      ],
+      "verdict": "资金投向常驻代理与软件安全两条线。"
+    },
+    {
+      "type": "mosaic",
+      "kicker": "WHERE THE MONEY GOES · 錢往哪去",
+      "headline": ["代理同事与安全线", "两条都写进公告"],
+      "accentLine": 1,
+      "cells": [
+        { "n": "01", "t": "Devin Bots", "d": "像同事团队一样工作的代理，官方称增长最快", "main": true },
+        { "n": "02", "t": "Security 2.0", "d": "安全扫描量两个月增五倍" },
+        { "n": "03", "t": "客户样本", "d": "花旗 1.4 万工程师，官方称省三成供应商支出" }
+      ],
+      "verdict": "这些数字都来自公司自述，没有第三方审计。"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EveryNews · Issue No.026 (2026-12-05)</title>
+<title>EveryNews · Issue No.027 (2026-12-06)</title>
 <meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
 <script>
 (function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -405,13 +405,13 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <body>
 <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
 
-<header class="topbar issue-nav" data-current="20261205.html">
+<header class="topbar issue-nav" data-current="20261206.html">
   <div class="topbar-inner">
     <div class="topbar-left">
       <a href="index.html" class="mini-brand">EveryNews.</a>
       <span class="topbar-sep">/</span>
       <div class="issue-switcher">
-        <select id="issue-select" aria-label="切換期次"><option value="20261205.html" selected>No.026 · 2026-12-05</option><option value="archive.html">往期刊物架</option></select>
+        <select id="issue-select" aria-label="切換期次"><option value="20261206.html" selected>No.027 · 2026-12-06</option><option value="archive.html">往期刊物架</option></select>
         <a href="archive.html" class="archive-link">往期刊物架 →</a>
       </div>
     </div>
@@ -429,7 +429,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <section class="masthead">
   <div class="masthead-meta">
     <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
-    <span>SAT · 05 DEC 2026 · 約 5 分鐘讀完</span>
+    <span>SUN · 06 DEC 2026 · 約 6 分鐘讀完</span>
   </div>
   <div class="masthead-hero">
     <div>
@@ -437,25 +437,25 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
       <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
     </div>
     <div class="issue-box">
-      <span class="ib-kicker">ISSUE NO. 026 · 週六</span>
-      <div class="ib-date">2026-12-05</div>
-      <p class="stat">5 篇快訊 · 10 張圖版 · 2 篇專欄</p>
+      <span class="ib-kicker">ISSUE NO. 027 · 週日</span>
+      <div class="ib-date">2026-12-06</div>
+      <p class="stat">6 篇快訊 · 12 張圖版 · 2 篇專欄</p>
     </div>
   </div>
 </section>
 
-<nav class="jump jump-compat" aria-hidden="true"><a href="#qwen4-ondevice">① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</a><a href="#medgemma2">② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</a><a href="#flux31">③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</a><a href="#mai-transcribe">④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里</a><a href="#llamacpp111">⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</a></nav>
+<nav class="jump jump-compat" aria-hidden="true"><a href="#anthropic-pacing">① 预训练曲线摊开后，loss 那条减速线露出缺口</a><a href="#github-expiring-tokens">② 新应用不能关掉过期，GitHub 把八小时写进令牌</a><a href="#ash-jetson">③ 参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson</a><a href="#claude-code-21337">④ 插件地址直接粘，Claude Code 把技能转到后台</a><a href="#openai-exotic-sphere">⑤ 奇异四维球面写进预印本，形式化覆盖留在仓库说明里</a><a href="#cognition-78b">⑥ 估值抬到七百八十亿，Cognition 把收入账一起摆出来</a></nav>
 
 <div class="mag-shell">
   <aside class="toc-rail" aria-label="本期目錄">
     <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#qwen4-ondevice" data-toc="qwen4-ondevice"><span class="toc-no">01</span><span>三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</span></a></li><li><a class="toc-link" href="#medgemma2" data-toc="medgemma2"><span class="toc-no">02</span><span>从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</span></a></li><li><a class="toc-link" href="#flux31" data-toc="flux31"><span class="toc-no">03</span><span>一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</span></a></li><li><a class="toc-link" href="#mai-transcribe" data-toc="mai-transcribe"><span class="toc-no">04</span><span>一百万像素三秒出图，FLUX 3.1 把价格写在两档里</span></a></li><li><a class="toc-link" href="#llamacpp111" data-toc="llamacpp111"><span class="toc-no">05</span><span>Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</span></a></li>
+    <li><a class="toc-link" href="#anthropic-pacing" data-toc="anthropic-pacing"><span class="toc-no">01</span><span>预训练曲线摊开后，loss 那条减速线露出缺口</span></a></li><li><a class="toc-link" href="#github-expiring-tokens" data-toc="github-expiring-tokens"><span class="toc-no">02</span><span>新应用不能关掉过期，GitHub 把八小时写进令牌</span></a></li><li><a class="toc-link" href="#ash-jetson" data-toc="ash-jetson"><span class="toc-no">03</span><span>参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson</span></a></li><li><a class="toc-link" href="#claude-code-21337" data-toc="claude-code-21337"><span class="toc-no">04</span><span>插件地址直接粘，Claude Code 把技能转到后台</span></a></li><li><a class="toc-link" href="#openai-exotic-sphere" data-toc="openai-exotic-sphere"><span class="toc-no">05</span><span>奇异四维球面写进预印本，形式化覆盖留在仓库说明里</span></a></li><li><a class="toc-link" href="#cognition-78b" data-toc="cognition-78b"><span class="toc-no">06</span><span>估值抬到七百八十亿，Cognition 把收入账一起摆出来</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>七个代理先把密码清单交出来，再谈迁移</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>长会话里换规则，让旧轮次继续按缓存计费</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>把节假日写进预测请求，Chronos-3 要先过一道翻译</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>轨迹摊开之后，AI 数学证明该核到哪一层</span></a></li>
          </ul>
 
     <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
@@ -463,227 +463,272 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 
   <main class="mag-main">
     <section class="dispatches">
-      <article class="story reveal is-lead" id="qwen4-ondevice" data-spy="qwen4-ondevice">
+      <article class="story reveal is-lead" id="anthropic-pacing" data-spy="anthropic-pacing">
   <div class="story-meta">
     <span class="story-folio">01</span>
-    <span class="story-rubric">阿里 Qwen 团队</span>
+    <span class="story-rubric">Anthropic 研究文章</span>
     <span class="lead-badge">COVER STORY · 本期頭條</span>
   </div>
-  <h3 class="story-title">三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</h3>
+  <h3 class="story-title">预训练曲线摊开后，loss 那条减速线露出缺口</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261205/01-qwen4-ondevice-01.webp" data-group="qwen4-ondevice" data-index="0" data-caption="① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重 — 圖版 1/2">
-              <img src="cards/20261205/01-qwen4-ondevice-01.webp" alt="三十五亿主参数之外，Qwen4 把百万上下文装进本地权重" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261206/01-anthropic-pacing-01.webp" data-group="anthropic-pacing" data-index="0" data-caption="① 预训练曲线摊开后，loss 那条减速线露出缺口 — 圖版 1/2">
+              <img src="cards/20261206/01-anthropic-pacing-01.webp" alt="预训练曲线摊开后，loss 那条减速线露出缺口" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
-          </figure><figure class="plate wide">
-            <a class="shot" href="cards/20261205/01-qwen4-ondevice-02.webp" data-group="qwen4-ondevice" data-index="1" data-caption="① 三十五亿主参数之外，Qwen4 把百万上下文装进本地权重 — 圖版 2/2">
-              <img src="cards/20261205/01-qwen4-ondevice-02.webp" alt="三十五亿主参数之外，Qwen4 把百万上下文装进本地权重" loading="lazy" decoding="async">
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261206/01-anthropic-pacing-02.webp" data-group="anthropic-pacing" data-index="1" data-caption="① 预训练曲线摊开后，loss 那条减速线露出缺口 — 圖版 2/2">
+              <img src="cards/20261206/01-anthropic-pacing-02.webp" alt="预训练曲线摊开后，loss 那条减速线露出缺口" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>阿里 Qwen 团队十二月四日在 Hugging Face 放出 Qwen4-35B-A3B，主参数三百五十亿，加上每层 n-gram 嵌入后总参数约五百六十亿，每个 token 只激活三十八亿，原生支持文本、图像与视频输入，上下文一百万，权重按 Apache-2.0 开放。显存账另算。官方架构图把十段重复块画得很清楚，稀疏注意力先给 prefix 分组打分，再挑最多五百一十二组参与计算，每层二百五十六个专家取八个。llama.cpp、vLLM、SGLang 与 MLX 当天都给了运行路径，混合注意力层眼下不被 LMCache 支持，视频输入还要另装解码组件。</p></div>
+    <div class="post"><p>Anthropic 十二月四日公开了自 2022 年起的预训练 loss 曲线，联合创始人 Jared Kaplan 用它回应 OpenAI 上个月提出的共同减速线。算力账写得很直接，今年多数已发布的 Claude 模型，连同站在前沿的型号，训练算力都低于 10²⁶ FLOPs。作者把 GPT-4o、o1、o3 摆在同一张对照表上，三者 loss 几乎贴在一起，AECI 却从 127 走到 149，强化学习带来的能力增量在损失值上找不到痕迹。两家用的评估集和单位不同，绝对数字不能横比，曲线只适合看各自趋势。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>huggingface.co</small>
+              <small>anthropic.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#qwen4-ondevice">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#anthropic-pacing">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-qwen4-ondevice">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-anthropic-pacing">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-qwen4-ondevice">
+        <div class="dossier-panel" id="facts-anthropic-pacing">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>阿里 Qwen 团队，Qwen4-35B-A3B</td></tr><tr><th>公开节点</th><td>12 月 4 日 Hugging Face 博客与权重</td></tr><tr><th>规格</th><td>主参数约 35B，每 token 激活约 3.8B，另有约 20.5B PLE 参数，总计约 56B</td></tr><tr><th>结构</th><td>256 个路由专家取 8 个加一个共享专家，十段重复块含门控残差与稀疏注意力，原生 1M 上下文</td></tr><tr><th>模态</th><td>文本、图像、视频输入，文本输出，视频需 torchcodec 与 ffmpeg</td></tr><tr><th>开放</th><td>Apache-2.0，BF16、FP8、GGUF Q4_K_M / Q6_K / Q8_0 与 MLX 量化</td></tr><tr><th>生态</th><td>Transformers、llama.cpp、vLLM、SGLang、MLX、TRL 首日适配</td></tr><tr><th>边界</th><td>混合注意力层不被 LMCache 支持，H200 141GB 等是已测配方而非最低配置</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">https://huggingface.co/blog/qwen4</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Anthropic 研究文章，作者 Jared Kaplan</td></tr><tr><th>公开节点</th><td>12 月 4 日前后发布，回应 OpenAI 上月提出的 loss 趋势</td></tr><tr><th>算力</th><td>今年多数已发布 Claude 模型训练算力低于 1e26 FLOPs</td></tr><tr><th>能力对照</th><td>GPT-4o 127、o1 142.5、o3 149，loss 约 0.904 至 0.902</td></tr><tr><th>趋势</th><td>METR 估 OpenAI loss 自 2026 年初下降快约 4 至 10 倍，ECI 未同步加速</td></tr><tr><th>主张</th><td>增列 ECI/AECI、规避监控评估与 AI 研发加速程度等指标</td></tr><tr><th>边界</th><td>两家评估集与单位不同，绝对 loss 不可直接横比</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="medgemma2" data-spy="medgemma2">
+</article><article class="story reveal" id="github-expiring-tokens" data-spy="github-expiring-tokens">
   <div class="story-meta">
     <span class="story-folio">02</span>
-    <span class="story-rubric">Google Research</span>
+    <span class="story-rubric">GitHub Changelog</span>
     
   </div>
-  <h3 class="story-title">从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</h3>
+  <h3 class="story-title">新应用不能关掉过期，GitHub 把八小时写进令牌</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261205/02-medgemma2-01.webp" data-group="medgemma2" data-index="0" data-caption="② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付 — 圖版 1/2">
-              <img src="cards/20261205/02-medgemma2-01.webp" alt="从五十八GB服务器到四GB手机，MedGemma 2 分三档交付" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261206/02-github-expiring-tokens-01.webp" data-group="github-expiring-tokens" data-index="0" data-caption="② 新应用不能关掉过期，GitHub 把八小时写进令牌 — 圖版 1/2">
+              <img src="cards/20261206/02-github-expiring-tokens-01.webp" alt="新应用不能关掉过期，GitHub 把八小时写进令牌" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
-          </figure><figure class="plate wide">
-            <a class="shot" href="cards/20261205/02-medgemma2-02.webp" data-group="medgemma2" data-index="1" data-caption="② 从五十八GB服务器到四GB手机，MedGemma 2 分三档交付 — 圖版 2/2">
-              <img src="cards/20261205/02-medgemma2-02.webp" alt="从五十八GB服务器到四GB手机，MedGemma 2 分三档交付" loading="lazy" decoding="async">
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261206/02-github-expiring-tokens-02.webp" data-group="github-expiring-tokens" data-index="1" data-caption="② 新应用不能关掉过期，GitHub 把八小时写进令牌 — 圖版 2/2">
+              <img src="cards/20261206/02-github-expiring-tokens-02.webp" alt="新应用不能关掉过期，GitHub 把八小时写进令牌" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>谷歌十二月三日发布 MedGemma 2，基于 Gemma 4 做了三档尺寸，二十六B MoE 每 token 激活四十亿、bf16 推理要约五十八GB 显存，E4B 十六位约十八GB，四到八位混合精度的检查点压到四到五GB，能装进手机离线跑。官方基准图里，旗舰版 MedAgentBench 八十六点三，E4B 版五十三点三，都高过对应的 Gemma 4 基线；AgentEHR 上 E4B 的 F1 从十点二升到二十七点七。模型把链式推理、工具调用和引用原文绑在一起，博客同时写明这些只是基线成绩，输出不能直接拿去指导诊断或治疗。</p></div>
+    <div class="post"><p>GitHub 给新应用改了令牌规则，从 2027 年 1 月 5 日起，新注册的 GitHub Apps 与 OAuth apps 只能签发八小时后过期的用户访问令牌，GitHub.com 与 GHE.com 一起执行，注册页不再保留关闭过期的选项。已经签发的令牌按原有效期走完，迁移压力落在新应用的认证流程上。官方给出的做法是实现 refresh token flow，令牌到期后用刷新令牌换新的访问令牌，用户不必重新登录。公告没有列出例外清单，也没有给旧应用切换期限。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>research.google</small>
+              <small>github.blog</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#medgemma2">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#github-expiring-tokens">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-medgemma2">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-github-expiring-tokens">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-medgemma2">
+        <div class="dossier-panel" id="facts-github-expiring-tokens">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Google Research，MedGemma 2</td></tr><tr><th>公开节点</th><td>12 月 3 日官方博客，基于 Gemma 4</td></tr><tr><th>规格</th><td>26B MoE 每 token 激活 4B，bf16 推理约 58GB；E4B bf16 约 18GB；E4B 4/8-bit 混合精度约 4 至 5GB</td></tr><tr><th>成绩</th><td>MedAgentBench 26B 86.3 对 Gemma 4 的 81.3，E4B 53.3 对 48.7；AgentEHR F1 26B 30.7 对 23.5，E4B 27.7 对 10.2</td></tr><tr><th>能力</th><td>链式推理、结构化工具调用、按给定资料回答并引用段落</td></tr><tr><th>边界</th><td>博客未写具体许可证，输出不得直接指导诊断、患者管理或治疗，结果只是基线</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>GitHub Changelog，New GitHub Apps and OAuth apps require expiring user tokens</td></tr><tr><th>公开节点</th><td>12 月 4 日发布</td></tr><tr><th>生效</th><td>2027 年 1 月 5 日起新注册的 GitHub Apps 与 OAuth apps</td></tr><tr><th>规则</th><td>用户访问令牌 8 小时后过期，注册页移除关闭过期的选项</td></tr><tr><th>范围</th><td>GitHub.com 与 GHE.com，已签发令牌不受影响</td></tr><tr><th>迁移</th><td>实现 refresh token flow，到期后用刷新令牌换新的访问令牌</td></tr><tr><th>边界</th><td>公告未列例外清单，也未给旧应用切换期限</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/" target="_blank" rel="noopener">https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="flux31" data-spy="flux31">
+</article><article class="story reveal" id="ash-jetson" data-spy="ash-jetson">
   <div class="story-meta">
     <span class="story-folio">03</span>
-    <span class="story-rubric">Microsoft AI</span>
+    <span class="story-rubric">Multiverse Computing 的 Ash-Droid 与 Ash-Libero</span>
     
   </div>
-  <h3 class="story-title">一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</h3>
+  <h3 class="story-title">参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson</h3>
   <div class="plate-wrap">
-    <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261205/03-flux31-01.webp" data-group="flux31" data-index="0" data-caption="③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元 — 圖版 1/2">
-              <img src="cards/20261205/03-flux31-01.webp" alt="一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元" loading="lazy" decoding="async">
+    <div class="strip strip-2"><figure class="plate wide">
+            <a class="shot" href="cards/20261206/03-ash-jetson-01.webp" data-group="ash-jetson" data-index="0" data-caption="③ 参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson — 圖版 1/2">
+              <img src="cards/20261206/03-ash-jetson-01.webp" alt="参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261205/03-flux31-02.webp" data-group="flux31" data-index="1" data-caption="③ 一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元 — 圖版 2/2">
-              <img src="cards/20261205/03-flux31-02.webp" alt="一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261206/03-ash-jetson-02.webp" data-group="ash-jetson" data-index="1" data-caption="③ 参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson — 圖版 2/2">
+              <img src="cards/20261206/03-ash-jetson-02.webp" alt="参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>微软十二月四日发布 MAI Transcribe 2.5，把支持语种从六十种扩到六十五种，单次请求最多塞一万个关键词或术语，价格写在发布页上，每小时音频一毛美元。术语表终于能进请求。官方称一小时音频六秒转完，原先那六十种语言上的 WER 相对降了百分之二十三，复杂会议里说话人分离错误降了百分之六十六，FLEURS 榜在六十四种语言上平均四点五。发布页给的是相对数字和内部测量，各家对照的绝对指标没列出来，塞尔维亚语因为文字系统不统一被排除在 FLEURS 平均之外。</p></div>
+    <div class="post"><p>Hugging Face 博客十二月四日放出 Ash，Multiverse Computing 把 Physical Intelligence 的 π0.5 压成两款机器人模型，Droid 版十五点一亿参数，Libero 版十四点六亿，原版是三十六点二亿。MolmoSpaces 九个任务上，压缩版的平均成功率从两成五升到三成一，原版在同配置的 8GB Jetson Orin Nano Super 上装不下。压缩版每次决策约 230 毫秒，整板功耗 21 瓦。成绩全部来自公开仿真基准，真实机器人的受控对比还没做，许可还按年营收两千万美元分档。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>microsoft.ai</small>
+              <small>huggingface.co</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#flux31">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#ash-jetson">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-flux31">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-ash-jetson">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-count">9 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-flux31">
+        <div class="dossier-panel" id="facts-ash-jetson">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Microsoft AI，MAI Transcribe 2.5</td></tr><tr><th>公开节点</th><td>12 月 4 日官方发布页</td></tr><tr><th>规格</th><td>65 种语言与自动检测，单次最多 10000 个关键词偏置</td></tr><tr><th>价格与速度</th><td>每小时音频 0.10 美元，官方称一小时音频六秒转完</td></tr><tr><th>对照</th><td>原 60 语 WER 相对降 23%，复杂会议 WDER 降 66%，FLEURS 64 语平均 WER 4.5%</td></tr><tr><th>渠道</th><td>Microsoft Foundry、OpenRouter、Microsoft Labs、Vercel</td></tr><tr><th>边界</th><td>速度对比来自微软内部测量，竞品绝对 WER 未列；FLEURS 排除塞尔维亚语，其文字系统不统一</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">https://microsoft.ai/news/mai-transcribe-2-5/</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Multiverse Computing 的 Ash-Droid 与 Ash-Libero，基于 Physical Intelligence π0.5</td></tr><tr><th>公开节点</th><td>12 月 4 日 Hugging Face 博客</td></tr><tr><th>参数</th><td>原版 3.62B，Ash-Droid 1.51B，Ash-Libero 1.46B</td></tr><tr><th>仿真</th><td>MolmoSpaces 30.8% 对 20.5%，RoboLab 41.8% 对 30.6%，LIBERO-PRO 58.1% 对 53.7%</td></tr><tr><th>边缘</th><td>8GB Jetson Orin Nano Super 每次决策 230 或 221 毫秒，原版 OOM</td></tr><tr><th>功耗</th><td>整板约 21W，每次决策约 5J</td></tr><tr><th>许可</th><td>年营收低于 2000 万美元可商用，超过门槛商业用途另询</td></tr><tr><th>边界</th><td>成功率均来自公开仿真基准，真实机器人受控对比尚未做</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="mai-transcribe" data-spy="mai-transcribe">
+</article><article class="story reveal" id="claude-code-21337" data-spy="claude-code-21337">
   <div class="story-meta">
     <span class="story-folio">04</span>
-    <span class="story-rubric">Black Forest Labs</span>
+    <span class="story-rubric">Anthropic</span>
     
   </div>
-  <h3 class="story-title">一百万像素三秒出图，FLUX 3.1 把价格写在两档里</h3>
+  <h3 class="story-title">插件地址直接粘，Claude Code 把技能转到后台</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261205/04-mai-transcribe-01.webp" data-group="mai-transcribe" data-index="0" data-caption="④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里 — 圖版 1/2">
-              <img src="cards/20261205/04-mai-transcribe-01.webp" alt="一百万像素三秒出图，FLUX 3.1 把价格写在两档里" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261206/04-claude-code-21337-01.webp" data-group="claude-code-21337" data-index="0" data-caption="④ 插件地址直接粘，Claude Code 把技能转到后台 — 圖版 1/2">
+              <img src="cards/20261206/04-claude-code-21337-01.webp" alt="插件地址直接粘，Claude Code 把技能转到后台" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261205/04-mai-transcribe-02.webp" data-group="mai-transcribe" data-index="1" data-caption="④ 一百万像素三秒出图，FLUX 3.1 把价格写在两档里 — 圖版 2/2">
-              <img src="cards/20261205/04-mai-transcribe-02.webp" alt="一百万像素三秒出图，FLUX 3.1 把价格写在两档里" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261206/04-claude-code-21337-02.webp" data-group="claude-code-21337" data-index="1" data-caption="④ 插件地址直接粘，Claude Code 把技能转到后台 — 圖版 2/2">
+              <img src="cards/20261206/04-claude-code-21337-02.webp" alt="插件地址直接粘，Claude Code 把技能转到后台" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>Black Forest Labs 十二月三日放出 FLUX 3.1 Image，一百万像素图像三秒内出图或编辑，一千六百万像素不到十五秒，fast 档每张一分五美元，quality 档三分美元，输入图都算在价里。按张计价写得清楚。官方称在第三方 Elo 排名里比 FLUX 3 Image 高了十四位，也压过 Nano Banana 2.1，但没有给出绝对分数，速度同样是企业自述。权重走企业授权路线，可以按自家素材微调并部署在自己的基础设施上，公开 API 与 Image Studio 先开，高分辨率的单价还没写。</p></div>
+    <div class="post"><p>Claude Code 2.1.337 在十二月五日把插件安装改成了粘贴地址，终端里在 /plugin install 后面接 git@、https 或 owner/repo，插件装完就能用，团队分发内部插件少了一步手工拷贝。运行中的技能还能选 Run in background 转到后台，桌面端、云端与 Remote Control 会话都支持，第三方模型服务供应商不在这批能力里。技能 frontmatter 写了 background false 的会留在当前对话。同批更新还修了多项后台会话误报和消息丢失问题，发布页没有给安装耗时或成功率对照。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>bfl.ai</small>
+              <small>github.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#mai-transcribe">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#claude-code-21337">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-mai-transcribe">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-claude-code-21337">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
           <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-mai-transcribe">
+        <div class="dossier-panel" id="facts-claude-code-21337">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Black Forest Labs，FLUX 3.1 Image</td></tr><tr><th>公开节点</th><td>12 月 3 日官方博客</td></tr><tr><th>速度</th><td>官方称 1MP 三秒内生成或编辑，16MP 不到十五秒</td></tr><tr><th>价格</th><td>fast 档每 1MP 0.015 美元，quality 档 0.030 美元，输入图含在价内</td></tr><tr><th>排名</th><td>官方称第三方 Elo 较 FLUX 3 Image 升 14 位，高于 Nano Banana 2.1</td></tr><tr><th>渠道</th><td>Image Studio 与 BFL API，企业可授权权重并用自有数据微调</td></tr><tr><th>边界</th><td>未给绝对 Elo 分数，16MP 单价未写，速度与排名均为厂商自述</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener">https://bfl.ai/blog/flux-3-1</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Anthropic，Claude Code v2.1.337</td></tr><tr><th>公开节点</th><td>12 月 5 日官方 CHANGELOG</td></tr><tr><th>安装</th><td>/plugin install 后接 git@、https 或 owner/repo，装完即可用</td></tr><tr><th>后台</th><td>运行中的技能选 Run in background，支持 Desktop、cloud 与 Remote Control</td></tr><tr><th>例外</th><td>技能 frontmatter 设 background false 时留在当前会话，第三方模型供应商不支持后台</td></tr><tr><th>同批</th><td>修复后台会话误报、重启后重复执行与消息丢失等问题</td></tr><tr><th>边界</th><td>发布页是合并记录，没有安装耗时或成功率对照</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener">https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="llamacpp111" data-spy="llamacpp111">
+</article><article class="story reveal" id="openai-exotic-sphere" data-spy="openai-exotic-sphere">
   <div class="story-meta">
     <span class="story-folio">05</span>
-    <span class="story-rubric">ggml 团队</span>
+    <span class="story-rubric">OpenAI 公开数学仓库</span>
     
   </div>
-  <h3 class="story-title">Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</h3>
+  <h3 class="story-title">奇异四维球面写进预印本，形式化覆盖留在仓库说明里</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261205/05-llamacpp111-01.webp" data-group="llamacpp111" data-index="0" data-caption="⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处 — 圖版 1/2">
-              <img src="cards/20261205/05-llamacpp111-01.webp" alt="Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261206/05-openai-exotic-sphere-01.webp" data-group="openai-exotic-sphere" data-index="0" data-caption="⑤ 奇异四维球面写进预印本，形式化覆盖留在仓库说明里 — 圖版 1/2">
+              <img src="cards/20261206/05-openai-exotic-sphere-01.webp" alt="奇异四维球面写进预印本，形式化覆盖留在仓库说明里" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261205/05-llamacpp111-02.webp" data-group="llamacpp111" data-index="1" data-caption="⑤ Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处 — 圖版 2/2">
-              <img src="cards/20261205/05-llamacpp111-02.webp" alt="Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261206/05-openai-exotic-sphere-02.webp" data-group="openai-exotic-sphere" data-index="1" data-caption="⑤ 奇异四维球面写进预印本，形式化覆盖留在仓库说明里 — 圖版 2/2">
+              <img src="cards/20261206/05-openai-exotic-sphere-02.webp" alt="奇异四维球面写进预印本，形式化覆盖留在仓库说明里" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>ggml 团队十二月四日发布 llama.cpp v1.1.1，Qwen4-35B-A3B 的聊天模板、词表和解析器当天进版本，Amazon 的一点一万亿参数 Ergo、Apertus v1.5 和 MiniCPM5 MoE 也一起补上。旧脚本要留意两处改动，Metal 移除了头维不是三十二倍数的量化 FlashAttention 内核，决策模型批处理改用 pool spans 与 attention scopes，原先的 decision order 字段被换掉。发布页列的是一串合并记录，新增模型与内核修正混在同一批更新里，没有给跨版本跑分，升级前对着自己的批处理代码核一遍更稳。</p></div>
+    <div class="post"><p>OpenAI 公开数学仓库新增一篇十二月四日预印本，标题写的是精确 Yamabe 不变量，作者署名只有 OpenAI，没有列个人姓名。仓库给出 BibTeX 引用格式。论文用非阿贝尔单极子计数构造出一个光滑同伦四维球面，其 Yamabe 不变量为负八倍根号二乘圆周率，标准四维球面取正值，符号差异足以让光滑四维庞加莱猜想的反例成立。仓库总说明写得更保守，全部结果里约四成二有 Lean 形式化，未形式化的结论可能有瑕疵，贡献归属和先后次序交给数学社区判断。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
               <small>github.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#llamacpp111">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#openai-exotic-sphere">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-llamacpp111">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-openai-exotic-sphere">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
           <span class="dossier-count">7 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-llamacpp111">
+        <div class="dossier-panel" id="facts-openai-exotic-sphere">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>ggml 团队，llama.cpp v1.1.1</td></tr><tr><th>公开节点</th><td>12 月 4 日 GitHub Release，提交 1579b02</td></tr><tr><th>模型</th><td>新增 Qwen4-35B-A3B 聊天模板与解析器，Amazon 1.1T MoE Ergo 的 MXFP4 转换，Apertus v1.5、MiniCPM5 MoE 与 Inkling-2-Mini 的 DFlash2 draft head</td></tr><tr><th>内核</th><td>Metal 移除头维不是 32 倍数的量化 FlashAttention kernel，另修 ADD chain fusion 与 MoE slot 权重缩放</td></tr><tr><th>API</th><td>#33305 以 pool spans 与 attention scopes 替换 decision order 和 group batch 字段，函数改为 llama_batch_ext_set_pool_span_type</td></tr><tr><th>边界</th><td>发布页列的是合并记录，没有跨版本吞吐对照，改名字段会影响旧批处理代码</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1" target="_blank" rel="noopener">https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>OpenAI 公开数学仓库，论文署名为 OpenAI</td></tr><tr><th>公开节点</th><td>12 月 4 日新增预印本目录</td></tr><tr><th>主张</th><td>构造光滑同伦四维球面，Yamabe 不变量为 −8√2π，标准四维球面取正值</td></tr><tr><th>方法</th><td>非阿贝尔单极子计数与完整 Kähler–Einstein 度量序列，配套论文推广到无穷多个光滑结构</td></tr><tr><th>验证</th><td>仓库自报约 42% 的 top-line 结果有 Lean 形式化，并非所有结果都有</td></tr><tr><th>边界</th><td>预印本未经同行评审，仓库承认部分未形式化结果可能有问题</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026" target="_blank" rel="noopener">https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="cognition-78b" data-spy="cognition-78b">
+  <div class="story-meta">
+    <span class="story-folio">06</span>
+    <span class="story-rubric">Cognition 官方博客</span>
+    
+  </div>
+  <h3 class="story-title">估值抬到七百八十亿，Cognition 把收入账一起摆出来</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261206/06-cognition-78b-01.webp" data-group="cognition-78b" data-index="0" data-caption="⑥ 估值抬到七百八十亿，Cognition 把收入账一起摆出来 — 圖版 1/2">
+              <img src="cards/20261206/06-cognition-78b-01.webp" alt="估值抬到七百八十亿，Cognition 把收入账一起摆出来" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 06.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261206/06-cognition-78b-02.webp" data-group="cognition-78b" data-index="1" data-caption="⑥ 估值抬到七百八十亿，Cognition 把收入账一起摆出来 — 圖版 2/2">
+              <img src="cards/20261206/06-cognition-78b-02.webp" alt="估值抬到七百八十亿，Cognition 把收入账一起摆出来" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 06.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>Cognition 官方博客公布完成超过三十亿美元新融资，估值七百八十亿，Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 与 Avenir 联合领投。公司把上一轮融资时的近九亿年化收入写成现在的超过十四亿，每日合并的 Devin PR 增长九成五，约两成会话涉及安全工作。资金去向落在两条线上，能像同事团队一样干活的 Devin Bots，以及软件安全产品 Devin Security 2.0。博客列出的花旗一万四千名工程师部署和供应商支出节省，都来自公司自述，没有第三方审计。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://cognition.ai/blog/cognition-at-78b" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>cognition.ai</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#cognition-78b">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-cognition-78b">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-cognition-78b">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>Cognition 官方博客</td></tr><tr><th>融资</th><td>超过 30 亿美元，估值 780 亿美元</td></tr><tr><th>领投</th><td>Founders Fund、General Catalyst、Lightspeed、Khosla Ventures、Avenir</td></tr><tr><th>经营</th><td>年化收入从上一轮的近 9 亿美元增至超过 14 亿美元</td></tr><tr><th>用量</th><td>每日合并 Devin PR 增 95%，约两成会话涉及安全，安全扫描两个月增五倍</td></tr><tr><th>用途</th><td>Devin Bots 与 Devin Security 2.0</td></tr><tr><th>边界</th><td>花旗一万四千名工程师部署与三成供应商支出节省均为公司自述</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://cognition.ai/blog/cognition-at-78b" target="_blank" rel="noopener">https://cognition.ai/blog/cognition-at-78b</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
@@ -699,27 +744,27 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
             <article class="essay reveal" id="lect-01" data-spy="lect-01">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 01</span>
-    <span class="essay-stat">648 漢字 · 深度拆解</span>
+    <span class="essay-stat">625 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">七个代理先把密码清单交出来，再谈迁移</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://factory.com/news/migrate-post-quantum" target="_blank" rel="noopener">https://factory.com/news/migrate-post-quantum</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">Factory 十二月把 migrate-post-quantum 技能开源，读完能拿走的是一条能搬进自己仓库的迁移路径，让代理先盘清经典公钥算法用在哪，再由人决定哪些改动进合并请求。这条路径把审计和修复拆开，前一段交清单，后一段交补丁，中间那道确认始终留给人。</p><p>技能本体是一份约一千七百词的清单，由一个主代理带六个助手跑。三个助手读产品代码，另外三个读依赖、发布链和文档，领队再看运行系统、合并重复事实、按紧迫程度排序。每条发现要附文件和行号，领队会重新打开高优先级条目试着反证。交付物落在几份文件里，排序后的 REPORT、修复计划、覆盖账本、待人工确认清单，还有 CycloneDX 1.6 格式的 cbom.json。</p><p>Zulip 是没参与技能开发的留存代码库，五次运行的均值摆在那里。用技能时参考项的发现率从百分之七十四点六升到百分之九十，困难项从百分之五十一升到百分之八十点五，审计时间从十八分钟变成二十二分钟。有技能那组最差的一次，找到的东西比没技能那组最好的一次还多。排序质量没有稳定改善，也没有出现误报，这两栏别顺手写成好处。</p><p>把这份清单当迁移起点比当审计报告更合适。代理只能看见它能读到的仓库和系统，供应商产品内部、多数企业内部工具都看不到，网页上的声明也验证不了。它不能生成或替换生产密钥，只能写操作说明，修复阶段开的合并请求停在人面前，不会自己合进去。带技能的发现率落在百分之八十二到九十之间，这个区间才是排工时的依据。</p><p>默认走 accelerated 威胁画像并开运行时观察，观察被限定为只读的云与身份查询、DNS 和每个端点一次握手。这一步靠指令约束，没有技术强制，拿只读凭证或者关掉观察更稳妥。目录里每个代码库只有一名评分者，评分者通常知道跑的是哪种方法，每个条件只跑了二到五次，样本量小，换到自己的代码库要重新抽样核对。技能装在支持 Agent Skills 的代理上，Node.js 十八以上就能跑。</p></div>
+  <h3 class="essay-title">把节假日写进预测请求，Chronos-3 要先过一道翻译</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://huggingface.co/amazon/chronos-3-base" target="_blank" rel="noopener">https://huggingface.co/amazon/chronos-3-base</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">时序预测团队常遇到一类麻烦，事件写在运营日志里，数字序列里看不出来。下周一是假日，某家门店周三试营业，流量月底切走又切回，过去要靠人手工改特征。Amazon 十二月放出的 Chronos-3 把这条口子开在模型侧，请求里可以直接带一段自然语言，先由语言模型翻译成模型能读的陈述，再和历史序列一起送进预测流程。能拿走的做法是把事件说明当成和协变量同级的输入，让它在版本管理里留痕。</p><p>模型卡给出的接口按两段走。装好 chronos-forecasting 的文本依赖后，用 BedrockTranslator 指定翻译模型，官方例子选了 Claude Opus 5.5，把预测长度和说明一起交出去。翻好的陈述作为 text 传进 predict_df，和 context_df、future_df 一起跑。这条路径要 AWS 凭证，翻译模型另算调用费。中文说明能不能稳定翻成正确陈述，模型卡没有给一组对照，接进生产前得拿自己的事件描述抽样核对。</p><p>Chronos-3 本身是一组编码器模型，五个尺寸从两千五百万参数到十五亿，最大上下文 32768 个 token，一次给出 103 档分位数，不做逐步采样。官方例子里，一句关于区域故障转移和恢复时长的说明被翻成陈述，配合 576 步预测窗口一起送进去。这一步解决的是事件说明怎么进门，模型读不读得懂、该不该全信，仍要由预测结果自己回答。</p><p>成本与门槛得一起算。最小两档可以跑在 CPU 上，base 与 large 需要 GPU，文本编码器 Qwen3-Embedding-0.6B 首次使用还要下载约 1.2GB。官方基准显示 large 在 fev-bench、GIFT-Eval 与 TIME 上领先上一代，数字写在自家模型卡里，fev-bench 也出自同一支团队。训练数据在 fev-bench 和 TIME 上做了去污染，GIFT-Eval 则包含少数数据集的训练部分，测试部分没有进过训练集。</p><p>取用的边界落在文本这一段。翻译依赖 Bedrock 上的另一个模型，译错不会有人报警；训练截止日是 2025 年 1 月 15 日，模型没见过之后的公开数据；官方成功案例集中在故障切换这类时间明确的事件，长期趋势变化能否同样受益，材料里没有答案。把说明文本和翻译结果一起存档，事后才追得回是哪句话改动了曲线。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>留存代码库那张对照表，把全部参考项和困难项分开列，还把多出来的四分钟写在最后一行。</p>
+          <p>模型卡 Forecasting with text 一节里的故障转移例子，把 2019 年 1 月 27 日切换与 1 月 31 日恢复写成一句说明，再给出 576 步的调用方式。</p>
         </aside>
   
 </article><article class="essay reveal" id="lect-02" data-spy="lect-02">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 02</span>
-    <span class="essay-stat">614 漢字 · 深度拆解</span>
+    <span class="essay-stat">624 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">长会话里换规则，让旧轮次继续按缓存计费</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">谷歌十二月三日给 Gemini API 的 Interactions API 加了会话中途改指令与工具的预览能力，读完能拿走一套做法，不改提示词前缀也能调整代理规则。长会话代理要换一条规则，过去要么把新指令塞进用户消息，权重压不住系统指令，要么重写系统指令，整个历史重新处理一遍，成本与延迟一起涨。</p><p>新做法在下一轮请求里带上一轮的 previous_interaction_id，再把 system_input 作为输入数组的一步放在 user_input 前面。这一步可以带文本，也可以带 added_tools 和 removed_tools。每轮只允许一个 system_input，追加进历史后在剩余会话里持续生效，冲突时最新那条优先。工具更新先删后加，顶层 tools 列表留着不动，就能原地换掉一个函数定义。用 client.interactions.get 可以按顺序取回系统步、用户步和模型输出，多轮代理的调用链有了可核对的轨迹。</p><p>缓存能保住的原因是顶层字段没动。system_input 追加在当前轮边界，先前轮次的 token 序列保持一致，后一轮仍能按缓存价格结算。新指令本身没有单独收费，里面的 token 按模型标准输入价计费，账单上会和缓存命中的部分分开列，查成本时能对上每一轮的花费。官方把这条能力给到全部 Gemini 4 模型，走 v1beta 端点，Gemini Enterprise Agent Platform 的支持还在路上。</p><p>把编排控制和权限控制分开看，这套接口才不会用错。system_input 与顶层系统指令同权，能压过用户消息，所以不受信任的外部内容不能塞进去。工具列表的增删只改模型能看到什么，每一次函数调用仍要应用后端自己授权。眼下只支持函数工具，MCP 服务器工具不在范围内，靠 MCP 接外部系统的代理得另找办法。</p><p>预览状态意味着字段和行为还可能变，代码里把 system_input 的构造收在一处，方便跟着接口调整。把新指令放进用户消息看着省事，优先级和缓存两头都吃亏。移除工具时官方建议附一句说明，让模型能解释某项操作为什么忽然不可用。这些细节写在博客的示例里，落到生产环境还要跑一遍多轮对话核对缓存命中。</p></div>
+  <h3 class="essay-title">轨迹摊开之后，AI 数学证明该核到哪一层</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&amp;mid=2247499190&amp;idx=1&amp;sn=3cc009161d0b3bd302aa1ede6ab58885" target="_blank" rel="noopener">https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&amp;mid=2247499190&amp;idx=1&amp;sn=3cc009161d0b3bd302aa1ede6ab58885</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">数学开放题的答案还没写进任何论文，模型说解出来了，读者通常只看得见最后那段证明。腾讯混元十二月四日把 Hy4 在 HYM140 上的推理轨迹公开，连同开源的多智能体系统 HyProver，给了一份能把过程摊开看的样本。能拿走的一套核对办法，是先分开看解出多少、声称解出的里面错多少、没解出时会不会承认，再回到具体题目查推导。</p><p>HYM140 收了一百四十道文献里明确提出、至今未解的题，覆盖几何、分析、代数、数论等方向。每道题至少独立跑两次，国产模型走 Claude Code 框架，GPT 系列走 Codex，所有模型都能联网检索。Hy4 的单次通过率是 26.4%，平均每题 API 成本 4.81 美元，评审判为有错或缺口的幻觉率 9.5%。同一张表里，GPT-6.1 Sol 的通过率 59.3%，每题 1.55 美元，幻觉率 1.2%。两组数字的环境不同，拿来做选型要先对齐框架和评审口径。</p><p>开源轨迹的价值在失败那一半。Hy4 有 95.7% 的未通过尝试会主动说明证明没做完，Hammer 点源 X 射线那道悬了约六十五年的题，八次尝试里七次承认没完成，另一次给出完整解答。这类记录让后来者能看见模型在哪里停住、哪一步开始猜。仓库还附了 HyProver 的源码，团队说接上 Hy4 后额外解出十三道题，并给出一般维数与加权弦函数版本的推广。</p><p>核对时要把几层限定记牢。轨迹来自联网评测环境，公开版本经过删改，不等于原始逐字日志；评审由 GPT-6 Astra 打分再辅以人类专家复核，证明本身还得由数学界逐行检查。团队把开源权重、全部轨迹和题目结果放在一处，第三方复现的门槛因此降下来，结论是否成立仍要等独立验证。</p><p>拿这套材料做工具选型时，可以把成本、幻觉率和主动承认比例放进同一张表，再按自己的题目域抽样。这批数字更适合当作一次带成本的抽样记录，直接排进能力排行榜还欠一层独立复核。开放题没有标准答案，通过率只能说明模型在这批题上的表现，换到形式化验证或工程证明还得重新测。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>官方示例里 removed_tools 与 added_tools 写在同一条 system_input 的那段，删了再加的顺序决定工具能否原地替换。</p>
+          <p>GitHub 仓库 HYM032 那道题的轨迹，八次尝试里七次承认未完成，剩下一次给出完整解答，配合同一目录下的 HYM034 看 HyProver 的推广。</p>
         </aside>
   
 </article>
@@ -730,21 +775,21 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
 
 <footer class="foot">
-  <p><strong>EveryNews.</strong> · Issue No.026 · 每日 AI 讀報雜誌</p>
+  <p><strong>EveryNews.</strong> · Issue No.027 · 每日 AI 讀報雜誌</p>
   <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
 </footer>
 
 <button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
 <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
   <div class="mobile-sheet">
-    <div class="sheet-head"><strong>本期目錄 · Issue No.026</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    <div class="sheet-head"><strong>本期目錄 · Issue No.027</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#qwen4-ondevice" data-toc="qwen4-ondevice"><span class="toc-no">01</span><span>三十五亿主参数之外，Qwen4 把百万上下文装进本地权重</span></a></li><li><a class="toc-link" href="#medgemma2" data-toc="medgemma2"><span class="toc-no">02</span><span>从五十八GB服务器到四GB手机，MedGemma 2 分三档交付</span></a></li><li><a class="toc-link" href="#flux31" data-toc="flux31"><span class="toc-no">03</span><span>一万条术语塞进一次请求，MAI Transcribe 2.5 按小时收一毛美元</span></a></li><li><a class="toc-link" href="#mai-transcribe" data-toc="mai-transcribe"><span class="toc-no">04</span><span>一百万像素三秒出图，FLUX 3.1 把价格写在两档里</span></a></li><li><a class="toc-link" href="#llamacpp111" data-toc="llamacpp111"><span class="toc-no">05</span><span>Qwen4 当天就能跑，llama.cpp 让旧脚本再改一处</span></a></li>
+    <li><a class="toc-link" href="#anthropic-pacing" data-toc="anthropic-pacing"><span class="toc-no">01</span><span>预训练曲线摊开后，loss 那条减速线露出缺口</span></a></li><li><a class="toc-link" href="#github-expiring-tokens" data-toc="github-expiring-tokens"><span class="toc-no">02</span><span>新应用不能关掉过期，GitHub 把八小时写进令牌</span></a></li><li><a class="toc-link" href="#ash-jetson" data-toc="ash-jetson"><span class="toc-no">03</span><span>参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson</span></a></li><li><a class="toc-link" href="#claude-code-21337" data-toc="claude-code-21337"><span class="toc-no">04</span><span>插件地址直接粘，Claude Code 把技能转到后台</span></a></li><li><a class="toc-link" href="#openai-exotic-sphere" data-toc="openai-exotic-sphere"><span class="toc-no">05</span><span>奇异四维球面写进预印本，形式化覆盖留在仓库说明里</span></a></li><li><a class="toc-link" href="#cognition-78b" data-toc="cognition-78b"><span class="toc-no">06</span><span>估值抬到七百八十亿，Cognition 把收入账一起摆出来</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>七个代理先把密码清单交出来，再谈迁移</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>长会话里换规则，让旧轮次继续按缓存计费</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>把节假日写进预测请求，Chronos-3 要先过一道翻译</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>轨迹摊开之后，AI 数学证明该核到哪一层</span></a></li>
          </ul>
 
   </div>
@@ -917,7 +962,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
     var list = window.EVERYNEWS_ISSUES || [];
     var pager = document.getElementById('issue-pager');
     if (!pager || !list.length) return;
-    var curFile = '20261205.html';
+    var curFile = '20261206.html';
     var idx = list.findIndex(function(x){ return x.file === curFile; });
     if (idx === -1) idx = 0;
     var prevIssue = list[idx + 1];

@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Hugging Face Blog · 12-04",
+  "date": "2026.12.04",
+  "slides": [
+    {
+      "type": "shot",
+      "kicker": "ROBOTICS BENCHMARK · 機器人評測",
+      "headline": ["压缩后九项全赢", "平均三成对两成"],
+      "accentLine": 1,
+      "image": "img/ash-jetson-01.png",
+      "wide": true,
+      "cap": "MolmoSpaces 九项任务成功率",
+      "caption": "Ash-Droid 1.51B 对 π0.5 原版 3.62B，九项任务全部领先",
+      "credit": "huggingface.co",
+      "creditLabel": "图表来源",
+      "sub": "公开仿真基准的平均值为 30.8% 对 20.5%。",
+      "verdict": "真实机器人上的受控对比还没做，成功率只到仿真为止。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "EDGE DEPLOYMENT · 邊緣部署",
+      "headline": ["8GB Jetson 装下了", "每次决策两百多毫秒"],
+      "accentLine": 1,
+      "sub": "原始 π0.5 在同一套配置下 OOM，压缩版能跑进 Jetson Orin Nano Super。",
+      "cells": [
+        { "n": "1.51B", "l": "参数量", "d": "原版 3.62B，权重从 7.47GB 降到 3.02GB" },
+        { "n": "230ms", "l": "每决策", "d": "TensorRT 下约每秒四次决策" },
+        { "n": "21W", "l": "整板功耗", "d": "单次决策约五焦耳" }
+      ],
+      "note": "许可按年营收 2000 万美元分档，超过门槛商用要另谈。"
+    }
+  ]
+}

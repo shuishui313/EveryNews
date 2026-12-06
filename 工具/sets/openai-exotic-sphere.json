@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "OpenAI math · 12-04",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 OpenAI 数学仓库预印本目录，页面只有论文 PDF 与 LaTeX 源码，没有信息图。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "MATH PREPRINT · 數學預印本",
+      "headline": ["奇异四维球面有了新例子", "Yamabe 不变量落在负数"],
+      "accentLine": 1,
+      "sub": "OpenAI 数学仓库新增 12 月 4 日论文，用非阿贝尔单极子计数构造反例。",
+      "num": "−8√2π",
+      "numLabel": "构造出的 Yamabe 不变量",
+      "rows": [
+        { "k": "对照", "v": "标准四维球面取正值", "d": "符号差异足以分开两者" },
+        { "k": "署名", "v": "OpenAI", "d": "未列个人作者，引用按仓库 BibTeX" }
+      ],
+      "note": "预印本尚未经过同行评审。"
+    },
+    {
+      "type": "specs",
+      "kicker": "VERIFICATION STATUS · 驗證狀態",
+      "headline": ["形式化还在路上", "差别要按篇看"],
+      "accentLine": 1,
+      "cells": [
+        { "k": "覆盖", "t": "~42%", "d": "仓库自报 top-line 结果的形式化比例" },
+        { "k": "状态", "t": "分阶段", "d": "并非所有结果都附有 Lean 证明" },
+        { "k": "风险", "t": "可能有瑕疵", "d": "仓库明说未形式化结果可能有问题" }
+      ],
+      "verdict": "贡献归属与先后次序，仓库交给数学社区自行判断。"
+    }
+  ]
+}
