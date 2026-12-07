@@ -1,0 +1,28 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "OpenAI · Anthropic · 12-05",
+  "date": "2026.12.05",
+  "noImageReason": "已跑 grab.sh 查 OpenAI 与 Anthropic 两侧联合声明页，正文没有图表或界面截图，只有品牌标识，改走纯资料卡。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "CRYPTOGRAPHY DISCLOSURE · 密碼學披露",
+      "kickerTop": "OpenAI 与 Anthropic 同步发布联合声明",
+      "lines": ["两家测试未发布模型时", "各自撞见[[互联网密码学]]底层的旧弱点"],
+      "by": "声明强调弱点一直存在，并非模型新造"
+    },
+    {
+      "type": "timeline",
+      "kicker": "DISCLOSURE TIMELINE · 披露时间线",
+      "headline": ["弱点闭门查了几个月", "迁移时钟反而拨快"],
+      "accentLine": 1,
+      "events": [
+        { "date": "最近几个月", "t": "两家分别发现", "d": "在测试未发布模型时撞见同类弱点" },
+        { "date": "12 月 2 日", "t": "政府公告提及", "d": "NSA 与 CISA 同日发出后量子迁移呼吁" },
+        { "date": "12 月 5 日", "t": "联合声明", "d": "确认不影响 NIST 标准、与格密码论文无关" },
+        { "date": "2027 上半年", "t": "自家系统迁移", "d": "较原定数年之后提前，关键系统更早" }
+      ],
+      "verdict": "具体算法、弱点机制与发现时间全部未公开。"
+    }
+  ]
+}

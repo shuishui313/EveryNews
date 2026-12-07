@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EveryNews · Issue No.027 (2026-12-06)</title>
+<title>EveryNews · Issue No.028 (2026-12-07)</title>
 <meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
 <script>
 (function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -405,13 +405,13 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <body>
 <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
 
-<header class="topbar issue-nav" data-current="20261206.html">
+<header class="topbar issue-nav" data-current="20261207.html">
   <div class="topbar-inner">
     <div class="topbar-left">
       <a href="index.html" class="mini-brand">EveryNews.</a>
       <span class="topbar-sep">/</span>
       <div class="issue-switcher">
-        <select id="issue-select" aria-label="切換期次"><option value="20261206.html" selected>No.027 · 2026-12-06</option><option value="archive.html">往期刊物架</option></select>
+        <select id="issue-select" aria-label="切換期次"><option value="20261207.html" selected>No.028 · 2026-12-07</option><option value="archive.html">往期刊物架</option></select>
         <a href="archive.html" class="archive-link">往期刊物架 →</a>
       </div>
     </div>
@@ -429,7 +429,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <section class="masthead">
   <div class="masthead-meta">
     <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
-    <span>SUN · 06 DEC 2026 · 約 6 分鐘讀完</span>
+    <span>MON · 07 DEC 2026 · 約 6 分鐘讀完</span>
   </div>
   <div class="masthead-hero">
     <div>
@@ -437,25 +437,25 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
       <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
     </div>
     <div class="issue-box">
-      <span class="ib-kicker">ISSUE NO. 027 · 週日</span>
-      <div class="ib-date">2026-12-06</div>
+      <span class="ib-kicker">ISSUE NO. 028 · 週一</span>
+      <div class="ib-date">2026-12-07</div>
       <p class="stat">6 篇快訊 · 12 張圖版 · 2 篇專欄</p>
     </div>
   </div>
 </section>
 
-<nav class="jump jump-compat" aria-hidden="true"><a href="#anthropic-pacing">① 预训练曲线摊开后，loss 那条减速线露出缺口</a><a href="#github-expiring-tokens">② 新应用不能关掉过期，GitHub 把八小时写进令牌</a><a href="#ash-jetson">③ 参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson</a><a href="#claude-code-21337">④ 插件地址直接粘，Claude Code 把技能转到后台</a><a href="#openai-exotic-sphere">⑤ 奇异四维球面写进预印本，形式化覆盖留在仓库说明里</a><a href="#cognition-78b">⑥ 估值抬到七百八十亿，Cognition 把收入账一起摆出来</a></nav>
+<nav class="jump jump-compat" aria-hidden="true"><a href="#crypto-joint">① 两家实验室把密码学地基的旧洞摊开，迁移时钟拨到 2027</a><a href="#gemini4-live">② 首音压到 0.39 秒，Gemini 4 Live 把翻译等待砍掉一半</a><a href="#gemini-ssd-cache">③ 被挤出的前缀落盘十二小时，Gemini 缓存不再另收存储费</a><a href="#nim-tuning">④ 不动权重只改运行时，NIM 把吞吐抬出一点三九倍</a><a href="#looped-ced">⑤ 循环八轮不涨 KV，代价是解码慢了近四倍</a><a href="#gemini-ios-rewrite">⑥ 六万四千行重写成六千行，Gemini iOS 收拾了一块架构债</a></nav>
 
 <div class="mag-shell">
   <aside class="toc-rail" aria-label="本期目錄">
     <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#anthropic-pacing" data-toc="anthropic-pacing"><span class="toc-no">01</span><span>预训练曲线摊开后，loss 那条减速线露出缺口</span></a></li><li><a class="toc-link" href="#github-expiring-tokens" data-toc="github-expiring-tokens"><span class="toc-no">02</span><span>新应用不能关掉过期，GitHub 把八小时写进令牌</span></a></li><li><a class="toc-link" href="#ash-jetson" data-toc="ash-jetson"><span class="toc-no">03</span><span>参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson</span></a></li><li><a class="toc-link" href="#claude-code-21337" data-toc="claude-code-21337"><span class="toc-no">04</span><span>插件地址直接粘，Claude Code 把技能转到后台</span></a></li><li><a class="toc-link" href="#openai-exotic-sphere" data-toc="openai-exotic-sphere"><span class="toc-no">05</span><span>奇异四维球面写进预印本，形式化覆盖留在仓库说明里</span></a></li><li><a class="toc-link" href="#cognition-78b" data-toc="cognition-78b"><span class="toc-no">06</span><span>估值抬到七百八十亿，Cognition 把收入账一起摆出来</span></a></li>
+    <li><a class="toc-link" href="#crypto-joint" data-toc="crypto-joint"><span class="toc-no">01</span><span>两家实验室把密码学地基的旧洞摊开，迁移时钟拨到 2027</span></a></li><li><a class="toc-link" href="#gemini4-live" data-toc="gemini4-live"><span class="toc-no">02</span><span>首音压到 0.39 秒，Gemini 4 Live 把翻译等待砍掉一半</span></a></li><li><a class="toc-link" href="#gemini-ssd-cache" data-toc="gemini-ssd-cache"><span class="toc-no">03</span><span>被挤出的前缀落盘十二小时，Gemini 缓存不再另收存储费</span></a></li><li><a class="toc-link" href="#nim-tuning" data-toc="nim-tuning"><span class="toc-no">04</span><span>不动权重只改运行时，NIM 把吞吐抬出一点三九倍</span></a></li><li><a class="toc-link" href="#looped-ced" data-toc="looped-ced"><span class="toc-no">05</span><span>循环八轮不涨 KV，代价是解码慢了近四倍</span></a></li><li><a class="toc-link" href="#gemini-ios-rewrite" data-toc="gemini-ios-rewrite"><span class="toc-no">06</span><span>六万四千行重写成六千行，Gemini iOS 收拾了一块架构债</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>把节假日写进预测请求，Chronos-3 要先过一道翻译</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>轨迹摊开之后，AI 数学证明该核到哪一层</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>把脚手架拆到只剩一个 bash，Freehand 把决定权交回模型</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>把论文数据钉回原文，Antigravity 给出一条能核的科研工作流</span></a></li>
          </ul>
 
     <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
@@ -463,272 +463,272 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 
   <main class="mag-main">
     <section class="dispatches">
-      <article class="story reveal is-lead" id="anthropic-pacing" data-spy="anthropic-pacing">
+      <article class="story reveal is-lead" id="crypto-joint" data-spy="crypto-joint">
   <div class="story-meta">
     <span class="story-folio">01</span>
-    <span class="story-rubric">Anthropic 研究文章</span>
+    <span class="story-rubric">OpenAI 与 Anthropic 联合声明</span>
     <span class="lead-badge">COVER STORY · 本期頭條</span>
   </div>
-  <h3 class="story-title">预训练曲线摊开后，loss 那条减速线露出缺口</h3>
+  <h3 class="story-title">两家实验室把密码学地基的旧洞摊开，迁移时钟拨到 2027</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261206/01-anthropic-pacing-01.webp" data-group="anthropic-pacing" data-index="0" data-caption="① 预训练曲线摊开后，loss 那条减速线露出缺口 — 圖版 1/2">
-              <img src="cards/20261206/01-anthropic-pacing-01.webp" alt="预训练曲线摊开后，loss 那条减速线露出缺口" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/01-crypto-joint-01.webp" data-group="crypto-joint" data-index="0" data-caption="① 两家实验室把密码学地基的旧洞摊开，迁移时钟拨到 2027 — 圖版 1/2">
+              <img src="cards/20261207/01-crypto-joint-01.webp" alt="两家实验室把密码学地基的旧洞摊开，迁移时钟拨到 2027" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261206/01-anthropic-pacing-02.webp" data-group="anthropic-pacing" data-index="1" data-caption="① 预训练曲线摊开后，loss 那条减速线露出缺口 — 圖版 2/2">
-              <img src="cards/20261206/01-anthropic-pacing-02.webp" alt="预训练曲线摊开后，loss 那条减速线露出缺口" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/01-crypto-joint-02.webp" data-group="crypto-joint" data-index="1" data-caption="① 两家实验室把密码学地基的旧洞摊开，迁移时钟拨到 2027 — 圖版 2/2">
+              <img src="cards/20261207/01-crypto-joint-02.webp" alt="两家实验室把密码学地基的旧洞摊开，迁移时钟拨到 2027" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>Anthropic 十二月四日公开了自 2022 年起的预训练 loss 曲线，联合创始人 Jared Kaplan 用它回应 OpenAI 上个月提出的共同减速线。算力账写得很直接，今年多数已发布的 Claude 模型，连同站在前沿的型号，训练算力都低于 10²⁶ FLOPs。作者把 GPT-4o、o1、o3 摆在同一张对照表上，三者 loss 几乎贴在一起，AECI 却从 127 走到 149，强化学习带来的能力增量在损失值上找不到痕迹。两家用的评估集和单位不同，绝对数字不能横比，曲线只适合看各自趋势。</p></div>
+    <div class="post"><p>OpenAI 与 Anthropic 十二月五日同步发出联合声明，说两家研究员在测试未发布模型时，各自摸到了互联网密码学底层数学里的弱点。声明强调这些弱点一直存在，并非模型新造出来，眼下也不构成公众威胁，也不影响 NIST 的后量子标准，并特意注明与 Anthropic 十二月初那批格密码论文无关。两边把发现算法、机制和确切时间都封着不写，只给出一个动作，自家系统迁移到后量子密码的目标从数年之后提前到 2027 年上半年，关键系统还会更早。想核对影响范围的读者，能落手的只有这条时间表。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>anthropic.com</small>
+              <small>openai.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#anthropic-pacing">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#crypto-joint">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-anthropic-pacing">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-crypto-joint">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-count">9 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-anthropic-pacing">
+        <div class="dossier-panel" id="facts-crypto-joint">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Anthropic 研究文章，作者 Jared Kaplan</td></tr><tr><th>公开节点</th><td>12 月 4 日前后发布，回应 OpenAI 上月提出的 loss 趋势</td></tr><tr><th>算力</th><td>今年多数已发布 Claude 模型训练算力低于 1e26 FLOPs</td></tr><tr><th>能力对照</th><td>GPT-4o 127、o1 142.5、o3 149，loss 约 0.904 至 0.902</td></tr><tr><th>趋势</th><td>METR 估 OpenAI loss 自 2026 年初下降快约 4 至 10 倍，ECI 未同步加速</td></tr><tr><th>主张</th><td>增列 ECI/AECI、规避监控评估与 AI 研发加速程度等指标</td></tr><tr><th>边界</th><td>两家评估集与单位不同，绝对 loss 不可直接横比</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>OpenAI 与 Anthropic 联合声明</td></tr><tr><th>发布</th><td>2026 年 12 月 5 日，两家官网同步</td></tr><tr><th>发现</th><td>研究员测试未发布模型时，分别发现互联网密码学底层数学中的弱点</td></tr><tr><th>定性</th><td>弱点一直存在，非模型新造，不构成公众即时威胁</td></tr><tr><th>澄清</th><td>不影响 NIST 后量子标准，与 Anthropic 12 月初格密码论文无关</td></tr><tr><th>未公开</th><td>具体算法、机制、发现方法与确切时间地点全部封着</td></tr><tr><th>动作</th><td>两家系统迁移到后量子密码目标提前到 2027 年上半年，关键系统更早</td></tr><tr><th>背景</th><td>美国政府 12 月 2 日公告提及，两家支持 NSA 列出的迁移步骤</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener">https://openai.com/index/joint-statement-recent-advances-cryptography/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="github-expiring-tokens" data-spy="github-expiring-tokens">
+</article><article class="story reveal" id="gemini4-live" data-spy="gemini4-live">
   <div class="story-meta">
     <span class="story-folio">02</span>
-    <span class="story-rubric">GitHub Changelog</span>
+    <span class="story-rubric">Google</span>
     
   </div>
-  <h3 class="story-title">新应用不能关掉过期，GitHub 把八小时写进令牌</h3>
+  <h3 class="story-title">首音压到 0.39 秒，Gemini 4 Live 把翻译等待砍掉一半</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261206/02-github-expiring-tokens-01.webp" data-group="github-expiring-tokens" data-index="0" data-caption="② 新应用不能关掉过期，GitHub 把八小时写进令牌 — 圖版 1/2">
-              <img src="cards/20261206/02-github-expiring-tokens-01.webp" alt="新应用不能关掉过期，GitHub 把八小时写进令牌" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/02-gemini4-live-01.webp" data-group="gemini4-live" data-index="0" data-caption="② 首音压到 0.39 秒，Gemini 4 Live 把翻译等待砍掉一半 — 圖版 1/2">
+              <img src="cards/20261207/02-gemini4-live-01.webp" alt="首音压到 0.39 秒，Gemini 4 Live 把翻译等待砍掉一半" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
-          </figure><figure class="plate">
-            <a class="shot" href="cards/20261206/02-github-expiring-tokens-02.webp" data-group="github-expiring-tokens" data-index="1" data-caption="② 新应用不能关掉过期，GitHub 把八小时写进令牌 — 圖版 2/2">
-              <img src="cards/20261206/02-github-expiring-tokens-02.webp" alt="新应用不能关掉过期，GitHub 把八小时写进令牌" loading="lazy" decoding="async">
+          </figure><figure class="plate wide">
+            <a class="shot" href="cards/20261207/02-gemini4-live-02.webp" data-group="gemini4-live" data-index="1" data-caption="② 首音压到 0.39 秒，Gemini 4 Live 把翻译等待砍掉一半 — 圖版 2/2">
+              <img src="cards/20261207/02-gemini4-live-02.webp" alt="首音压到 0.39 秒，Gemini 4 Live 把翻译等待砍掉一半" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>GitHub 给新应用改了令牌规则，从 2027 年 1 月 5 日起，新注册的 GitHub Apps 与 OAuth apps 只能签发八小时后过期的用户访问令牌，GitHub.com 与 GHE.com 一起执行，注册页不再保留关闭过期的选项。已经签发的令牌按原有效期走完，迁移压力落在新应用的认证流程上。官方给出的做法是实现 refresh token flow，令牌到期后用刷新令牌换新的访问令牌，用户不必重新登录。公告没有列出例外清单，也没有给旧应用切换期限。</p></div>
+    <div class="post"><p>谷歌十二月二日把 Gemini 4 Live 与 Live Translate 一起推了出来，两个数字写在前面。实时对话的首音延迟从上代超过一秒压到 0.39 秒，翻译的开场等待从三秒多缩到两秒以内，官方口径是比 Gemini 3.8 Live 快三倍以上。翻译版覆盖七十多种语言，基准只取了十二组语言对、一千五百段语音，完整清单没有给。能用的入口铺得很开，Gemini app、Search Live、AI Studio 和 Live API 都在列，智能眼镜十二月十日上架，翻译版先只给美国和韩国。价格一个字没写，企业 API 还挂着 coming soon，音频流统一带 SynthID 水印。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>github.blog</small>
+              <small>blog.google</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#github-expiring-tokens">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#gemini4-live">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-github-expiring-tokens">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-gemini4-live">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-count">9 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-github-expiring-tokens">
+        <div class="dossier-panel" id="facts-gemini4-live">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>GitHub Changelog，New GitHub Apps and OAuth apps require expiring user tokens</td></tr><tr><th>公开节点</th><td>12 月 4 日发布</td></tr><tr><th>生效</th><td>2027 年 1 月 5 日起新注册的 GitHub Apps 与 OAuth apps</td></tr><tr><th>规则</th><td>用户访问令牌 8 小时后过期，注册页移除关闭过期的选项</td></tr><tr><th>范围</th><td>GitHub.com 与 GHE.com，已签发令牌不受影响</td></tr><tr><th>迁移</th><td>实现 refresh token flow，到期后用刷新令牌换新的访问令牌</td></tr><tr><th>边界</th><td>公告未列例外清单，也未给旧应用切换期限</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/" target="_blank" rel="noopener">https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Google，Gemini 4 Live 与 Gemini 4 Live Translate</td></tr><tr><th>发布</th><td>2026 年 12 月 2 日官方博客</td></tr><tr><th>首音</th><td>0.39 秒，上一代超过 1 秒，较 Gemini 3.8 Live 快三倍以上</td></tr><tr><th>翻译等待</th><td>从超过 3 秒降到不到 2 秒</td></tr><tr><th>语种</th><td>70+ 种，完整清单未给；基准覆盖 12 组语言对、1500 段语音</td></tr><tr><th>质量</th><td>Tau Voice v2 从 65.1% 升到 79.6%，高思考档可调</td></tr><tr><th>可用</th><td>Gemini app、Search Live、Antigravity、AI Studio、Gemini Live API</td></tr><tr><th>边界</th><td>价格未披露，企业 API coming soon，眼镜 12 月 10 日上架且翻译先限定美韩</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="ash-jetson" data-spy="ash-jetson">
+</article><article class="story reveal" id="gemini-ssd-cache" data-spy="gemini-ssd-cache">
   <div class="story-meta">
     <span class="story-folio">03</span>
-    <span class="story-rubric">Multiverse Computing 的 Ash-Droid 与 Ash-Libero</span>
+    <span class="story-rubric">Google AI Studio</span>
     
   </div>
-  <h3 class="story-title">参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson</h3>
+  <h3 class="story-title">被挤出的前缀落盘十二小时，Gemini 缓存不再另收存储费</h3>
   <div class="plate-wrap">
-    <div class="strip strip-2"><figure class="plate wide">
-            <a class="shot" href="cards/20261206/03-ash-jetson-01.webp" data-group="ash-jetson" data-index="0" data-caption="③ 参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson — 圖版 1/2">
-              <img src="cards/20261206/03-ash-jetson-01.webp" alt="参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson" loading="lazy" decoding="async">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261207/03-gemini-ssd-cache-01.webp" data-group="gemini-ssd-cache" data-index="0" data-caption="③ 被挤出的前缀落盘十二小时，Gemini 缓存不再另收存储费 — 圖版 1/2">
+              <img src="cards/20261207/03-gemini-ssd-cache-01.webp" alt="被挤出的前缀落盘十二小时，Gemini 缓存不再另收存储费" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261206/03-ash-jetson-02.webp" data-group="ash-jetson" data-index="1" data-caption="③ 参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson — 圖版 2/2">
-              <img src="cards/20261206/03-ash-jetson-02.webp" alt="参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/03-gemini-ssd-cache-02.webp" data-group="gemini-ssd-cache" data-index="1" data-caption="③ 被挤出的前缀落盘十二小时，Gemini 缓存不再另收存储费 — 圖版 2/2">
+              <img src="cards/20261207/03-gemini-ssd-cache-02.webp" alt="被挤出的前缀落盘十二小时，Gemini 缓存不再另收存储费" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>Hugging Face 博客十二月四日放出 Ash，Multiverse Computing 把 Physical Intelligence 的 π0.5 压成两款机器人模型，Droid 版十五点一亿参数，Libero 版十四点六亿，原版是三十六点二亿。MolmoSpaces 九个任务上，压缩版的平均成功率从两成五升到三成一，原版在同配置的 8GB Jetson Orin Nano Super 上装不下。压缩版每次决策约 230 毫秒，整板功耗 21 瓦。成绩全部来自公开仿真基准，真实机器人的受控对比还没做，许可还按年营收两千万美元分档。</p></div>
+    <div class="post"><p>Gemini API 的更新记录十二月四日加了一条持久隐式缓存，被挤出隐式缓存的前缀不再直接丢掉，转存进加密的 SSD，最长放十二小时，官方说不另收存储费。这里划了一道线，已经获批零数据保留例外的项目仍走内存缓存，不落盘。文档同时链到两份说明，命中率能抬多少、多少钱算省下来了，更新页没有给一组数。对长会话和重复前缀多的调用，这条改动改的是缓存能撑多久，实际收益还得按自己的流量重测。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>huggingface.co</small>
+              <small>ai.google.dev</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#ash-jetson">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#gemini-ssd-cache">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-ash-jetson">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-gemini-ssd-cache">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-ash-jetson">
+        <div class="dossier-panel" id="facts-gemini-ssd-cache">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Multiverse Computing 的 Ash-Droid 与 Ash-Libero，基于 Physical Intelligence π0.5</td></tr><tr><th>公开节点</th><td>12 月 4 日 Hugging Face 博客</td></tr><tr><th>参数</th><td>原版 3.62B，Ash-Droid 1.51B，Ash-Libero 1.46B</td></tr><tr><th>仿真</th><td>MolmoSpaces 30.8% 对 20.5%，RoboLab 41.8% 对 30.6%，LIBERO-PRO 58.1% 对 53.7%</td></tr><tr><th>边缘</th><td>8GB Jetson Orin Nano Super 每次决策 230 或 221 毫秒，原版 OOM</td></tr><tr><th>功耗</th><td>整板约 21W，每次决策约 5J</td></tr><tr><th>许可</th><td>年营收低于 2000 万美元可商用，超过门槛商业用途另询</td></tr><tr><th>边界</th><td>成功率均来自公开仿真基准，真实机器人受控对比尚未做</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Google AI Studio，Gemini API Release notes</td></tr><tr><th>更新</th><td>2026 年 12 月 4 日，Durable implicit caching for Gemini 4 models</td></tr><tr><th>做法</th><td>被挤出隐式缓存的前缀写入加密持久存储 SSD</td></tr><tr><th>时长</th><td>最长保留 12 小时</td></tr><tr><th>费用</th><td>不额外收存储费</td></tr><tr><th>例外</th><td>已获批零数据保留 ZDR 的项目继续用内存缓存</td></tr><tr><th>边界</th><td>未给命中率提升幅度与成本节省数字</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">https://ai.google.dev/gemini-api/docs/changelog</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="claude-code-21337" data-spy="claude-code-21337">
+</article><article class="story reveal" id="nim-tuning" data-spy="nim-tuning">
   <div class="story-meta">
     <span class="story-folio">04</span>
-    <span class="story-rubric">Anthropic</span>
+    <span class="story-rubric">NVIDIA Technical Blog</span>
     
   </div>
-  <h3 class="story-title">插件地址直接粘，Claude Code 把技能转到后台</h3>
+  <h3 class="story-title">不动权重只改运行时，NIM 把吞吐抬出一点三九倍</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261206/04-claude-code-21337-01.webp" data-group="claude-code-21337" data-index="0" data-caption="④ 插件地址直接粘，Claude Code 把技能转到后台 — 圖版 1/2">
-              <img src="cards/20261206/04-claude-code-21337-01.webp" alt="插件地址直接粘，Claude Code 把技能转到后台" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/04-nim-tuning-01.webp" data-group="nim-tuning" data-index="0" data-caption="④ 不动权重只改运行时，NIM 把吞吐抬出一点三九倍 — 圖版 1/2">
+              <img src="cards/20261207/04-nim-tuning-01.webp" alt="不动权重只改运行时，NIM 把吞吐抬出一点三九倍" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261206/04-claude-code-21337-02.webp" data-group="claude-code-21337" data-index="1" data-caption="④ 插件地址直接粘，Claude Code 把技能转到后台 — 圖版 2/2">
-              <img src="cards/20261206/04-claude-code-21337-02.webp" alt="插件地址直接粘，Claude Code 把技能转到后台" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/04-nim-tuning-02.webp" data-group="nim-tuning" data-index="1" data-caption="④ 不动权重只改运行时，NIM 把吞吐抬出一点三九倍 — 圖版 2/2">
+              <img src="cards/20261207/04-nim-tuning-02.webp" alt="不动权重只改运行时，NIM 把吞吐抬出一点三九倍" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>Claude Code 2.1.337 在十二月五日把插件安装改成了粘贴地址，终端里在 /plugin install 后面接 git@、https 或 owner/repo，插件装完就能用，团队分发内部插件少了一步手工拷贝。运行中的技能还能选 Run in background 转到后台，桌面端、云端与 Remote Control 会话都支持，第三方模型服务供应商不在这批能力里。技能 frontmatter 写了 background false 的会留在当前对话。同批更新还修了多项后台会话误报和消息丢失问题，发布页没有给安装耗时或成功率对照。</p></div>
+    <div class="post"><p>英伟达十二月四日发了一篇 serving 调优说明，范围划得很窄。权重、精度和 GPU 一律不动，只改运行时配置，可调的有 KV cache 类型与容量、批 token 预算、prefill 批量、异步调度和 CUDA graph 捕获。三十七个开放模型、五十八组模型与 GPU 组合跑下来，几何均值吞吐提升 1.39 倍，Gemma 4 26B 在 H200 上做到 2.01 倍，也有三款卡在 3% 以内。测试卡在 ITL 不超过 20 毫秒、TTFT 不超过 10 秒，流量按 64K 输入或 8K 多轮设定，换一种流量就得重测。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>github.com</small>
+              <small>developer.nvidia.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#claude-code-21337">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#nim-tuning">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-claude-code-21337">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-nim-tuning">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-count">9 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-claude-code-21337">
+        <div class="dossier-panel" id="facts-nim-tuning">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Anthropic，Claude Code v2.1.337</td></tr><tr><th>公开节点</th><td>12 月 5 日官方 CHANGELOG</td></tr><tr><th>安装</th><td>/plugin install 后接 git@、https 或 owner/repo，装完即可用</td></tr><tr><th>后台</th><td>运行中的技能选 Run in background，支持 Desktop、cloud 与 Remote Control</td></tr><tr><th>例外</th><td>技能 frontmatter 设 background false 时留在当前会话，第三方模型供应商不支持后台</td></tr><tr><th>同批</th><td>修复后台会话误报、重启后重复执行与消息丢失等问题</td></tr><tr><th>边界</th><td>发布页是合并记录，没有安装耗时或成功率对照</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener">https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>NVIDIA Technical Blog，作者 Rajath Narasimha 等五人</td></tr><tr><th>发布</th><td>2026 年 12 月 4 日</td></tr><tr><th>范围</th><td>37 个开放模型、58 组模型与 GPU 组合，B200、H200、GB300 NVL72</td></tr><tr><th>可调项</th><td>KV cache 类型与容量、批 token 预算、prefill 批量、异步调度、CUDA graph、attention 与 MoE kernel</td></tr><tr><th>结果</th><td>几何均值 1.39 倍，Gemma 4 26B 在 H200 上 2.01 倍，Llama 3.1 8B 在 GB300 上 1.96 倍</td></tr><tr><th>门槛</th><td>ITL ≤ 20ms、TTFT ≤ 10s，错误率超 1% 的 operating point 丢弃</td></tr><tr><th>不变项</th><td>权重、checkpoint、精度、GPU 型号与拓扑、张量并行、上下文长度</td></tr><tr><th>边界</th><td>三款模型提升在 3% 以内，流量按 64K 输入或 8K 多轮设定</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/" target="_blank" rel="noopener">https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="openai-exotic-sphere" data-spy="openai-exotic-sphere">
+</article><article class="story reveal" id="looped-ced" data-spy="looped-ced">
   <div class="story-meta">
     <span class="story-folio">05</span>
-    <span class="story-rubric">OpenAI 公开数学仓库</span>
+    <span class="story-rubric">arXiv 2611.13378</span>
     
   </div>
-  <h3 class="story-title">奇异四维球面写进预印本，形式化覆盖留在仓库说明里</h3>
+  <h3 class="story-title">循环八轮不涨 KV，代价是解码慢了近四倍</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261206/05-openai-exotic-sphere-01.webp" data-group="openai-exotic-sphere" data-index="0" data-caption="⑤ 奇异四维球面写进预印本，形式化覆盖留在仓库说明里 — 圖版 1/2">
-              <img src="cards/20261206/05-openai-exotic-sphere-01.webp" alt="奇异四维球面写进预印本，形式化覆盖留在仓库说明里" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/05-looped-ced-01.webp" data-group="looped-ced" data-index="0" data-caption="⑤ 循环八轮不涨 KV，代价是解码慢了近四倍 — 圖版 1/2">
+              <img src="cards/20261207/05-looped-ced-01.webp" alt="循环八轮不涨 KV，代价是解码慢了近四倍" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261206/05-openai-exotic-sphere-02.webp" data-group="openai-exotic-sphere" data-index="1" data-caption="⑤ 奇异四维球面写进预印本，形式化覆盖留在仓库说明里 — 圖版 2/2">
-              <img src="cards/20261206/05-openai-exotic-sphere-02.webp" alt="奇异四维球面写进预印本，形式化覆盖留在仓库说明里" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/05-looped-ced-02.webp" data-group="looped-ced" data-index="1" data-caption="⑤ 循环八轮不涨 KV，代价是解码慢了近四倍 — 圖版 2/2">
+              <img src="cards/20261207/05-looped-ced-02.webp" alt="循环八轮不涨 KV，代价是解码慢了近四倍" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>OpenAI 公开数学仓库新增一篇十二月四日预印本，标题写的是精确 Yamabe 不变量，作者署名只有 OpenAI，没有列个人姓名。仓库给出 BibTeX 引用格式。论文用非阿贝尔单极子计数构造出一个光滑同伦四维球面，其 Yamabe 不变量为负八倍根号二乘圆周率，标准四维球面取正值，符号差异足以让光滑四维庞加莱猜想的反例成立。仓库总说明写得更保守，全部结果里约四成二有 Lean 形式化，未形式化的结论可能有瑕疵，贡献归属和先后次序交给数学社区判断。</p></div>
+    <div class="post"><p>一篇十一月九日的 arXiv 预印本把循环深度搬进了因果编码器解码器，中文侧到十二月五日才传开。团队以 552B 的 DeepSeek-V4.1-Flash 做验证，把编码器十八层圈成循环块，同一组权重跑八轮，训练时随机抽轮数把模型逼到不动点，推理时只保留末轮全局 KV。全局 KV 占用降到原先的三十六点八分之一。四张 GB200 上能同时装下三十八个 128K 请求，逐层逐轮基线连一个都放不下，8K 输入峰值吞吐到了 3.6 倍。代价写在摘要里，八轮循环的单步解码耗时约为原版 3.95 倍，算量并没有少。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://arxiv.org/abs/2611.13378" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>github.com</small>
+              <small>arxiv.org</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#openai-exotic-sphere">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#looped-ced">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-openai-exotic-sphere">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-looped-ced">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-count">9 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-openai-exotic-sphere">
+        <div class="dossier-panel" id="facts-looped-ced">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>OpenAI 公开数学仓库，论文署名为 OpenAI</td></tr><tr><th>公开节点</th><td>12 月 4 日新增预印本目录</td></tr><tr><th>主张</th><td>构造光滑同伦四维球面，Yamabe 不变量为 −8√2π，标准四维球面取正值</td></tr><tr><th>方法</th><td>非阿贝尔单极子计数与完整 Kähler–Einstein 度量序列，配套论文推广到无穷多个光滑结构</td></tr><tr><th>验证</th><td>仓库自报约 42% 的 top-line 结果有 Lean 形式化，并非所有结果都有</td></tr><tr><th>边界</th><td>预印本未经同行评审，仓库承认部分未形式化结果可能有问题</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026" target="_blank" rel="noopener">https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>arXiv 2611.13378，Looping Deeper Without Growing the KV Cache</td></tr><tr><th>提交</th><td>2026 年 11 月 9 日，UCSD 的 Hao AI Lab 与清华、南京大学等</td></tr><tr><th>做法</th><td>把 DeepSeek-V4.1-Flash 编码器 18 层圈成循环块，同权重跑 8 轮，随机轮数训练逼近不动点</td></tr><tr><th>KV</th><td>每 token 全局 KV 降到 1/36.8，保留循环收益的 86–93%，显存足迹与不循环版相当</td></tr><tr><th>并发</th><td>4×GB200 上装下 38 个 128K 请求，逐层逐轮基线连一个都放不下</td></tr><tr><th>吞吐</th><td>8K 输入下提升 3.6 倍</td></tr><tr><th>代价</th><td>8 轮单步解码耗时约为原版 3.95 倍，prefill 也要跑 8 轮</td></tr><tr><th>边界</th><td>折中方案 prefill 只跑 4 轮，可保住 99% 以上精度收益；论文为预印本</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://arxiv.org/abs/2611.13378" target="_blank" rel="noopener">https://arxiv.org/abs/2611.13378</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="cognition-78b" data-spy="cognition-78b">
+</article><article class="story reveal" id="gemini-ios-rewrite" data-spy="gemini-ios-rewrite">
   <div class="story-meta">
     <span class="story-folio">06</span>
-    <span class="story-rubric">Cognition 官方博客</span>
+    <span class="story-rubric">Google Gemini 应用负责人 Josh Woodward 的 X 帖</span>
     
   </div>
-  <h3 class="story-title">估值抬到七百八十亿，Cognition 把收入账一起摆出来</h3>
+  <h3 class="story-title">六万四千行重写成六千行，Gemini iOS 收拾了一块架构债</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261206/06-cognition-78b-01.webp" data-group="cognition-78b" data-index="0" data-caption="⑥ 估值抬到七百八十亿，Cognition 把收入账一起摆出来 — 圖版 1/2">
-              <img src="cards/20261206/06-cognition-78b-01.webp" alt="估值抬到七百八十亿，Cognition 把收入账一起摆出来" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/06-gemini-ios-rewrite-01.webp" data-group="gemini-ios-rewrite" data-index="0" data-caption="⑥ 六万四千行重写成六千行，Gemini iOS 收拾了一块架构债 — 圖版 1/2">
+              <img src="cards/20261207/06-gemini-ios-rewrite-01.webp" alt="六万四千行重写成六千行，Gemini iOS 收拾了一块架构债" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 06.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261206/06-cognition-78b-02.webp" data-group="cognition-78b" data-index="1" data-caption="⑥ 估值抬到七百八十亿，Cognition 把收入账一起摆出来 — 圖版 2/2">
-              <img src="cards/20261206/06-cognition-78b-02.webp" alt="估值抬到七百八十亿，Cognition 把收入账一起摆出来" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261207/06-gemini-ios-rewrite-02.webp" data-group="gemini-ios-rewrite" data-index="1" data-caption="⑥ 六万四千行重写成六千行，Gemini iOS 收拾了一块架构债 — 圖版 2/2">
+              <img src="cards/20261207/06-gemini-ios-rewrite-02.webp" alt="六万四千行重写成六千行，Gemini iOS 收拾了一块架构债" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 06.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>Cognition 官方博客公布完成超过三十亿美元新融资，估值七百八十亿，Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 与 Avenir 联合领投。公司把上一轮融资时的近九亿年化收入写成现在的超过十四亿，每日合并的 Devin PR 增长九成五，约两成会话涉及安全工作。资金去向落在两条线上，能像同事团队一样干活的 Devin Bots，以及软件安全产品 Devin Security 2.0。博客列出的花旗一万四千名工程师部署和供应商支出节省，都来自公司自述，没有第三方审计。</p></div>
+    <div class="post"><p>Gemini 应用负责人 Josh Woodward 十二月六日在 X 上贴了一次内部重写，iOS 版的聊天视图控制器从六万四千行降到六千行，一名工程师完成，代码少了九成。他给出的结果是消息加载更快、动画更顺、布局精度更高，指标全面上升，并说应用里还有多处同类重写在推进。这类帖子能核的只有行数。加载快了多少，动画顺到什么程度，没有具体计时，也没有帧率或基准对照。能拿走的就是一次把长年累积的架构债压回去的做法。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://cognition.ai/blog/cognition-at-78b" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://x.com/joshwoodward/status/2129386299610267982" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>cognition.ai</small>
+              <small>x.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#cognition-78b">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#gemini-ios-rewrite">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-cognition-78b">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-gemini-ios-rewrite">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
           <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-cognition-78b">
+        <div class="dossier-panel" id="facts-gemini-ios-rewrite">
           <div class="dossier-inner">
-            <table><tbody><tr><th>主体</th><td>Cognition 官方博客</td></tr><tr><th>融资</th><td>超过 30 亿美元，估值 780 亿美元</td></tr><tr><th>领投</th><td>Founders Fund、General Catalyst、Lightspeed、Khosla Ventures、Avenir</td></tr><tr><th>经营</th><td>年化收入从上一轮的近 9 亿美元增至超过 14 亿美元</td></tr><tr><th>用量</th><td>每日合并 Devin PR 增 95%，约两成会话涉及安全，安全扫描两个月增五倍</td></tr><tr><th>用途</th><td>Devin Bots 与 Devin Security 2.0</td></tr><tr><th>边界</th><td>花旗一万四千名工程师部署与三成供应商支出节省均为公司自述</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://cognition.ai/blog/cognition-at-78b" target="_blank" rel="noopener">https://cognition.ai/blog/cognition-at-78b</a></td></tr></tbody></table>
+            <table><tbody><tr><th>主体</th><td>Google Gemini 应用负责人 Josh Woodward 的 X 帖</td></tr><tr><th>发布</th><td>2026 年 12 月 6 日</td></tr><tr><th>对象</th><td>iOS 版 Gemini chat view controller</td></tr><tr><th>行数</th><td>64,000 行重写到 6,000 行，一名工程师完成，代码量少九成</td></tr><tr><th>结果</th><td>消息加载更快、动画更顺、布局精度更高，指标全面上升</td></tr><tr><th>后续</th><td>团队称应用里还有多处同类重写正在推进</td></tr><tr><th>边界</th><td>帖文只给行数与方向，没有加载耗时、帧率或基准对照</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://x.com/joshwoodward/status/2129386299610267982" target="_blank" rel="noopener">https://x.com/joshwoodward/status/2129386299610267982</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
@@ -744,27 +744,27 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
             <article class="essay reveal" id="lect-01" data-spy="lect-01">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 01</span>
-    <span class="essay-stat">625 漢字 · 深度拆解</span>
+    <span class="essay-stat">617 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">把节假日写进预测请求，Chronos-3 要先过一道翻译</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://huggingface.co/amazon/chronos-3-base" target="_blank" rel="noopener">https://huggingface.co/amazon/chronos-3-base</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">时序预测团队常遇到一类麻烦，事件写在运营日志里，数字序列里看不出来。下周一是假日，某家门店周三试营业，流量月底切走又切回，过去要靠人手工改特征。Amazon 十二月放出的 Chronos-3 把这条口子开在模型侧，请求里可以直接带一段自然语言，先由语言模型翻译成模型能读的陈述，再和历史序列一起送进预测流程。能拿走的做法是把事件说明当成和协变量同级的输入，让它在版本管理里留痕。</p><p>模型卡给出的接口按两段走。装好 chronos-forecasting 的文本依赖后，用 BedrockTranslator 指定翻译模型，官方例子选了 Claude Opus 5.5，把预测长度和说明一起交出去。翻好的陈述作为 text 传进 predict_df，和 context_df、future_df 一起跑。这条路径要 AWS 凭证，翻译模型另算调用费。中文说明能不能稳定翻成正确陈述，模型卡没有给一组对照，接进生产前得拿自己的事件描述抽样核对。</p><p>Chronos-3 本身是一组编码器模型，五个尺寸从两千五百万参数到十五亿，最大上下文 32768 个 token，一次给出 103 档分位数，不做逐步采样。官方例子里，一句关于区域故障转移和恢复时长的说明被翻成陈述，配合 576 步预测窗口一起送进去。这一步解决的是事件说明怎么进门，模型读不读得懂、该不该全信，仍要由预测结果自己回答。</p><p>成本与门槛得一起算。最小两档可以跑在 CPU 上，base 与 large 需要 GPU，文本编码器 Qwen3-Embedding-0.6B 首次使用还要下载约 1.2GB。官方基准显示 large 在 fev-bench、GIFT-Eval 与 TIME 上领先上一代，数字写在自家模型卡里，fev-bench 也出自同一支团队。训练数据在 fev-bench 和 TIME 上做了去污染，GIFT-Eval 则包含少数数据集的训练部分，测试部分没有进过训练集。</p><p>取用的边界落在文本这一段。翻译依赖 Bedrock 上的另一个模型，译错不会有人报警；训练截止日是 2025 年 1 月 15 日，模型没见过之后的公开数据；官方成功案例集中在故障切换这类时间明确的事件，长期趋势变化能否同样受益，材料里没有答案。把说明文本和翻译结果一起存档，事后才追得回是哪句话改动了曲线。</p></div>
+  <h3 class="essay-title">把脚手架拆到只剩一个 bash，Freehand 把决定权交回模型</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">https://arxiv.org/abs/2612.02442</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">给模型少塞点规矩这件事，微软亚洲研究院的 Freehand 给了一个相当极端的答案。它把运行时提示压到约两百词，只留一个 bash 工具、一份模型自己能改的记忆和一个每轮刷新开销的仪表盘，任务怎么拆、命令超时多少、上下文什么时候压缩，都交给模型当场定。这套东西十二月一日挂上 arXiv，代码按 MIT 许可放在 microsoft/FreeHand，PyPI 上叫 freehand-ai。读完能拿走的一把尺子是，脚手架该替模型决定多少，可以拿强弱两档模型的对照来量。</p><p>装起来只有几步，pip install freehand-ai 之后 freehand login，进项目目录直接敲 freehand，也能用 -p 丢一句话让它去修失败的测试。登录接 OpenAI、Anthropic、Bedrock、Vertex AI 和兼容 API 都能走。终端一出现，模型看到的起始上下文约 0.35K token 加一个工具，没有预设工作流，也没有固定超时。每轮结束仪表盘会刷新上下文大小、token 里缓存占了多少、花了多少钱和跑了多久，模型据此自己决定下一步。</p><p>跑分摆在 README 里，五个基准配 GPT-6-astra、Claude Opus 5.5 和 Gemini 4 Carbon 共十一个设定，Freehand 在每个设定都拿到最高分、最低单任务成本和最短平均用时。对上各家官方 harness，得分平均高 5.1 分，成本低 49%，同机重跑时别的 harness 慢 17% 到 62%。Terminal-Bench 4 上 Claude Opus 5.5 配 Freehand 是 61.9% 对 Claude Code 的 54.9%，单次成本 3.38 美元对 4.91 美元，OSWorld 2.1 上 GPT-6-astra 配它拿到 76.2%，Codex 是 68.3%。</p><p>便宜和快是有门槛的。换成低一档模型，排序立刻翻过来，Terminal-Bench 4 上 GPT-6 Sol 用 Freehand 只有 29.2%，Codex 是 34.9%，Claude Sonnet 5.5 是 34.9% 对 41.6%，DeepSeek V4.1 Flash 23.8% 对 28.9%。作者自己的说法是预设对弱模型是拐杖，对前沿模型是笼子。另一条边界更硬，Freehand 没有沙箱也没有批准弹窗，模型命令以你的权限运行，文件和凭据都在手边，跑不可信代码得自己套容器或虚拟机。</p><p>拿这套东西做工具选型，可以把十一个设定的表按自己的模型档位对一遍，先看同档位是前进还是后退，再看每轮仪表盘上的花费。它省掉的那些 token 来自不写长规则、不塞专用工具，代价是把判断权整个交给模型，所以小团队拿弱模型跑批处理并不划算。三个月后这套对照仍有参考价值，它量的是模型能力和脚手架之间的关系，跟具体版本号关系不大。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>模型卡 Forecasting with text 一节里的故障转移例子，把 2019 年 1 月 27 日切换与 1 月 31 日恢复写成一句说明，再给出 576 步的调用方式。</p>
+          <p>README 的 Results 表里 Terminal-Bench 4 那一行，Claude Opus 5.5 配 Freehand 61.9% 对 Claude Code 54.9%，紧接的低阶模型表给出反向结果。</p>
         </aside>
   
 </article><article class="essay reveal" id="lect-02" data-spy="lect-02">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 02</span>
-    <span class="essay-stat">624 漢字 · 深度拆解</span>
+    <span class="essay-stat">670 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">轨迹摊开之后，AI 数学证明该核到哪一层</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&amp;mid=2247499190&amp;idx=1&amp;sn=3cc009161d0b3bd302aa1ede6ab58885" target="_blank" rel="noopener">https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&amp;mid=2247499190&amp;idx=1&amp;sn=3cc009161d0b3bd302aa1ede6ab58885</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">数学开放题的答案还没写进任何论文，模型说解出来了，读者通常只看得见最后那段证明。腾讯混元十二月四日把 Hy4 在 HYM140 上的推理轨迹公开，连同开源的多智能体系统 HyProver，给了一份能把过程摊开看的样本。能拿走的一套核对办法，是先分开看解出多少、声称解出的里面错多少、没解出时会不会承认，再回到具体题目查推导。</p><p>HYM140 收了一百四十道文献里明确提出、至今未解的题，覆盖几何、分析、代数、数论等方向。每道题至少独立跑两次，国产模型走 Claude Code 框架，GPT 系列走 Codex，所有模型都能联网检索。Hy4 的单次通过率是 26.4%，平均每题 API 成本 4.81 美元，评审判为有错或缺口的幻觉率 9.5%。同一张表里，GPT-6.1 Sol 的通过率 59.3%，每题 1.55 美元，幻觉率 1.2%。两组数字的环境不同，拿来做选型要先对齐框架和评审口径。</p><p>开源轨迹的价值在失败那一半。Hy4 有 95.7% 的未通过尝试会主动说明证明没做完，Hammer 点源 X 射线那道悬了约六十五年的题，八次尝试里七次承认没完成，另一次给出完整解答。这类记录让后来者能看见模型在哪里停住、哪一步开始猜。仓库还附了 HyProver 的源码，团队说接上 Hy4 后额外解出十三道题，并给出一般维数与加权弦函数版本的推广。</p><p>核对时要把几层限定记牢。轨迹来自联网评测环境，公开版本经过删改，不等于原始逐字日志；评审由 GPT-6 Astra 打分再辅以人类专家复核，证明本身还得由数学界逐行检查。团队把开源权重、全部轨迹和题目结果放在一处，第三方复现的门槛因此降下来，结论是否成立仍要等独立验证。</p><p>拿这套材料做工具选型时，可以把成本、幻觉率和主动承认比例放进同一张表，再按自己的题目域抽样。这批数字更适合当作一次带成本的抽样记录，直接排进能力排行榜还欠一层独立复核。开放题没有标准答案，通过率只能说明模型在这批题上的表现，换到形式化验证或工程证明还得重新测。</p></div>
+  <h3 class="essay-title">把论文数据钉回原文，Antigravity 给出一条能核的科研工作流</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener">https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">把论文里的表读进表格，再核对引文有没有撑住正文的说法，这两件事过去靠研究生逐页翻。Google 十二月一日在 DeepMind 博客放出 Antigravity 的科学文献工作流，把检索、抽取、核对做成一组技能，Dataset Curator、Citation Checker 和 Paper Finder，装在 Science Shelf 的插件市场里。读完能带走的一套做法是，让每个抽出来的数字都带原文坐标，让每条主张都能点回支持它的那句话。</p><p>装上插件之后，Dataset Curator 的流程是人先和智能体一起把 JSON schema 定下来，写清要哪些测量值、单位和本体映射，再把论文分批交给并行子代理。每个代理同时交标准化后的值、原文逐字字符串、页码和图表单元格坐标，验证器逐条比对来源，最后能在查看器里点任一格跳回原论文的高亮位置，导出 CSV 或 Excel。Paper Finder 负责按 DOI、PMID、arXiv ID 或标题取开放全文、XML、图和补充材料，遇到付费墙只通知，不绕过。</p><p>官方给了一组能对账的数字，十二个人工整理基准、一千零三十六篇论文，按定量和分类字段算 precision、recall 和 F1，没有用大模型当裁判。Gemini 4 Carbon 在 Antigravity 上平均 0.65 F1，每篇约 1.05 美元，Gemini 4 Neon 是 0.63 F1、约 0.38 美元。合作案例里，RefPlantNLR 数据库原本人工整了一年，这次不到一周加进四百一十个受体，其中二百五十四个来自近五年论文、一百五十六个来自专利。</p><p>引用那头也分两层查。先看参考文献是不是真存在，拿 CrossRef、OpenAlex 和网页搜索比对，报重大或轻微不一致，十七篇论文、九百六十九条参考文献的评测里 precision 是 90.2%、recall 是 70.1%。再看正文主张有没有被引用文献支持，把主张蒸馏成带上下文的断言，去取被引全文逐句核，precision 95.1%、accuracy 86%，拿不准的标成 Inconclusive 留给人。两层都只给候选和标记，系统不替作者判定哪条引用该改，判断仍留在人手里。</p><p>取舍落在开放获取上。claim entailment 要全文，拿不到就得自己上传，同一篇工作版本不同也会让判断飘。0.65 F1 和七成的召回说明这套东西适合先跑一遍把候选摊开，终稿还得人过。把抽取值连到原页这件事不会随模型换代失效，换模型只是把 F1 往上抬，出处链还得照样留着。要照做的话，先拿自己领域十几篇已知答案的论文跑一遍，看看漏掉的是哪类字段，再决定要不要把整套流程接进日常。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>GitHub 仓库 HYM032 那道题的轨迹，八次尝试里七次承认未完成，剩下一次给出完整解答，配合同一目录下的 HYM034 看 HyProver 的推广。</p>
+          <p>博客 Dataset Curator 基准表，1036 篇论文上 Gemini 4 Carbon 的 0.65 F1 和每篇 1.05 美元，紧接着的 Citation Checker 两层评测给出 90.2% 与 95.1% 两组 precision。</p>
         </aside>
   
 </article>
@@ -775,21 +775,21 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
 
 <footer class="foot">
-  <p><strong>EveryNews.</strong> · Issue No.027 · 每日 AI 讀報雜誌</p>
+  <p><strong>EveryNews.</strong> · Issue No.028 · 每日 AI 讀報雜誌</p>
   <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
 </footer>
 
 <button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
 <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
   <div class="mobile-sheet">
-    <div class="sheet-head"><strong>本期目錄 · Issue No.027</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    <div class="sheet-head"><strong>本期目錄 · Issue No.028</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#anthropic-pacing" data-toc="anthropic-pacing"><span class="toc-no">01</span><span>预训练曲线摊开后，loss 那条减速线露出缺口</span></a></li><li><a class="toc-link" href="#github-expiring-tokens" data-toc="github-expiring-tokens"><span class="toc-no">02</span><span>新应用不能关掉过期，GitHub 把八小时写进令牌</span></a></li><li><a class="toc-link" href="#ash-jetson" data-toc="ash-jetson"><span class="toc-no">03</span><span>参数砍掉近六成，Ash 把 π0.5 装进 8GB Jetson</span></a></li><li><a class="toc-link" href="#claude-code-21337" data-toc="claude-code-21337"><span class="toc-no">04</span><span>插件地址直接粘，Claude Code 把技能转到后台</span></a></li><li><a class="toc-link" href="#openai-exotic-sphere" data-toc="openai-exotic-sphere"><span class="toc-no">05</span><span>奇异四维球面写进预印本，形式化覆盖留在仓库说明里</span></a></li><li><a class="toc-link" href="#cognition-78b" data-toc="cognition-78b"><span class="toc-no">06</span><span>估值抬到七百八十亿，Cognition 把收入账一起摆出来</span></a></li>
+    <li><a class="toc-link" href="#crypto-joint" data-toc="crypto-joint"><span class="toc-no">01</span><span>两家实验室把密码学地基的旧洞摊开，迁移时钟拨到 2027</span></a></li><li><a class="toc-link" href="#gemini4-live" data-toc="gemini4-live"><span class="toc-no">02</span><span>首音压到 0.39 秒，Gemini 4 Live 把翻译等待砍掉一半</span></a></li><li><a class="toc-link" href="#gemini-ssd-cache" data-toc="gemini-ssd-cache"><span class="toc-no">03</span><span>被挤出的前缀落盘十二小时，Gemini 缓存不再另收存储费</span></a></li><li><a class="toc-link" href="#nim-tuning" data-toc="nim-tuning"><span class="toc-no">04</span><span>不动权重只改运行时，NIM 把吞吐抬出一点三九倍</span></a></li><li><a class="toc-link" href="#looped-ced" data-toc="looped-ced"><span class="toc-no">05</span><span>循环八轮不涨 KV，代价是解码慢了近四倍</span></a></li><li><a class="toc-link" href="#gemini-ios-rewrite" data-toc="gemini-ios-rewrite"><span class="toc-no">06</span><span>六万四千行重写成六千行，Gemini iOS 收拾了一块架构债</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>把节假日写进预测请求，Chronos-3 要先过一道翻译</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>轨迹摊开之后，AI 数学证明该核到哪一层</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>把脚手架拆到只剩一个 bash，Freehand 把决定权交回模型</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>把论文数据钉回原文，Antigravity 给出一条能核的科研工作流</span></a></li>
          </ul>
 
   </div>
@@ -962,7 +962,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
     var list = window.EVERYNEWS_ISSUES || [];
     var pager = document.getElementById('issue-pager');
     if (!pager || !list.length) return;
-    var curFile = '20261206.html';
+    var curFile = '20261207.html';
     var idx = list.findIndex(function(x){ return x.file === curFile; });
     if (idx === -1) idx = 0;
     var prevIssue = list[idx + 1];

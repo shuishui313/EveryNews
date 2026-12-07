@@ -1,0 +1,38 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2611.13378 · 11-09",
+  "date": "2026.11.09",
+  "noImageReason": "已跑 grab.sh 查 arXiv 摘要页，页面只有文字与链接，没有论文配图，改走纯资料卡。",
+  "slides": [
+    {
+      "type": "versus",
+      "kicker": "KV CACHE SHARING · 緩存共享",
+      "headline": ["循环八轮不加缓存", "每 token 只留一份"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "逐层逐轮保存", "price": "1× 基准", "width": 100, "tone": "muted" },
+        { "label": "跨层跨轮共享末轮", "price": "1/36.8", "width": 3, "tone": "" }
+      ],
+      "rows": [
+        { "k": "收益保留", "v": "循环 Transformer 的 86–93%" },
+        { "k": "显存足迹", "v": "与不循环版本相当" }
+      ],
+      "note": "把循环放进编码器，训练时随机轮数逼出不动点，推理只留末轮 KV。",
+      "verdict": "代价在解码，八轮单步耗时约为原版 3.95 倍。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "SERVING RESULT · 服務實測",
+      "headline": ["四张 GB200", "装下三十八个 128K"],
+      "accentLine": 1,
+      "sub": "552B 的 DeepSeek-V4.1-Flash 上做生产规模验证。",
+      "cells": [
+        { "n": "38", "l": "并发请求", "d": "每个 128K token，逐层逐轮方案连一个都放不下" },
+        { "n": "3.6×", "l": "峰值吞吐", "d": "8K 输入场景对比基线" },
+        { "n": "3.95×", "l": "解码耗时", "d": "八轮循环相对未循环原版" }
+      ],
+      "note": "折中办法是预填充只跑四轮、解码恢复八轮，可保住 99% 以上精度收益。",
+      "verdict": "论文是 11 月 9 日预印本，中文侧 12 月 5 日起才热传。"
+    }
+  ]
+}

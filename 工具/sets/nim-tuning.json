@@ -1,0 +1,40 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "NVIDIA Technical Blog · 12-04",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 NVIDIA 技术博客正文，页面没有可抓的信息图，只有图表占位与品牌标识。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "SERVING TUNING · 服務調優",
+      "headline": ["不动权重改配置", "几何均值一点三九倍"],
+      "accentLine": 1,
+      "sub": "37 个开放模型、58 组模型与 GPU 组合的实测。",
+      "num": "1.39",
+      "unit": "×",
+      "numLabel": "几何均值吞吐提升",
+      "rows": [
+        { "k": "最高", "v": "2.01× Gemma 4 26B 在 H200" },
+        { "k": "近零", "v": "三款模型提升卡在 3% 以内" }
+      ],
+      "note": "权重、精度、GPU 与拓扑、上下文长度都不动，只调运行时配置。",
+      "verdict": "默认配置已近前沿的组合，收益就薄。"
+    },
+    {
+      "type": "table",
+      "kicker": "MEASURED GAINS · 實測增幅",
+      "headline": ["H200 上翻倍", "GB300 上接近翻倍"],
+      "accentLine": 1,
+      "sub": "同一模型同一硬件对比默认开源引擎，数字为官方给出。",
+      "head": ["模型", "加速", "硬件"],
+      "rows": [
+        { "a": "Gemma 4 26B A4B", "b": "2.01×", "c": "H200", "hot": true },
+        { "a": "Llama 3.1 8B", "b": "1.96×", "c": "GB300 NVL72" },
+        { "a": "Nemotron 3.5 30B", "b": "1.88×", "c": "B200" },
+        { "a": "GPT-OSS-120B", "b": "1.82×", "c": "B200" }
+      ],
+      "note": "门槛为 ITL ≤ 20ms、TTFT ≤ 10s，错误率超 1% 的点被丢弃。",
+      "verdict": "流量按 64K 输入或 8K 多轮设定，换场景收益会变。"
+    }
+  ]
+}

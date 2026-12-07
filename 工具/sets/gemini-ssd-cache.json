@@ -1,0 +1,41 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Gemini API Changelog · 12-04",
+  "date": "2026.12.04",
+  "noImageReason": "已跑 grab.sh 查 Gemini API Release notes 页，正文只有文字变更条目，没有信息图或界面截图。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "INFERENCE CACHING · 推理緩存",
+      "headline": ["被挤出的前缀", "落盘放十二小时"],
+      "accentLine": 1,
+      "ghost": "12h",
+      "num": "12",
+      "numLabel": "小时最长保留",
+      "sub": "Gemini 4 的隐式缓存前缀被挤出后，转存到加密 SSD。",
+      "rows": [
+        { "k": "费用", "v": "不额外收存储费" },
+        { "k": "命中", "v": "提高缓存命中率" }
+      ],
+      "verdict": "获批零数据保留例外的项目仍走内存缓存。"
+    },
+    {
+      "type": "columns",
+      "kicker": "WHO GETS IT · 誰能用上",
+      "headline": ["普通项目落盘", "零保留项目留在内存"],
+      "accentLine": 1,
+      "sub": "同一条更新里划出两类项目，缓存落点不同。",
+      "cols2": [
+        {
+          "k": "默认项目",
+          "items": ["前缀进加密持久存储", "最长保留 12 小时", "不另收存储费"]
+        },
+        {
+          "k": "ZDR 例外项目",
+          "items": ["继续使用内存缓存", "不落 SSD", "已获批零数据保留"]
+        }
+      ],
+      "verdict": "文档未给命中率提升幅度，省多少要自己测。"
+    }
+  ]
+}

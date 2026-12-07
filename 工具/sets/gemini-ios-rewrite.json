@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Josh Woodward / X · 12-06",
+  "date": "2026.12.06",
+  "noImageReason": "已跑 grab.sh 查 Josh Woodward 原帖，X 帖正文没有配图，只有账号头像与界面图标，改走纯资料卡。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "ENGINEERING DEBT · 工程債",
+      "headline": ["六万四千行", "重写成六千行"],
+      "accentLine": 1,
+      "sub": "Gemini iOS 负责人 Josh Woodward 十二月六日贴出的一次内部重写。",
+      "rows": [
+        { "k": "重写前", "v": "64,000 行", "d": "聊天视图控制器累积的架构债", "on": true },
+        { "k": "重写后", "v": "6,000 行", "d": "一名工程师完成，代码量少九成" },
+        { "k": "结果", "v": "指标全面上升", "d": "加载更快、动画更顺、布局更准" }
+      ],
+      "note": "团队称应用里还有多处类似重写正在推进。"
+    },
+    {
+      "type": "before-after",
+      "kicker": "ONE REWRITE · 一次重寫",
+      "headline": ["先缩代码", "再看指标"],
+      "accentLine": 1,
+      "segs": [
+        { "label": "聊天视图控制器", "from": { "box": "64k 行\n长期累积", "tone": "dim" }, "arrow": "重写", "to": { "box": "6k 行\n少九成" } },
+        { "label": "用户可感", "from": { "box": "加载慢\n动画卡顿", "tone": "dim" }, "arrow": "指标回升", "to": { "box": "加载更快\n布局更准" } }
+      ],
+      "sub": "帖文给出的是行数与方向，没有具体耗时或帧率对照。"
+    }
+  ]
+}

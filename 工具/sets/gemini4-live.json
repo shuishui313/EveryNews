@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google Blog · 12-02",
+  "date": "2026.12.02",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "REAL-TIME VOICE · 實時語音",
+      "headline": ["首音压到 0.39 秒", "翻译等待不到两秒"],
+      "accentLine": 1,
+      "sub": "Google 十二月二日同步推出 Gemini 4 Live 与 Live Translate。",
+      "cells": [
+        { "n": "0.39s", "l": "首音延迟", "d": "上一代超过 1 秒，较 3.8 Live 快三倍" },
+        { "n": "<2s", "l": "翻译等待", "d": "从超过 3 秒压下来，近一半" },
+        { "n": "70+", "l": "翻译语种", "d": "完整清单未给，基准只覆盖 12 组语言对" }
+      ],
+      "note": "Tau Voice v2 从 65.1% 升到 79.6%，分数出自官方基准。",
+      "verdict": "发布页没有写价格，企业 API 仍标 coming soon。"
+    },
+    {
+      "type": "shot",
+      "kicker": "OFFICIAL REVEAL · 官方发布",
+      "headline": ["两项实时能力", "同场亮相"],
+      "accentLine": 1,
+      "image": "img/gemini4-live-01.webp",
+      "wide": true,
+      "cap": "Gemini 4 Live 与 Live Translate 同步推出",
+      "caption": "官方发布页主视觉",
+      "credit": "blog.google",
+      "creditLabel": "图片来源"
+    }
+  ]
+}
