@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Claude Help Center · 12-08",
+  "date": "2026.12.08",
+  "noImageReason": "已跑 grab.sh 查 Sonnet 4.6 退场公告页，纯条款正文，0 张候选信息图。",
+  "slides": [
+    {
+      "type": "timeline",
+      "kicker": "MODEL SUNSET · 模型退場",
+      "headline": ["聊天端今天退", "编码端留到十七日"],
+      "accentLine": 1,
+      "events": [
+        { "date": "12.08", "t": "退出聊天选择器", "d": "Claude 聊天与 Cowork，含网页、桌面与手机", "gap": "9 天" },
+        { "date": "12.17", "t": "退出 Claude Code", "d": "Pro、Max、Ultra 的模型列表", "gap": "API 不受影响" },
+        { "date": "仍在", "t": "已有对话保留", "d": "继续使用时迁到 Sonnet 5.5 或默认模型" }
+      ],
+      "verdict": "并非每条聊天、任务和定时任务都会自动切换。"
+    },
+    {
+      "type": "table",
+      "kicker": "SCOPE CHECK · 適用範圍",
+      "headline": ["哪些受影响", "哪些原样不动"],
+      "accentLine": 1,
+      "sub": "同一型号在聊天、编码与 API 上给了三套时间表。",
+      "head": ["位置", "退场日", "覆盖计划"],
+      "rows": [
+        { "a": "聊天与 Cowork", "b": "12 月 8 日", "c": "Free、Pro、Max、Ultra", "hot": true },
+        { "a": "Claude Code", "b": "12 月 17 日", "c": "Pro、Max、Ultra" },
+        { "a": "Team 与 Enterprise", "b": "不在此次范围", "c": "含其 Claude Code" },
+        { "a": "Claude Platform API", "b": "不受影响", "c": "模型仍在" }
+      ],
+      "note": "手动改模型时聊天点发送旁的模型名，终端用 /model。"
+    }
+  ]
+}

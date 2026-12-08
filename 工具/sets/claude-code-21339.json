@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "GitHub · anthropics/claude-code v2.1.339 · 12-07",
+  "date": "2026.12.08",
+  "noImageReason": "已跑 grab.sh 查 v2.1.339 release 页，页面只有仓库标识与文案图标，没有可引用的信息图。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "BILLING FIXES · 賬單修補",
+      "headline": ["重发一条消息", "再算一整段账"],
+      "accentLine": 1,
+      "sub": "Claude Code 十二月七日 v2.1.339 修掉两类贴近账单的故障。",
+      "rows": [
+        { "k": "重发", "v": "再算一遍", "d": "暂停恢复后首条消息重发并计费", "on": true },
+        { "k": "打断", "v": "整段重算", "d": "/btw 之后下一条按完整对话计费" },
+        { "k": "回滚", "v": "Stop 重启", "d": "额度用尽时反复拒绝的修复已撤回" }
+      ],
+      "note": "连接中断后部分回复消失也在同批修复里。"
+    },
+    {
+      "type": "list",
+      "kicker": "ACCOUNT GUARD · 賬戶切換",
+      "headline": ["换账号先停一下", "远程控制进 Code Mode"],
+      "accentLine": 1,
+      "items": [
+        { "k": "跨账号继续", "v": "终端先提示退出、换登录或复制到新会话" },
+        { "k": "不再询问", "v": "新增开关与 CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG" },
+        { "k": "Remote Control", "v": "Code Mode 接入，另补 /background 与 /fork" },
+        { "k": "模型目录", "v": "Bedrock、Vertex 与 Foundry 新增 Haiku 5.5" }
+      ],
+      "verdict": "这版里账单与账号边界比新功能更值得先读。"
+    }
+  ]
+}

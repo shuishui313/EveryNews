@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.07395 · 12-04",
+  "date": "2026.12.08",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "SPARSE ATTENTION 2 · 稀疏注意力",
+      "headline": ["每层都铺上", "KV 降到四分之一"],
+      "accentLine": 1,
+      "sub": "MSA2 论文十二月四日上线，摘要写明已部署在 MiniMax-M4 的每个注意力层。",
+      "cells": [
+        { "n": "4.48×", "l": "prefill 吞吐", "d": "FP8 稀疏注意力算子，对比上一代 MSA" },
+        { "n": "8.00×", "l": "decode 吞吐", "d": "同为 FP8 稀疏算子的 TFLOP/s" },
+        { "n": "1/4", "l": "KV cache", "d": "相对 MiniMax-M3 每 token 每层用量" }
+      ],
+      "note": "主分支用共享 KV 的 MQA，索引分支取多头 logits 最大值评分。",
+      "verdict": "摘要没有给端到端延迟和长上下文质量表。"
+    },
+    {
+      "type": "shot",
+      "kicker": "LOOKAHEAD EVIDENCE · 前瞻證據",
+      "headline": ["选中的块", "跨层高度重叠"],
+      "accentLine": 1,
+      "image": "img/minimax-msa2-01.png",
+      "cap": "跨层 top-k 选中块的重叠热力图",
+      "caption": "论文原图，上排 prefill、下排 decode，颜色深表示相邻层选中同一批块",
+      "credit": "arxiv.org",
+      "wide": true,
+      "sub": "两层 lookahead 借早期隐状态提前评分，把 index 与 KV 加载挪出关键路径。",
+      "verdict": "图上能核的是重叠，端到端收益还得看服务实测。"
+    }
+  ]
+}

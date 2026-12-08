@@ -1,0 +1,49 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google Antigravity Docs · 12-07",
+  "date": "2026.12.08",
+  "noImageReason": "已跑 grab.sh 查 Antigravity 认证文档页，只有文档文字与界面控件，0 张候选信息图。",
+  "slides": [
+    {
+      "type": "columns",
+      "kicker": "BYO API KEY · 自備密鑰",
+      "headline": ["本地对话走 API", "套餐额度不再动"],
+      "accentLine": 1,
+      "sub": "桌面版 v2.38.0 起，个人 Google 账号可在设置里挂自己的 Gemini API key。",
+      "cols2": [
+        {
+          "k": "挂上密钥",
+          "items": [
+            "请求直达 Gemini Developer API",
+            "计价与配额算在 API 账号",
+            "密钥须对所请求模型有权限",
+            "失效通常到首次对话才报错"
+          ]
+        },
+        {
+          "k": "用不了",
+          "items": [
+            "Google Workspace 账号",
+            "Gemini Enterprise 账号",
+            "文档没列专属模型清单",
+            "CLI 不读 .env 或 GOOGLE_API_KEY"
+          ]
+        }
+      ],
+      "verdict": "两条账分开以后，套餐额度与 API 账单各算各的。"
+    },
+    {
+      "type": "steps",
+      "kicker": "CLI SETUP · 命令行配置",
+      "headline": ["端上挂密钥", "命令行要额外一步"],
+      "accentLine": 1,
+      "sub": "桌面端在设置里挂密钥，命令行还要指定模型提供方和环境变量。",
+      "steps": [
+        { "n": "01", "t": "桌面版", "d": "升到 v2.38.0 后用个人 Google 账号登录", "g": "账号条件" },
+        { "n": "02", "t": "设置", "d": "Models 与 API Keys 两栏里挂密钥", "g": "界面路径" },
+        { "n": "03", "t": "命令行", "d": "modelProvider 设为 gemini，并给出 GEMINI_API_KEY", "g": "缺一则启动失败" }
+      ],
+      "note": "CLI 用 API key 时不建立账号会话，/logout 没有效果。"
+    }
+  ]
+}

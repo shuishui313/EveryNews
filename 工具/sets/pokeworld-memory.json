@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.07628 · 12-04",
+  "date": "2026.12.08",
+  "slides": [
+    {
+      "type": "matrix",
+      "kicker": "LONG MEMORY · 長時記憶",
+      "headline": ["伙伴回忆九成一", "历史一致八成六"],
+      "accentLine": 1,
+      "sub": "PokéLogic 用 Pokémon Emerald 的流程状态标注，测玩家几小时前做的事。",
+      "groups": [
+        { "label": "伙伴回忆", "value": "91", "filled": 91, "tone": "fill" },
+        { "label": "历史一致", "value": "86", "filled": 86, "tone": "dim" }
+      ],
+      "note": "标准训练下两项分别是 31% 与 1%，同骨架、同数据、同训练步数。"
+    },
+    {
+      "type": "shot",
+      "kicker": "THREE STAGES · 三段訓練",
+      "headline": ["短片先学画面", "再把状态带下去"],
+      "accentLine": 1,
+      "image": "img/pokeworld-memory-01.png",
+      "cap": "三阶段训练流程与配对 rollout 示例",
+      "caption": "项目页原图，短片段预训练、带状态训练、配对 rollout 训练三段并列",
+      "credit": "sisyphm.com",
+      "wide": true,
+      "sub": "配对训练让两段历史不同、后续应当不同的轨迹互相校准。",
+      "verdict": "只测一款游戏，评测依赖程序状态标注，失败空间仍有一成多。"
+    }
+  ]
+}

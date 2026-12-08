@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Claude Help Center · 12-07",
+  "date": "2026.12.08",
+  "noImageReason": "已跑 grab.sh 查 Claude 帮助中心额度管理页，页面为条款文字与设置入口，0 张候选信息图。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "CREDIT EXPIRY · 額度有效期",
+      "headline": ["购买日算起", "十二个月后到期"],
+      "accentLine": 1,
+      "sub": "Claude 帮助中心把使用额度的有效期钉在十二月七日。",
+      "num": "12",
+      "unit": "个月",
+      "numLabel": "十二月七日及之后购买的额度",
+      "rows": [
+        { "k": "旧余额", "v": "十二月七日之前买的不过期" },
+        { "k": "到期后", "v": "未用余额从账户移除" }
+      ],
+      "note": "部分国家和司法辖区按当地消费者信贷条款走。"
+    },
+    {
+      "type": "ledger",
+      "kicker": "TWO LEDGERS · 兩本賬",
+      "headline": ["额度池有期限", "API 额度另算"],
+      "accentLine": 1,
+      "sub": "Pro、Max、Ultra 的购买额度与每月附送的 API credits 分开管理。",
+      "rows": [
+        { "k": "单次购买", "v": "12 个月", "d": "自用额度按购买日算", "on": true },
+        { "k": "额度包", "v": "12 个月", "d": "到期日只在用量页显示" },
+        { "k": "自动充值", "v": "逐笔算", "d": "每笔充值重新计时" },
+        { "k": "API credits", "v": "另一本账", "d": "进不了 Claude 与 Claude Code" }
+      ],
+      "note": "到期日没有统一时区与时刻，按页面显示为准。"
+    }
+  ]
+}

@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EveryNews · Issue No.029 (2026-12-08)</title>
+<meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
+<script>
+(function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root{
+  --paper:#F6F3EC;
+  --paper-elev:#FCFBF8;
+  --paper-feature:#EFEBE1;
+  --ink:#141318;
+  --ink2:#3F3B4D;
+  --mute:#787287;
+  --line:rgba(20,19,24,.12);
+  --line-strong:#141318;
+  --accent:#3B28CC;
+  --accent-soft:rgba(59,40,204,.07);
+  --stamp:#C84B31;
+  --shadow:0 8px 24px rgba(20,19,24,.05),0 1px 3px rgba(20,19,24,.04);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang TC","PingFang SC","Noto Sans TC","Hiragino Sans GB","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="dark"]{
+  --paper:#0F0F13;
+  --paper-elev:#17171F;
+  --paper-feature:#1C1B26;
+  --ink:#EFECE4;
+  --ink2:#B8B3C7;
+  --mute:#857F96;
+  --line:rgba(255,255,255,.11);
+  --line-strong:#E2DDD2;
+  --accent:#9688FF;
+  --accent-soft:rgba(150,136,255,.12);
+  --stamp:#E06348;
+  --shadow:0 14px 34px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-variant-numeric:tabular-nums;line-height:1.82;font-size:16px;
+  -webkit-font-smoothing:antialiased;line-break:strict;
+  transition:background-color .3s var(--ease),color .3s var(--ease);
+}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button{cursor:pointer}
+
+/* 顶部阅读进度条 */
+.progress-rail{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:100;background:transparent}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--accent));transition:width .1s linear}
+
+/* 唯一合并的单层毛玻璃杂志顶栏（整合期次切换、归档入口、进度与日夜开关） */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1260px;margin:0 auto;padding:9px clamp(18px,4vw,52px);
+  display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mini-brand{font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.topbar-sep{color:var(--line);user-select:none}
+.issue-switcher{display:inline-flex;align-items:center;gap:8px}
+.issue-switcher select{
+  font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink);cursor:pointer;
+}
+.issue-switcher select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.archive-link{font-size:12.5px;font-weight:600;color:var(--accent);padding:3px 6px}
+.archive-link:hover{text-decoration:underline}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.issue-nav-hint{font-family:var(--mono);font-size:11px;color:var(--mute);display:none}
+@media(min-width:900px){.issue-nav-hint{display:inline}}
+.read-pct{font-family:var(--mono);font-size:11.5px;color:var(--mute);min-width:36px;text-align:right}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink2);
+  font-size:12px;font-weight:600;transition:border-color .2s,transform .2s var(--ease);
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-dot{width:7px;height:7px;border-radius:50%;background:var(--stamp)}
+
+/* 瑞士现代杂志报头 Masthead */
+.masthead{max-width:1260px;margin:0 auto;padding:clamp(28px,4.2vw,52px) clamp(18px,4vw,52px) 0}
+.masthead-meta{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;
+}
+.stamp-pill{display:inline-flex;align-items:center;gap:8px;color:var(--stamp);font-weight:700}
+.stamp-pill::before{content:"";width:7px;height:7px;border-radius:1.5px;background:var(--stamp)}
+.masthead-hero{
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;
+  padding:clamp(24px,3.6vw,42px) 0 clamp(24px,3.2vw,36px);
+  border-bottom:2px solid var(--line-strong);
+}
+.journal-name{
+  font-size:clamp(42px,6.8vw,82px);font-weight:900;
+  line-height:.95;letter-spacing:-.045em;margin:0;
+}
+.journal-name span{color:var(--accent)}
+.journal-sub{
+  margin:14px 0 0;font-size:clamp(15px,1.4vw,17.5px);color:var(--ink2);max-width:52ch;line-height:1.68;
+}
+.issue-box{
+  text-align:right;border-left:1px solid var(--line);padding-left:28px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+}
+.issue-box .ib-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--stamp);font-weight:700}
+.issue-box .ib-date{font-size:clamp(26px,2.8vw,34px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.stat{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin:4px 0 0}
+
+.jump-compat{display:none}
+
+/* 双栏瑞士网格：左侧吸附目录 + 右侧主内容区 */
+.mag-shell{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 80px;
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4.5vw,60px);align-items:start;
+}
+.toc-rail{
+  position:sticky;top:64px;padding:32px 22px 24px 0;
+  border-right:1px solid var(--line);
+}
+.toc-head{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+  text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;
+}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline;
+  padding:7px 10px;border-radius:5px;font-size:13px;line-height:1.45;color:var(--ink2);
+  border-left:2px solid transparent;transition:all .2s var(--ease);
+}
+.toc-link:hover{background:var(--accent-soft);color:var(--ink)}
+.toc-link.is-active{
+  background:var(--accent-soft);color:var(--ink);font-weight:700;
+  border-left-color:var(--stamp);transform:translateX(2px);
+}
+.toc-no{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.toc-link.is-active .toc-no{color:var(--stamp);font-weight:700}
+.toc-sec-label{
+  margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+}
+.toc-kbd{
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;color:var(--mute);line-height:1.6;
+}
+.toc-kbd kbd{
+  padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--paper-elev);font-size:10px;
+}
+
+/* 新闻条目版面 */
+.mag-main{min-width:0}
+.story{padding:clamp(34px,4.2vw,52px) 0;border-bottom:1px solid var(--line)}
+.story.is-lead{padding-top:clamp(28px,3.4vw,42px)}
+.story-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.story-folio{
+  font-size:24px;font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.04em;
+}
+.story-rubric{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);background:var(--paper-elev);
+}
+.lead-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;font-weight:700;
+  padding:3px 9px;border-radius:4px;background:var(--stamp);color:#FAF8F4;
+}
+.story-title{
+  font-size:clamp(22px,2.8vw,32px);font-weight:800;
+  line-height:1.28;letter-spacing:-.025em;margin:0 0 22px;color:var(--ink);
+}
+.story.is-lead .story-title{font-size:clamp(25px,3.2vw,36px)}
+
+/* 图版阵列：统一左对齐与满宽瑞士网格，与正文、档案卡、分割线右边缘严丝合缝对齐 */
+.plate-wrap{margin:0 0 24px;width:100%}
+.strip{display:grid;gap:clamp(12px,1.8vw,20px);width:100%}
+.strip-1{grid-template-columns:minmax(0,1fr);max-width:480px}
+.strip-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plate{margin:0;display:flex;flex-direction:column;gap:7px}
+.plate.wide{grid-column:span 2}
+.strip-1 .plate.wide{grid-column:span 1;max-width:680px}
+.shot{
+  position:relative;display:block;border-radius:6px;overflow:hidden;
+  border:1px solid var(--line);background:var(--paper-elev);box-shadow:var(--shadow);
+  cursor:zoom-in;transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .22s;
+}
+.shot:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 36px rgba(20,19,24,.11)}
+.shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .45s var(--ease),filter .3s}
+html[data-theme="dark"] .shot img{filter:brightness(.93) contrast(1.02)}
+html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
+.plate.wide .shot img{aspect-ratio:16/9;object-fit:contain}
+.shot:hover img{transform:scale(1.015)}
+.zoom-pill{
+  position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:99px;
+  background:rgba(20,19,24,.78);color:#FAF8F4;font-size:11px;font-family:var(--mono);
+  opacity:0;transform:translateY(4px);transition:all .22s var(--ease);pointer-events:none;
+}
+.shot:hover .zoom-pill{opacity:1;transform:translateY(0)}
+.plate figcaption{
+  display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.08em;color:var(--mute);padding:0 2px;
+}
+
+/* 正文与按钮区：100% 撑满主阅读栏，消除右侧参差留白 */
+.story-body{width:100%}
+.post p{margin:0 0 1em;font-size:16.5px;line-height:1.9;color:var(--ink);text-align:justify}
+.story-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.src-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:6px;
+  border:1px solid var(--line);background:var(--paper-elev);font-size:13px;font-weight:600;
+  transition:all .22s var(--ease);
+}
+.src-btn small{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+.src-btn i{font-style:normal;color:var(--accent);transition:transform .22s var(--ease)}
+.src-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.src-btn:hover i{transform:translate(2px,-2px)}
+.share-btn{
+  padding:7px 12px;border-radius:6px;border:1px solid transparent;background:transparent;
+  color:var(--mute);font-size:12.5px;transition:all .2s;
+}
+.share-btn:hover{border-color:var(--line);background:var(--paper-elev);color:var(--ink)}
+
+/* 手风琴核验档案卡 */
+.dossier{margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);overflow:hidden}
+.dossier-btn{
+  width:100%;display:flex;align-items:center;gap:10px;padding:10px 15px;
+  background:transparent;border:none;color:var(--ink2);text-align:left;transition:background .2s;
+}
+.dossier-btn:hover{background:var(--accent-soft)}
+.dossier-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em}
+.dossier-label i{width:6px;height:6px;border-radius:1px;background:var(--accent);display:inline-block}
+.dossier-count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.dossier-icon{
+  width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:15px;color:var(--accent);transition:transform .28s var(--ease);
+}
+.dossier[data-open="true"] .dossier-icon{transform:rotate(45deg)}
+.dossier-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.dossier[data-open="true"] .dossier-panel{grid-template-rows:1fr}
+.dossier-inner{overflow:hidden}
+.dossier-inner table{width:100%;border-collapse:collapse;border-top:1px solid var(--line);font-size:13.5px}
+.dossier-inner th{
+  text-align:left;vertical-align:top;white-space:nowrap;color:var(--mute);
+  font-family:var(--mono);font-weight:600;padding:8px 18px 8px 15px;width:1%;
+}
+.dossier-inner td{padding:8px 15px 8px 0;border-bottom:1px solid var(--line);color:var(--ink2);overflow-wrap:anywhere}
+.dossier-inner tr:last-child td{border-bottom:none}
+.inline-url{color:var(--accent);word-break:break-all}
+.inline-url:hover{text-decoration:underline}
+
+/* 深度专栏 Feature Well（东方现代编辑感：顶线规格栏 + 首段导语竖线提亮） */
+.feature-well{
+  margin-top:52px;padding:clamp(28px,4vw,48px);border-radius:8px;
+  background:var(--paper-feature);border-top:2px solid var(--line-strong);
+}
+.feature-header{
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;
+  padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.feature-header h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0;letter-spacing:-.025em}
+.feature-header span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--stamp);font-weight:700}
+.essay{padding:34px 0;border-bottom:1px solid var(--line)}
+.essay:last-child{border-bottom:none;padding-bottom:4px}
+.essay-kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.essay-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;font-weight:700;
+  padding:3px 8px;background:var(--ink);color:var(--paper);border-radius:3px;
+}
+.essay-stat{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.essay-title{
+  font-size:clamp(21px,2.5vw,28px);font-weight:800;
+  margin:0 0 20px;line-height:1.3;letter-spacing:-.02em;
+}
+.essay-brief{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  margin:0 0 26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.brief-cell{display:flex;flex-direction:column;gap:5px}
+.brief-cell .bk{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--stamp);font-weight:700}
+.brief-cell .bv{font-size:13px;line-height:1.58;color:var(--ink2);overflow-wrap:anywhere}
+.essay-prose{width:100%}
+.essay-prose p{margin:0 0 1.12em;font-size:16.5px;line-height:1.92;color:var(--ink);text-align:justify}
+.essay-prose p.essay-lead{
+  font-size:17.2px;font-weight:500;padding-left:16px;
+  border-left:3px solid var(--accent);color:var(--ink);
+}
+.editor-note{
+  margin:22px 0 16px;padding:14px 18px;border-left:3px solid var(--stamp);
+  background:var(--paper-elev);border-radius:0 6px 6px 0;width:100%;
+}
+.editor-note .en-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--stamp);font-weight:700;margin-bottom:5px}
+.editor-note p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink2)}
+
+/* 前后期翻页与页脚 */
+.issue-pager{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 36px;
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.pager-card{
+  padding:18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);
+  display:flex;flex-direction:column;gap:4px;transition:all .22s var(--ease);
+}
+.pager-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager-card.next{text-align:right}
+.pager-card small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.pager-card strong{font-size:17px;font-weight:700}
+
+.foot{
+  max-width:1260px;margin:0 auto;padding:26px clamp(18px,4vw,52px) 60px;
+  border-top:2px solid var(--line-strong);color:var(--mute);font-size:13px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.foot p{margin:0}
+
+/* 移动端悬浮目录抽屉 */
+.fab-toc{
+  display:none;position:fixed;right:18px;bottom:20px;z-index:85;
+  padding:10px 16px;border-radius:99px;border:1px solid var(--line);
+  background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;
+  box-shadow:0 10px 26px rgba(0,0,0,.22);
+}
+.mobile-drawer{
+  position:fixed;inset:0;z-index:95;background:rgba(12,11,16,.58);
+  backdrop-filter:blur(4px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;
+  transition:opacity .26s var(--ease);
+}
+.mobile-drawer.is-open{opacity:1;pointer-events:auto}
+.mobile-sheet{
+  width:100%;max-height:76vh;overflow-y:auto;background:var(--paper-elev);
+  border-radius:16px 16px 0 0;padding:20px 20px 30px;
+  transform:translateY(100%);transition:transform .3s var(--ease);
+}
+.mobile-drawer.is-open .mobile-sheet{transform:translateY(0)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sheet-head strong{font-size:16px;font-weight:800}
+.sheet-close{border:none;background:transparent;color:var(--mute);font-size:22px;line-height:1}
+
+/* 灯箱 */
+.lightbox{
+  position:fixed;inset:0;background:rgba(12,11,18,.92);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:110;padding:24px;opacity:0;pointer-events:none;transition:opacity .24s var(--ease);
+}
+.lightbox.is-open{opacity:1;pointer-events:auto}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;max-width:92vw;max-height:82vh}
+.lb-stage img{max-width:92vw;max-height:82vh;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .28s var(--ease)}
+.lightbox.is-open .lb-stage img{transform:scale(1)}
+.lb-nav{
+  position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;
+  font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.lb-nav:hover{background:rgba(255,255,255,.2)}
+.lb-prev{left:20px}
+.lb-next{right:20px}
+.lb-close{
+  position:fixed;top:18px;right:22px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:20px;
+}
+.lb-bar{margin-top:14px;color:rgba(255,255,255,.82);font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-align:center}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;
+  background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:99px;
+  font-size:13px;font-weight:600;z-index:120;pointer-events:none;transition:all .26s var(--ease);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:1024px){
+  .mag-shell{grid-template-columns:1fr}
+  .toc-rail{display:none}
+  .fab-toc{display:inline-flex;align-items:center;gap:6px}
+}
+@media (max-width:760px){
+  .masthead-hero{grid-template-columns:1fr;gap:16px}
+  .issue-box{text-align:left;border-left:none;border-top:1px solid var(--line);padding:14px 0 0}
+  .strip-2,.strip-3,.essay-brief{grid-template-columns:1fr}
+  .plate.wide{grid-column:span 1}
+  .issue-pager{grid-template-columns:1fr}
+  .pager-card.next{text-align:left}
+  .lb-nav{bottom:18px;top:auto;transform:none}
+  .lb-prev{left:28%}
+  .lb-next{right:28%}
+}
+</style>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+<header class="topbar issue-nav" data-current="20261208.html">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a href="index.html" class="mini-brand">EveryNews.</a>
+      <span class="topbar-sep">/</span>
+      <div class="issue-switcher">
+        <select id="issue-select" aria-label="切換期次"><option value="20261208.html" selected>No.029 · 2026-12-08</option><option value="archive.html">往期刊物架</option></select>
+        <a href="archive.html" class="archive-link">往期刊物架 →</a>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="issue-nav-hint" id="issue-nav-hint"></span>
+      <span class="read-pct" id="read-pct">0%</span>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換紙本與夜讀模式">
+        <span class="theme-dot"></span><span id="theme-label">夜讀</span>
+      </button>
+    </div>
+  </div>
+</header>
+<script src="issues.js"></script>
+
+<section class="masthead">
+  <div class="masthead-meta">
+    <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
+    <span>TUE · 08 DEC 2026 · 約 7 分鐘讀完</span>
+  </div>
+  <div class="masthead-hero">
+    <div>
+      <h1 class="journal-name">EveryNews<span>.</span></h1>
+      <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
+    </div>
+    <div class="issue-box">
+      <span class="ib-kicker">ISSUE NO. 029 · 週二</span>
+      <div class="ib-date">2026-12-08</div>
+      <p class="stat">6 篇快訊 · 12 張圖版 · 2 篇專欄</p>
+    </div>
+  </div>
+</section>
+
+<nav class="jump jump-compat" aria-hidden="true"><a href="#claude-code-21339">① 修掉暂停后重发，Claude Code 把重复计费堵在最后一版</a><a href="#claude-credit-expiry">② 十二月七日起买的 Claude 额度，按购买日算十二个月</a><a href="#sonnet46-exit">③ 今天起 Sonnet 4.6 从聊天选择器退场，编码端留到十七日</a><a href="#antigravity-api-key">④ Antigravity 可挂个人 Gemini API key，本地对话改走 API 账</a><a href="#minimax-msa2">⑤ 稀疏注意力铺进 M4 每一层，KV 缓存降到四分之一</a><a href="#pokeworld-memory">⑥ 世界模型记不住开局伙伴，PokéWorld 把回忆拉到九成一</a></nav>
+
+<div class="mag-shell">
+  <aside class="toc-rail" aria-label="本期目錄">
+    <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#claude-code-21339" data-toc="claude-code-21339"><span class="toc-no">01</span><span>修掉暂停后重发，Claude Code 把重复计费堵在最后一版</span></a></li><li><a class="toc-link" href="#claude-credit-expiry" data-toc="claude-credit-expiry"><span class="toc-no">02</span><span>十二月七日起买的 Claude 额度，按购买日算十二个月</span></a></li><li><a class="toc-link" href="#sonnet46-exit" data-toc="sonnet46-exit"><span class="toc-no">03</span><span>今天起 Sonnet 4.6 从聊天选择器退场，编码端留到十七日</span></a></li><li><a class="toc-link" href="#antigravity-api-key" data-toc="antigravity-api-key"><span class="toc-no">04</span><span>Antigravity 可挂个人 Gemini API key，本地对话改走 API 账</span></a></li><li><a class="toc-link" href="#minimax-msa2" data-toc="minimax-msa2"><span class="toc-no">05</span><span>稀疏注意力铺进 M4 每一层，KV 缓存降到四分之一</span></a></li><li><a class="toc-link" href="#pokeworld-memory" data-toc="pokeworld-memory"><span class="toc-no">06</span><span>世界模型记不住开局伙伴，PokéWorld 把回忆拉到九成一</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>把小适配器绑到具体框架，Harness Adapters 给出一条能照做的评测路径</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>顺着一次乘法看 AI 做数学，Vitalik 把渐近线的便宜和常数账摊开</span></a></li>
+         </ul>
+
+    <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
+  </aside>
+
+  <main class="mag-main">
+    <section class="dispatches">
+      <article class="story reveal is-lead" id="claude-code-21339" data-spy="claude-code-21339">
+  <div class="story-meta">
+    <span class="story-folio">01</span>
+    <span class="story-rubric">anthropics/claude-code</span>
+    <span class="lead-badge">COVER STORY · 本期頭條</span>
+  </div>
+  <h3 class="story-title">修掉暂停后重发，Claude Code 把重复计费堵在最后一版</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261208/01-claude-code-21339-01.webp" data-group="claude-code-21339" data-index="0" data-caption="① 修掉暂停后重发，Claude Code 把重复计费堵在最后一版 — 圖版 1/2">
+              <img src="cards/20261208/01-claude-code-21339-01.webp" alt="修掉暂停后重发，Claude Code 把重复计费堵在最后一版" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261208/01-claude-code-21339-02.webp" data-group="claude-code-21339" data-index="1" data-caption="① 修掉暂停后重发，Claude Code 把重复计费堵在最后一版 — 圖版 2/2">
+              <img src="cards/20261208/01-claude-code-21339-02.webp" alt="修掉暂停后重发，Claude Code 把重复计费堵在最后一版" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>Claude Code 十二月七日晚间发出 v2.1.339，把两类接近账单的故障一起收了。连接中断后部分回复会消失，暂停再恢复时首条消息会重发并重复计费，敲 /btw 打断之后下一条又按整段对话重新算钱，这三条在这个版本都列为已修。会话换账号或组织继续时终端会先停下来提示，可以退出、换登录或复制到新会话，不想再看到弹窗可以设 CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG。同一版还把 Remote Control 接进 Code Mode，并回滚了上一版在额度用尽时反复拒绝云端请求的改动，原因是按了 Stop 之后 Claude 会自己再启动一轮。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>github.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#claude-code-21339">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-claude-code-21339">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-claude-code-21339">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>anthropics/claude-code，GitHub release v2.1.339</td></tr><tr><th>发布</th><td>2026 年 12 月 7 日 21:23</td></tr><tr><th>计费修复</th><td>连接中断后部分回复消失；暂停恢复后首条消息重复发送并被重复计费；/btw 打断后下一条按完整对话重新计费</td></tr><tr><th>账号</th><td>会话跨账号或组织继续时先提示，可退出、换登录或复制到新会话；新增不再询问与 CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG</td></tr><tr><th>远程</th><td>Code Mode 接入 Remote Control、/background 与 /fork，修复错误分支、问题卡答案丢失和 /goal 不显示</td></tr><tr><th>安全</th><td>自动模式内建安全检查将结束，无服务端替代检查时提示；检查不可用时更多场景改为问用户</td></tr><tr><th>模型</th><td>Bedrock、Vertex 与 Foundry 的 /model 新增 Haiku 5.5</td></tr><tr><th>边界</th><td>回滚上一版在额度用尽时反复拒绝云端请求的修复，因按 Stop 后 Claude 可能再次启动</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener">https://github.com/anthropics/claude-code/releases/tag/v2.1.339</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="claude-credit-expiry" data-spy="claude-credit-expiry">
+  <div class="story-meta">
+    <span class="story-folio">02</span>
+    <span class="story-rubric">Claude Help Center</span>
+    
+  </div>
+  <h3 class="story-title">十二月七日起买的 Claude 额度，按购买日算十二个月</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261208/02-claude-credit-expiry-01.webp" data-group="claude-credit-expiry" data-index="0" data-caption="② 十二月七日起买的 Claude 额度，按购买日算十二个月 — 圖版 1/2">
+              <img src="cards/20261208/02-claude-credit-expiry-01.webp" alt="十二月七日起买的 Claude 额度，按购买日算十二个月" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261208/02-claude-credit-expiry-02.webp" data-group="claude-credit-expiry" data-index="1" data-caption="② 十二月七日起买的 Claude 额度，按购买日算十二个月 — 圖版 2/2">
+              <img src="cards/20261208/02-claude-credit-expiry-02.webp" alt="十二月七日起买的 Claude 额度，按购买日算十二个月" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>Claude 帮助中心把使用额度的有效期钉在十二月七日，这天及之后买的一次性额度、额度包和自动充值，一般按购买日往后算十二个月。此前买的那批不过期，条款里写得同样直接，省得老用户以为余额要一起清零。余额到期时没用完的部分会自动拿掉，具体日期只在设置里的用量页显示，官方说会在到期前发邮件。例外留给部分国家和地区，期限按当地消费者信贷条款走。Max 和 Ultra 每月附送的 API credits 是另一本账，进不了 Claude、Claude Code 和 Cowork 的额度池，囤额度之前得把这两笔分开看。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>support.claude.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#claude-credit-expiry">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-claude-credit-expiry">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-claude-credit-expiry">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>Claude Help Center，Manage usage credits for paid Claude plans</td></tr><tr><th>规则</th><td>2026 年 12 月 7 日及之后购买的 usage credits 一般自购买日起十二个月到期</td></tr><tr><th>适用</th><td>单次购买、额度包与自动充值，覆盖 Pro、Max、Ultra</td></tr><tr><th>旧余额</th><td>十二月七日之前购买的 credits 不过期</td></tr><tr><th>例外</th><td>部分国家或司法辖区到期日不同，按 Consumer Credit Terms 走</td></tr><tr><th>管理</th><td>到期未用余额清零，设置里的用量页显示到期日，过期前发邮件提醒</td></tr><tr><th>区分</th><td>Max 与 Ultra 每月附送的 API credits 独立，进不了 Claude、Claude Code 与 Cowork 的额度池</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans" target="_blank" rel="noopener">https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="sonnet46-exit" data-spy="sonnet46-exit">
+  <div class="story-meta">
+    <span class="story-folio">03</span>
+    <span class="story-rubric">Claude Help Center</span>
+    
+  </div>
+  <h3 class="story-title">今天起 Sonnet 4.6 从聊天选择器退场，编码端留到十七日</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261208/03-sonnet46-exit-01.webp" data-group="sonnet46-exit" data-index="0" data-caption="③ 今天起 Sonnet 4.6 从聊天选择器退场，编码端留到十七日 — 圖版 1/2">
+              <img src="cards/20261208/03-sonnet46-exit-01.webp" alt="今天起 Sonnet 4.6 从聊天选择器退场，编码端留到十七日" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261208/03-sonnet46-exit-02.webp" data-group="sonnet46-exit" data-index="1" data-caption="③ 今天起 Sonnet 4.6 从聊天选择器退场，编码端留到十七日 — 圖版 2/2">
+              <img src="cards/20261208/03-sonnet46-exit-02.webp" alt="今天起 Sonnet 4.6 从聊天选择器退场，编码端留到十七日" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>Anthropic 今天把 Sonnet 4.6 从 Claude 聊天和 Cowork 的模型选择器里撤下，Pro、Max、Ultra 和免费档在网页、桌面与手机端都看不到它，Claude Code 那边留到十二月十七日。Team 与 Enterprise 不受影响，API 里的 Sonnet 4.6 也没动。已有对话会留在账号里，继续聊下去会迁到 Sonnet 5.5 或你的默认模型，官方特意说明并非每条聊天、任务和定时任务都会自动切，Claude Code 里从 4.6 起头的会话也可能停在原处。手动改模型时聊天点发送旁的模型名，终端里用 /model，下一次回复才生效。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>support.claude.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#sonnet46-exit">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-sonnet46-exit">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-sonnet46-exit">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>Claude Help Center，Sonnet 4.6 is leaving the model selector and model list</td></tr><tr><th>聊天端</th><td>2026 年 12 月 8 日起从模型选择器移除，覆盖 Free、Pro、Max、Ultra 的网页、桌面、手机与 Claude Cowork</td></tr><tr><th>编码端</th><td>2026 年 12 月 17 日起从 Claude Code 模型列表移除，覆盖 Pro、Max、Ultra</td></tr><tr><th>不受影响</th><td>Team 与 Enterprise 及其 Claude Code，Claude Platform API</td></tr><tr><th>自动迁移</th><td>已有对话保留，继续使用会迁到 Sonnet 5.5 或默认模型，并非每条聊天、任务与定时任务都会自动切</td></tr><tr><th>手动</th><td>聊天里点发送旁的模型名选 Sonnet 5.5，Claude Code 用 /model</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector" target="_blank" rel="noopener">https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="antigravity-api-key" data-spy="antigravity-api-key">
+  <div class="story-meta">
+    <span class="story-folio">04</span>
+    <span class="story-rubric">Google Antigravity Docs</span>
+    
+  </div>
+  <h3 class="story-title">Antigravity 可挂个人 Gemini API key，本地对话改走 API 账</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261208/04-antigravity-api-key-01.webp" data-group="antigravity-api-key" data-index="0" data-caption="④ Antigravity 可挂个人 Gemini API key，本地对话改走 API 账 — 圖版 1/2">
+              <img src="cards/20261208/04-antigravity-api-key-01.webp" alt="Antigravity 可挂个人 Gemini API key，本地对话改走 API 账" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261208/04-antigravity-api-key-02.webp" data-group="antigravity-api-key" data-index="1" data-caption="④ Antigravity 可挂个人 Gemini API key，本地对话改走 API 账 — 圖版 2/2">
+              <img src="cards/20261208/04-antigravity-api-key-02.webp" alt="Antigravity 可挂个人 Gemini API key，本地对话改走 API 账" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>Antigravity 的认证文档加了一条个人 Gemini API key 入口，桌面版 v2.38.0 起，个人 Google 账号登录就能在设置里挂密钥。挂上以后本地对话直接打 Gemini API，钱和配额算在 API 账号头上，Antigravity 包的额度不再动。Google Workspace 与 Gemini Enterprise 账号用不了这个入口。命令行要同时把 modelProvider 设成 gemini 并给出 GEMINI_API_KEY，密钥只认环境变量，GOOGLE_API_KEY 无效。文档没列专属模型清单，密钥没有某模型权限通常到首次对话才报错。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://antigravity.google/docs/install/" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>antigravity.google</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#antigravity-api-key">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-antigravity-api-key">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-antigravity-api-key">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>Google Antigravity Docs，Authenticate</td></tr><tr><th>版本</th><td>桌面版 v2.38.0 起支持个人 Gemini API key</td></tr><tr><th>账号</th><td>仅个人 Google Account，含 Free、Pro、Ultra；Google Workspace 与 Gemini Enterprise 不适用</td></tr><tr><th>路径</th><td>设置里的 Models 与 API Keys 两栏，CLI 需 modelProvider 设为 gemini</td></tr><tr><th>计费</th><td>本地对话直接走 Gemini Developer API 账号的计价与配额，不再扣 Antigravity 计划额度</td></tr><tr><th>密钥</th><td>CLI 只从 GEMINI_API_KEY 环境变量读取，不读 .env，GOOGLE_API_KEY 无效</td></tr><tr><th>边界</th><td>文档未列专属模型清单，密钥须对所请求模型有权限，失效或越权通常到首次对话才报错</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://antigravity.google/docs/install/" target="_blank" rel="noopener">https://antigravity.google/docs/install/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="minimax-msa2" data-spy="minimax-msa2">
+  <div class="story-meta">
+    <span class="story-folio">05</span>
+    <span class="story-rubric">arXiv 2612.07395</span>
+    
+  </div>
+  <h3 class="story-title">稀疏注意力铺进 M4 每一层，KV 缓存降到四分之一</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261208/05-minimax-msa2-01.webp" data-group="minimax-msa2" data-index="0" data-caption="⑤ 稀疏注意力铺进 M4 每一层，KV 缓存降到四分之一 — 圖版 1/2">
+              <img src="cards/20261208/05-minimax-msa2-01.webp" alt="稀疏注意力铺进 M4 每一层，KV 缓存降到四分之一" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate wide">
+            <a class="shot" href="cards/20261208/05-minimax-msa2-02.webp" data-group="minimax-msa2" data-index="1" data-caption="⑤ 稀疏注意力铺进 M4 每一层，KV 缓存降到四分之一 — 圖版 2/2">
+              <img src="cards/20261208/05-minimax-msa2-02.webp" alt="稀疏注意力铺进 M4 每一层，KV 缓存降到四分之一" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>MiniMax 把 MSA2 论文挂上 arXiv，摘要写明它已经铺进 M4 的每一层，时间是十二月四日。这套方案把主分支改成共享 KV 的 MQA，再把查询头和头维度放大，让矩阵单元吃到足够的算术强度；索引分支只做低精度矩阵乘和最大值归约，用两层 lookahead 提前把评分和 KV 搬运挪出关键路径。论文给出的吞吐数字是 FP8 prefill 4.48 倍、FP8 decoding 8 倍，相对上一代 MSA 的稀疏算子来算。每 token 每层的缓存比 M3 降到四分之一。摘要没有给端到端延迟和长上下文质量表，写进模型每一层也不等于所有服务都已切到这套内核。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://arxiv.org/abs/2612.07395" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>arxiv.org</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#minimax-msa2">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-minimax-msa2">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-minimax-msa2">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>arXiv 2612.07395，MiniMax Sparse Attention 2，23 位作者</td></tr><tr><th>提交</th><td>2026 年 12 月 4 日 12:44 UTC，12 月 7 日进入论文雷达</td></tr><tr><th>部署</th><td>摘要写明部署在 MiniMax-M4 的每个注意力层</td></tr><tr><th>设计</th><td>主分支用共享 KV 的 MQA 并扩查询头与头维度；索引分支取多头 logits 最大值评分 block；两层 lookahead 把评分与 KV 加载移出关键路径</td></tr><tr><th>数字</th><td>FP8 prefill 稀疏注意力吞吐 4.48 倍，FP8 decoding 8.00 倍，相对上一代 MSA 的稀疏注意力 TFLOP/s</td></tr><tr><th>KV</th><td>相对 MiniMax-M3 每 token 每层 KV cache 降到四分之一</td></tr><tr><th>边界</th><td>摘要未给端到端延迟、质量保持、长上下文任务分数与训练成本，也未明确写生产部署</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://arxiv.org/abs/2612.07395" target="_blank" rel="noopener">https://arxiv.org/abs/2612.07395</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="pokeworld-memory" data-spy="pokeworld-memory">
+  <div class="story-meta">
+    <span class="story-folio">06</span>
+    <span class="story-rubric">arXiv 2612.07628</span>
+    
+  </div>
+  <h3 class="story-title">世界模型记不住开局伙伴，PokéWorld 把回忆拉到九成一</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261208/06-pokeworld-memory-01.webp" data-group="pokeworld-memory" data-index="0" data-caption="⑥ 世界模型记不住开局伙伴，PokéWorld 把回忆拉到九成一 — 圖版 1/2">
+              <img src="cards/20261208/06-pokeworld-memory-01.webp" alt="世界模型记不住开局伙伴，PokéWorld 把回忆拉到九成一" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 06.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate wide">
+            <a class="shot" href="cards/20261208/06-pokeworld-memory-02.webp" data-group="pokeworld-memory" data-index="1" data-caption="⑥ 世界模型记不住开局伙伴，PokéWorld 把回忆拉到九成一 — 圖版 2/2">
+              <img src="cards/20261208/06-pokeworld-memory-02.webp" alt="世界模型记不住开局伙伴，PokéWorld 把回忆拉到九成一" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 06.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>Pokémon Emerald 被拿来量视频世界模型的长时记忆，一篇十二月四日提交的论文测开局伙伴过几小时还记不记得，也测后续剧情有没有照着历史走。标准训练下 partner recall 只有三成一，历史一致事件只命中百分之一。PokéWorld 换了三段练法，先拿短片段学画面和输入响应，再让状态跨整段流程一直带着走，最后拿两段历史不同、后续应当不同的轨迹做配对训练，让模型从自己生成的画面里继续推。同骨架同数据同训练步数下，两个指标到了九成一和八成六。实验只覆盖一款游戏，评测靠程序状态标注，剩下的一成多失败也写在表里。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://arxiv.org/abs/2612.07628" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>arxiv.org</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#pokeworld-memory">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-pokeworld-memory">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-pokeworld-memory">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>主体</th><td>arXiv 2612.07628，PokéWorld，Minhyuk Hwang、Joonghyuk Shin、Jaesik Park</td></tr><tr><th>提交</th><td>2026 年 12 月 4 日 15:17 UTC，12 月 7 日进入论文雷达</td></tr><tr><th>问题</th><td>视频世界模型在几分钟到几小时的交互后与历史不一致</td></tr><tr><th>基准</th><td>PokéLogic，基于 Pokémon Emerald 的带程序状态标注流程，查输入效果、状态持久与历史依赖事件</td></tr><tr><th>方法</th><td>短片段预训练、状态跨流程保留的 stateful training、历史不同后续也应不同的 paired rollout</td></tr><tr><th>数字</th><td>partner recall 从 31% 升到 91%，history score 从 1% 升到 86%，闭卷测试且同骨架、同数据、同训练 tick</td></tr><tr><th>边界</th><td>只测一款游戏，依赖程序状态标注，仍有一成与一成四的失败空间</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://arxiv.org/abs/2612.07628" target="_blank" rel="noopener">https://arxiv.org/abs/2612.07628</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article>
+    </section>
+
+    <section class="feature-well reveal">
+            <div class="feature-header">
+              <h2>深度專欄 · Feature Essays</h2>
+              <span>DEEP DIVES · 每日兩篇</span>
+            </div>
+            <article class="essay reveal" id="lect-01" data-spy="lect-01">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 01</span>
+    <span class="essay-stat">798 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">把小适配器绑到具体框架，Harness Adapters 给出一条能照做的评测路径</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener">https://huggingface.co/blog/harness-adapters-for-all</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">读完能照做，写清适用边界，三个月内仍有参考价值</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">同一个开源权重模型放进 Codex CLI 和 Pi，成绩常常差出一截，差的往往是提示写法、工具循环和超时处理，跟权重关系不大。Hugging Face 十二月七日的文章给了一条省力的路子，权重冻住，只训一组小 LoRA，让模型贴着某个 harness 的脾气干活。读完能拿走一套判断，什么时候值得为工具框架单独训适配器，以及训练之前该先把哪些基础设施问题排掉。</p><p>流程拆得很清楚。harness 在沙箱里跑任务，proxy 记录模型吐出的每个 token，verifier 判任务成没成，TRL 的 AsyncGRPOTrainer 拿同一任务的多条轨迹做对比学习。奖励偏向成功且工具调用更少的那条，用到 0.1 乘 clip 的调用次数惩罚项。训完的 LoRA 可以跟底座一起加载，也能并成单模型部署。文章给 Inkling 2 Mini 在六个 harness 上各训了一版，Pi、Hermes Agent、Codex CLI、Oh My Pi、OpenCode 和 DeepSeek Harness 都在列。</p><p>数字能落到账上。Terminal-Bench 2.1 的 89 道题，每题三次机会、一小时上限，Pi 那版至少一次通过率是 70.8%，裸模型 56.2%。窗口放宽到四小时后两边接近，训练过的那组仍少吐 38% 的输出 token，工具调用少 22%。SWE-bench Pro 的五十道 hard 任务上，Hermes 版解出四十二道，裸模型三十六道，两边都解出的十八道里少用 37% 的 token。Qwen4-35B-A3B 的 xhigh 实验里，四个 LoRA 的中位输出 token 降了三成五到五成九。</p><p>训之前先算任务有没有学习信号。UltraTerminal Hard 用 GLM-5.3 和 Qwen3.8-27B 各跑四遍，全通过的两成零三，全失败的一成三五，其余六成六二属于混合信号，只有这批能提供梯度。未过滤的编码任务里零优势组占五到六成，过滤后降到两到三成，训练 reward 从零点三四上下抬到零点六。token 预算也得先校准，三万二千的上限会截断近四成的编码轨迹，其中八成六拿零分，有四十九道原本全败的任务把上限从八千提到两万四之后变成可解或混合信号。</p><p>真正吃掉时间的往往不是模型。DeepSeek Harness 在十三万上下文里留六万五千压缩余量，等于把阈值压到三万二，十九次试验 compact 了四百五十二回，占去七成二的尝试时间。Pi 有个隐藏的一万六千三百八十四 token 单次上限，切断的十七条轨迹全军覆没。验证器也有坑，六十秒超时让两成四的 rollout 报 VerifierTimeoutError，提到一千八百秒才稳。这些数字说明这套方法适合有沙箱、有可靠 verifier、能改 token 预算的团队，拿弱模型或没有验证信号的任务硬上只会白烧算力。</p><p>选型时可以在自己常用的 harness 上复现一遍，固定推理强度、时间限制和重试次数，再看通过率与输出 token 两条线。同一份适配器换到别的 harness 不要直接沿用结论，Qwen4 的 xhigh 适配器挪回 low 档就掉十点六个点，Codex 和 Hermes 的 token 降幅几乎为零。文章把约二百个公开 run 挂上 harness-adapter 标签，想省事可以先找同底座同框架的现成权重。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>Inkling 2 Mini 的 Pi 适配器在 Terminal-Bench 2.1 上 70.8% 对 56.2% 那张表，紧接的四小时对照给出输出 token 少 38%、工具调用少 22%；训练部分看 UltraTerminal Hard 的全通过、全失败、混合信号三行。</p>
+        </aside>
+  
+</article><article class="essay reveal" id="lect-02" data-spy="lect-02">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 02</span>
+    <span class="essay-stat">798 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">顺着一次乘法看 AI 做数学，Vitalik 把渐近线的便宜和常数账摊开</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" target="_blank" rel="noopener">https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">三个月后仍有参考价值，读完整出一把判断哪些 AI 数学成果能落地的尺子</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">Vitalik 十二月七日写一篇长文，拿整数乘法的新结果解释 AI 做数学到底强在哪。结论放在开头也够实用，近期很多 AI 算法发现属于银河级成果，复杂度曲线好看，常数因子大到现实规模里跑不动。读完能拿走一把尺子，看一个新算法用了多少旧积木、叠了多少层、常数会不会爆炸，就能估计它离生产环境还有多远。</p><p>他先把整条链子摊开。学校乘法是 n 平方，把数字按 base 拆成 digit 再做卷积，转成 FFT 之后降到 n 乘 log n 的一点零几次方。新结果继续改造 FFT，宽度从二的幂改成若干不同素数的乘积，沿每个轴做小 FFT，再把同时发生的 butterfly 换成 k 维 Walsh 变换。Walsh 的超立方体沿轴用 NOT 矩阵，允许的方向从 d 条轴扩到约 d 三次方除以六条 weight-3 方向，方向之间要求各自有奇数个一、两两交集有偶数个一。</p><p>这些方向要能加起来，作者引入 d 加一根 center wires 和大量 side wires，再用可逆加法的小技巧把 x 加到 y 上，同时保住别的线。完整的 swap 要三次 shear，每次都得把维度和 NOT 张成一个立方体，再递归一次。算下来构造里有 d 九次方量级的 pair 和 d 十二次方量级的 wire，不做优化是 d 十五次方步，优化之后每对省一步。这个结果已经不再最优。它恰好把 AI 数学的做法显影了。</p><p>人的工作记忆一次大约装五到九个对象，文章用一句玩笑说 AI 能同时盯住六千零八十九个。算法设计被比作搭乐高，人类擅长找几块关键积木，AI 擅长把几百块旧积木拼成极长的组合。每加一层都要付常数，Rader 或 Bluestein 的素长 FFT、张量积、立方套立方、边线补偿、递归，叠起来之后渐进收益很小，现实耗时涨得很快。从 n 平方到 n log n 是跨代跃迁，再往下压到 log 的零点五次方，读者已经很难在纸上看出好处。</p><p>这把尺子挪到密码学上有个直接推论。作者相信 P 不等于 NP，也认为很多现行密码不会被彻底攻破，会在今天的参数下被撬开。指数级问题里渐进改进更容易压过常数，椭圆曲线上那个 n 三分之一次方攻击的传闻如果成立，影响会比多项式乘法再快一点大得多。文章把这部分明确写成判断，不是证明。</p><p>照着读这篇长文可以拿两段做对照，一段是开头的整数乘法例子，1234 乘 5678 用 mod 337 的八点 FFT 算出七零零六六五二，一段是结尾关于复杂度下确界的猜想。前者让抽象步骤落在具体数字上，后者把收益递减推到极端，说很多问题的真实复杂度或许像 inverse Busy Beaver，由越来越复杂、收益越来越小的算法逼近。三个月后这个判断仍然能用，模型再换代，常数账还得一笔笔算。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>What lessons 章节的 Lego 类比段，人类五到九个对象对 AI 六千零八十九个；紧接着的边际递减段把 n 平方到 FFT 的跃迁与后续微小收益摆在同一张尺上。</p>
+        </aside>
+  
+</article>
+          </section>
+  </main>
+</div>
+
+<nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
+
+<footer class="foot">
+  <p><strong>EveryNews.</strong> · Issue No.029 · 每日 AI 讀報雜誌</p>
+  <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
+</footer>
+
+<button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-sheet">
+    <div class="sheet-head"><strong>本期目錄 · Issue No.029</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#claude-code-21339" data-toc="claude-code-21339"><span class="toc-no">01</span><span>修掉暂停后重发，Claude Code 把重复计费堵在最后一版</span></a></li><li><a class="toc-link" href="#claude-credit-expiry" data-toc="claude-credit-expiry"><span class="toc-no">02</span><span>十二月七日起买的 Claude 额度，按购买日算十二个月</span></a></li><li><a class="toc-link" href="#sonnet46-exit" data-toc="sonnet46-exit"><span class="toc-no">03</span><span>今天起 Sonnet 4.6 从聊天选择器退场，编码端留到十七日</span></a></li><li><a class="toc-link" href="#antigravity-api-key" data-toc="antigravity-api-key"><span class="toc-no">04</span><span>Antigravity 可挂个人 Gemini API key，本地对话改走 API 账</span></a></li><li><a class="toc-link" href="#minimax-msa2" data-toc="minimax-msa2"><span class="toc-no">05</span><span>稀疏注意力铺进 M4 每一层，KV 缓存降到四分之一</span></a></li><li><a class="toc-link" href="#pokeworld-memory" data-toc="pokeworld-memory"><span class="toc-no">06</span><span>世界模型记不住开局伙伴，PokéWorld 把回忆拉到九成一</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>把小适配器绑到具体框架，Harness Adapters 给出一条能照做的评测路径</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>顺着一次乘法看 AI 做数学，Vitalik 把渐近线的便宜和常数账摊开</span></a></li>
+         </ul>
+
+  </div>
+</div>
+
+<div class="lightbox" id="lb" aria-hidden="true">
+  <button type="button" class="lb-close" id="lb-close" aria-label="關閉">×</button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一張">‹</button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一張">›</button>
+  <div class="lb-bar" id="lb-cap"></div>
+</div>
+
+<div class="toast" id="toast">已複製連結</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var tBtn = document.getElementById('theme-toggle');
+  var tLab = document.getElementById('theme-label');
+  function toggleTheme(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('everynews-theme', next); } catch(e){}
+    syncThemeLabel();
+  }
+  function syncThemeLabel(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (tLab) tLab.textContent = dark ? '紙本' : '夜讀';
+  }
+  syncThemeLabel();
+  if (tBtn) tBtn.addEventListener('click', toggleTheme);
+
+  var pBar = document.getElementById('progress-bar');
+  var pTxt = document.getElementById('read-pct');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / h) * 100))) : 0;
+    if (pBar) pBar.style.width = pct + '%';
+    if (pTxt) pTxt.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reveals = document.querySelectorAll('.reveal');
+  var spyTargets = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+  var activeSpyIdx = 0;
+
+  if ('IntersectionObserver' in window) {
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          revObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el){ revObs.observe(el); });
+
+    var tocLinks = document.querySelectorAll('[data-toc]');
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = en.target.getAttribute('data-spy');
+          var found = spyTargets.indexOf(en.target);
+          if (found !== -1) activeSpyIdx = found;
+          tocLinks.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('data-toc') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px' });
+    spyTargets.forEach(function(el){ spyObs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  document.querySelectorAll('.dossier-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.dossier');
+      var open = box.getAttribute('data-open') === 'true';
+      box.setAttribute('data-open', open ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-on'); }, 1800);
+  }
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var hash = btn.getAttribute('data-copy') || '';
+      var url = location.origin + location.pathname + hash;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ showToast('已複製本節連結'); });
+      } else {
+        location.hash = hash;
+        showToast('已定位至本節');
+      }
+    });
+  });
+
+  var drawer = document.getElementById('mobile-drawer');
+  var fab = document.getElementById('fab-toc');
+  var sClose = document.getElementById('sheet-close');
+  function closeDrawer(){ if (drawer) drawer.classList.remove('is-open'); }
+  if (fab && drawer) fab.addEventListener('click', function(){ drawer.classList.add('is-open'); });
+  if (sClose) sClose.addEventListener('click', closeDrawer);
+  if (drawer) {
+    drawer.addEventListener('click', function(e){
+      if (e.target === drawer || e.target.closest('[data-toc]')) closeDrawer();
+    });
+  }
+
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lbClose = document.getElementById('lb-close');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var curIdx = -1;
+
+  function openAt(idx){
+    if (!shots.length || idx < 0 || idx >= shots.length) return;
+    curIdx = idx;
+    var a = shots[curIdx];
+    lbImg.src = a.getAttribute('href') || a.querySelector('img').src;
+    lbCap.textContent = (a.getAttribute('data-caption') || '') + '  ·  全刊圖版 ' + (curIdx + 1) + ' / ' + shots.length;
+    lb.classList.add('is-open');
+    lbPrev.style.display = shots.length > 1 ? '' : 'none';
+    lbNext.style.display = shots.length > 1 ? '' : 'none';
+  }
+  function closeLb(){ lb.classList.remove('is-open'); curIdx = -1; }
+  shots.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); openAt(i); });
+  });
+  if (lbPrev) lbPrev.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx - 1 + shots.length) % shots.length); });
+  if (lbNext) lbNext.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx + 1) % shots.length); });
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  if (lb) lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) || '';
+    if (lb && lb.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') openAt((curIdx - 1 + shots.length) % shots.length);
+      if (e.key === 'ArrowRight') openAt((curIdx + 1) % shots.length);
+      return;
+    }
+    if (/INPUT|SELECT|TEXTAREA/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 't' || e.key === 'T') { toggleTheme(); showToast(root.getAttribute('data-theme') === 'dark' ? '已切換至夜讀模式' : '已切換至紙本模式'); }
+    if ((e.key === 'j' || e.key === 'J') && spyTargets.length) {
+      activeSpyIdx = Math.min(spyTargets.length - 1, activeSpyIdx + 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if ((e.key === 'k' || e.key === 'K') && spyTargets.length) {
+      activeSpyIdx = Math.max(0, activeSpyIdx - 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', function(){
+    var list = window.EVERYNEWS_ISSUES || [];
+    var pager = document.getElementById('issue-pager');
+    if (!pager || !list.length) return;
+    var curFile = '20261208.html';
+    var idx = list.findIndex(function(x){ return x.file === curFile; });
+    if (idx === -1) idx = 0;
+    var prevIssue = list[idx + 1];
+    var nextIssue = idx > 0 ? list[idx - 1] : null;
+    var html = '';
+    if (prevIssue) {
+      html += '<a class="pager-card prev" href="' + prevIssue.file + '"><small>← PREVIOUS ISSUE · 上一刊</small><strong>' + prevIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card prev" href="archive.html"><small>BACK ISSUES · 往期刊物架</small><strong>查看全部歷史期次</strong></a>';
+    }
+    if (nextIssue) {
+      html += '<a class="pager-card next" href="' + nextIssue.file + '"><small>NEXT ISSUE · 下一刊 →</small><strong>' + nextIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card next" href="archive.html"><small>ALL ISSUES · 共 ' + list.length + ' 期 →</small><strong>進入往期刊物架篩選</strong></a>';
+    }
+    pager.innerHTML = html;
+  });
+})();
+</script>
+</body>
+</html>
