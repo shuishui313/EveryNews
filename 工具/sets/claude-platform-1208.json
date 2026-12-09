@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Claude Platform release notes · 12-08",
+  "date": "2026.12.09",
+  "noImageReason": "已跑 grab.sh 查 Claude Platform release notes 页，只有文字条目与站点控件，0 张候选信息图。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "PLATFORM CHANGES · 平台更新",
+      "headline": ["密钥跨组织", "智能体自带身份"],
+      "accentLine": 1,
+      "sub": "十二月八日三条更新同时落在管理面与授权面。",
+      "cells": [
+        { "n": "GA", "t": "中央管理转正", "d": "父组织可在 admin.claude.com 签发跨组织 Admin API key", "main": true },
+        { "n": "BETA", "t": "工作负载授权", "d": "智能体以自身身份调用受 OAuth 保护的 MCP server" },
+        { "n": "READ", "t": "合规密钥扩权", "d": "单组织 key 可读登录登出与父组织安全设置变更" }
+      ],
+      "verdict": "从 claude.ai 或 Console 新建的 key 仍只覆盖一个组织。"
+    },
+    {
+      "type": "table",
+      "kicker": "APPLICABILITY · 適用範圍",
+      "headline": ["谁被覆盖", "哪里留了口子"],
+      "accentLine": 1,
+      "sub": "同一天三条变更，适用面各有各的门槛。",
+      "head": ["变化", "谁能用", "边界"],
+      "rows": [
+        { "a": "Admin API key", "b": "完成注册并纳入 Enterprise 的父组织", "c": "旧密钥权限不变" },
+        { "a": "Activity Feed", "b": "限定单组织的合规密钥", "c": "分页要翻到 has_more 为 false" },
+        { "a": "MCP 授权", "b": "Claude Managed Agents", "c": "Beta 需申请，不必替用户存密钥" }
+      ],
+      "note": "父组织自身密钥的可见范围没有变化。"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google Blog · Gemini API Changelog · 12-08",
+  "date": "2026.12.09",
+  "noImageReason": "已跑 grab.sh 查 Nano Banana 3 官方博客，正文只有一张品牌插画头图，没有可引用的界面图或信息图。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "IMAGE EDITING · 圖像編輯",
+      "headline": ["平面圖拆開", "文字還能改"],
+      "accentLine": 1,
+      "sub": "Nano Banana 3 正式版把对象隔离、拆层与矢量输出搬进 Gemini API。",
+      "hero": { "num": "8K", "unit": "最高放大" },
+      "chips": [
+        "点击涂鸦即可圈出对象像素边界",
+        "拆成背景对象文字图层并补齐遮挡",
+        "SVG 里的文字保留可编辑属性",
+        "全部生成图带 SynthID 与 C2PA"
+      ]
+    },
+    {
+      "type": "columns",
+      "kicker": "ACCESS LINES · 入口分層",
+      "headline": ["付费层开放", "旧版仍有档期"],
+      "accentLine": 1,
+      "sub": "同一天更新的两份文档里，可用范围与退役安排分开写。",
+      "cols2": [
+        {
+          "k": "新模型可用",
+          "items": [
+            "gemini-nano-banana-3 正式 GA",
+            "API 与 Flow 可请求 SVG",
+            "原生 1K 与 2K，可放大到 8K",
+            "密集感知输出深度与法线图"
+          ]
+        },
+        {
+          "k": "仍需留意",
+          "items": [
+            "没有免费档，仅付费层开放",
+            "2.1 版继续留着，未给关停日期",
+            "Lyria RealTime 十二月十五日退役",
+            "博客未给延迟、基准与单价"
+          ]
+        }
+      ],
+      "verdict": "SVG 与场景感知效果只在 API 和 Flow 里明确可用。"
+    }
+  ]
+}

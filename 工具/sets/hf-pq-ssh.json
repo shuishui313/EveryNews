@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Hugging Face Blog · 12-08",
+  "date": "2026.12.09",
+  "noImageReason": "已跑 grab.sh 查 Post-quantum SSH on the Hub 页，候选全被判为 logo 或装饰，没有可引用的正文信息图。",
+  "slides": [
+    {
+      "type": "timeline",
+      "kicker": "KEY ROTATION · 密鑰輪換",
+      "headline": ["今天九点换钥匙", "旧算法同批退役"],
+      "accentLine": 1,
+      "events": [
+        { "date": "12 月 3 日", "t": "混合交换上线", "d": "mlkem768x25519-sha256 进三个端点" },
+        { "date": "12 月 7 日", "t": "用户密钥可选", "d": "账户设置可加 ssh-mldsa44-ed25519" },
+        { "date": "12 月 9 日", "t": "主机密钥轮换", "d": "UTC 九点，hf.co、Spaces 与 Jobs 一次换完" },
+        { "date": "轮换之后", "t": "旧签名被拒", "d": "RSA 的 SHA-1 签名与 DSA 公钥停用" }
+      ],
+      "verdict": "HTTPS 与 token 不受影响，只动 SSH。"
+    },
+    {
+      "type": "steps",
+      "kicker": "CLIENT CHECK · 客戶端核對",
+      "headline": ["先看时间", "再换 known_hosts"],
+      "accentLine": 1,
+      "sub": "轮换前后看到同一条告警，含义完全相反。",
+      "steps": [
+        { "n": "01", "t": "轮换前", "d": "主机标识变更按攻击处理，先不要连", "g": "时间点" },
+        { "n": "02", "t": "轮换后", "d": "ssh-keygen -R 清旧行，按官方指纹写入", "g": "StrictHostKeyChecking 保持 yes" },
+        { "n": "03", "t": "CI 环境", "d": "切换窗口保留新旧两行，完成后删旧行", "g": "不要用 ssh-keyscan 填充" }
+      ],
+      "note": "后量子用户签名密钥需要 OpenSSH 10.6 以上，可以不启用。"
+    }
+  ]
+}

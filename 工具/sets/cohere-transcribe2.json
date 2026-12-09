@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Cohere Blog · 12-07",
+  "date": "2026.12.09",
+  "slides": [
+    {
+      "type": "shot",
+      "kicker": "OPEN ASR BOARD · 語音榜單",
+      "headline": ["开放权重里", "英语词错率第一"],
+      "accentLine": 1,
+      "image": "img/cohere-transcribe2-01.png",
+      "cap": "英语平均词错率，Transcribe 2 为 4.39",
+      "caption": "Hugging Face Open ASR Leaderboard，2B 版 4.39、Nano 5.22，Whisper large-v3 为 7.84",
+      "credit": "cohere.com",
+      "wide": true,
+      "sub": "2B 与 450M 两个版本都按 Apache 2.0 放权重，训练了十四种语言。",
+      "verdict": "远场榜领先次名 2.21 个百分点。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "THROUGHPUT COST · 吞吐成本",
+      "headline": ["跑得快的账", "也有时间戳这一笔"],
+      "accentLine": 1,
+      "sub": "速度按单张 H100 上的 vLLM 服务口径，价格按 OpenRouter 每秒音频。",
+      "cells": [
+        { "n": "4310×", "l": "每秒音频实时倍数", "d": "2B 版在单 H100 上跑 vLLM" },
+        { "n": "8%", "l": "时间戳代价", "d": "Nano 开启词级时间戳掉 20%" },
+        { "n": "$0.09", "l": "每小时音频", "d": "按每秒 0.000025 美元折算" }
+      ],
+      "note": "ElevenLabs 六种欧洲语言为 2.45，阿拉伯语仍在两成上下。"
+    }
+  ]
+}
