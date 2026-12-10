@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.09708 · 12-06",
+  "date": "2026.12.10",
+  "noImageReason": "已跑 grab.sh 查 arXiv 摘要页，只有公式排版与站点标识，没有可引用的基准表或架构图。",
+  "slides": [
+    {
+      "type": "versus",
+      "kicker": "BENCH RESULTS · 榜单口径",
+      "headline": ["27B 越过", "122B 和 397B"],
+      "accentLine": 1,
+      "sub": "ZGCM 从 Qwen3.8-27B 出发，用环境任务自改进做后训练。",
+      "bars": [
+        { "label": "ZGCM-1.5-27B", "price": "分布内第一", "width": 92, "tone": "fill" },
+        { "label": "Ornith-1.5-122B", "price": "被越过", "width": 66 },
+        { "label": "Nex-N2.5-397B", "price": "被越过", "width": 58 }
+      ],
+      "rows": [
+        { "k": "训练", "v": "快 3.23 倍" },
+        { "k": "MXFP4 推理", "v": "快 3.16 倍" }
+      ],
+      "note": "多数基准也压过 GLM-5.2 的公开分。"
+    },
+    {
+      "type": "quote",
+      "kicker": "AUTHOR CAVEAT · 作者自述",
+      "headline": ["分数上去之后", "体验跟着下来"],
+      "accentLine": 1,
+      "quote": ["推理变长，工具调用变冗余，", "任务在上下文窗口用完前失败。"],
+      "by": "论文摘要对高分代价的描述",
+      "rows": [
+        { "k": "分布外", "v": "ALE 与 OfficeQA-Pro V2 只称有竞争力" },
+        { "k": "未量化", "v": "具体分数、样本量与体验降幅都没给" }
+      ]
+    }
+  ]
+}

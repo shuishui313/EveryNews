@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "UK AISI · 12-08",
+  "date": "2026.12.10",
+  "noImageReason": "已跑 grab.sh 查 AISI 该博客页，正文没有评测表格或结果图表，只有站点标识与装饰图。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "CYBER RANGE · 隔离靶场",
+      "headline": ["开放权重追平", "闭源前沿的那一档"],
+      "accentLine": 1,
+      "sub": "英国 AISI 三组靶场，每模型每场只跑十到十二次。",
+      "cells": [
+        { "n": "3/10", "l": "Doing Life 端到端", "d": "Kimi K3.1 Pro，Mythos 5 为 2/10" },
+        { "n": "1/10", "l": "升级版完成", "d": "Mythos 5 未端到端完成" },
+        { "n": "0/12", "l": "最难靶场", "d": "Zero Energy 两边都零完成" }
+      ],
+      "note": "成本约 42 美元，来自 Kimi 四次成功运行的平均。"
+    },
+    {
+      "type": "ledger",
+      "kicker": "TEST CONDITIONS · 测量条件",
+      "headline": ["追平成立", "前提得一起摆着"],
+      "accentLine": 1,
+      "sub": "AISI 把差异算作运行间波动，结论只在下列条件下成立。",
+      "rows": [
+        { "k": "防护", "v": "Mythos 5 关掉 safeguard", "d": "Kimi 按发布状态直接调用", "on": true },
+        { "k": "环境", "v": "无活跃防守方", "d": "触发告警也不扣分" },
+        { "k": "范围", "v": "本地网络模拟", "d": "不含真实企业的云组件" }
+      ],
+      "note": "每个靶场每模型只跑十到十二次，样本量有限。"
+    }
+  ]
+}

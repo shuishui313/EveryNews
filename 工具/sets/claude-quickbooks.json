@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "@claudeai 官方帖 · 12-08",
+  "date": "2026.12.10",
+  "noImageReason": "一手源是 X 官方帖，只有功能演示配文与站点控件，没有可引用的产品界面截图或图表。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "FINANCE AGENT · 财务代理",
+      "headline": ["QuickBooks 进 Claude", "写入前逐笔批准"],
+      "accentLine": 1,
+      "sub": "美国境内所有 Claude 套餐可用，Claude 做整理和提议，人保留签字权。",
+      "hero": { "num": "4", "unit": "个数据来源" },
+      "chips": ["交易分类", "账户对账", "账单管理"]
+    },
+    {
+      "type": "steps",
+      "kicker": "APPROVAL FLOW · 批准流程",
+      "headline": ["连得上账", "也留得住闸门"],
+      "accentLine": 1,
+      "sub": "银行与卡可连接，Shopify、PayPal、Stripe 与 Square 的销售数据一并导入。",
+      "steps": [
+        { "n": "1", "t": "接数据", "d": "连银行账户和卡，导入各平台销售", "g": "四类来源" },
+        { "n": "2", "t": "做整理", "d": "分类交易、对账与管理账单", "g": "Claude 提议" },
+        { "n": "3", "t": "逐笔批", "d": "任何改动保存前要看过并批准", "g": "人签字" }
+      ],
+      "note": "官方帖没给准确率、处理规模或第三方评测。"
+    }
+  ]
+}

@@ -5,12 +5,12 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-09 08:11　·　批次 2026-12-09　·　everynews-editorial V3
+最后更新　2026-12-10 08:07　·　批次 2026-12-10　·　everynews-editorial V3
 
-- 产物　公开页 `20261209.html` 有（69 KB） · 外置 WebP 配图 `cards/20261209/` 12 张（共 635 KB）
-- 快讯　① 谷歌把 Nano Banana 3 推进正式版，图像拆成可编辑图层　② Hugging Face 今天轮换 SSH 主机密钥，旧签名算法同批退役　③ GitHub Actions 日志密钥扫描转正，默认关闭且不扫历史　④ Claude 平台把跨组织密钥转正，智能体自带身份调用 MCP　⑤ Cohere 放开 Transcribe 2 权重，英语词错率降到四点三九　⑥ LoopMax 复用本模型权重做草稿，循环 Transformer 解码快九点九倍
-- 讲解　2 篇（講① 顺着一次真实漏洞的处置看 OpenAI 的协同响应，把验证与临时防护的界线照着流程拆开　講② 顺着科研检索换向量模型的代价看 SPECTER3，把压缩与评测的选择题讲成能照做的路径）
-- 闸门　`python3 工具/review.py 2026-12-09 --check`　已过
+- 产物　公开页 `20261210.html` 有（70 KB） · 外置 WebP 配图 `cards/20261210/` 12 张（共 636 KB）
+- 快讯　① 谷歌把首台商用量子计算机送进 MIT 校园，规格和金额一个没写　② Copilot 代码审查评论按严重级别筛选，默认全开，管理员才改得动　③ Theta 把神经网络权重当数据训练，五万模型喂出能压缩的权重空间　④ ZGCM 用 27B 越过 122B 和 397B，同时写下高分怎么反噬体验　⑤ Kimi K3.1 Pro 在隔离靶场追平 Claude Mythos 5，两边都没攻破最难的一关　⑥ QuickBooks 接进 Claude，能分类交易和对账，写入前仍要逐笔批准
+- 讲解　2 篇（講① 顺着一次能耗核算看怎么读 AI 的用水用电数字，把三个口径分开再谈总量　講② 顺着 Google 的 Anneal 看 Rust 形式化验证怎么落地，把能证明的和要假设的分开）
+- 闸门　`python3 工具/review.py 2026-12-10 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->

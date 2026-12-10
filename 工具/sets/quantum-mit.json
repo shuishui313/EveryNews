@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google Blog · 12-09",
+  "date": "2026.12.10",
+  "slides": [
+    {
+      "type": "shot",
+      "kicker": "QUANTUM DEPLOYMENT · 量子部署",
+      "headline": ["首台商用机", "送进 MIT 校园"],
+      "accentLine": 1,
+      "image": "img/quantum-mit-01.webp",
+      "cap": "谷歌量子硬件，本地部署协议的主角",
+      "caption": "Google Quantum AI 首个商用本地部署系统，装进 MIT 新的量子系统实验室",
+      "credit": "blog.google",
+      "sub": "多年期协议，安装 2027 年启动，硬件留升级路径。",
+      "verdict": "两个首次写在公告里，规格栏几乎全空。"
+    },
+    {
+      "type": "table",
+      "kicker": "DISCLOSURE GAP · 披露缺口",
+      "headline": ["写出来的", "和没写出来的"],
+      "accentLine": 1,
+      "sub": "能核对的只有部署安排，算力与价格目前无从估算。",
+      "head": ["栏目", "公告口径"],
+      "rows": [
+        { "a": "部署", "b": "MIT 新实验室，2027 年开始安装", "hot": true },
+        { "a": "硬件", "b": "当时最新超导处理器，留升级路径" },
+        { "a": "qubits", "b": "物理与逻辑数量均未披露" },
+        { "a": "合同", "b": "金额与年限未披露" },
+        { "a": "准入", "b": "机时分配与开放人数未披露" }
+      ],
+      "note": "效果图标了实验室落点，性能表没有出现。"
+    }
+  ]
+}

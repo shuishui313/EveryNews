@@ -1,0 +1,43 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "GitHub Changelog · 12-09",
+  "date": "2026.12.10",
+  "noImageReason": "已跑 grab.sh 查该 changelog 条目，正文没有设置界面截图或图表，只有一张栏目头图，属站点装饰。",
+  "slides": [
+    {
+      "type": "stack",
+      "kicker": "REVIEW TRIAGE · 审查分诊",
+      "headline": ["Copilot 评论", "可按下手轻重新分"],
+      "accentLine": 1,
+      "sub": "仓库级新设置，github.com 上正式可用，不关闭代码审查本身。",
+      "bars": [
+        { "label": "全部显示（默认）", "price": "三种级别都发", "width": 100 },
+        { "label": "中高两档", "price": "跳过低优先级", "width": 66 },
+        { "label": "只发高级", "price": "噪音最少", "width": 34 }
+      ],
+      "rows": [
+        { "k": "权限", "v": "仓库管理员才能改" },
+        { "k": "位置", "v": "Settings 里的 Copilot 代码审查页" }
+      ],
+      "note": "低中高的判定标准官方没有公开。"
+    },
+    {
+      "type": "columns",
+      "kicker": "COVERAGE · 覆盖范围",
+      "headline": ["五档套餐覆盖", "几处空白未答"],
+      "accentLine": 1,
+      "sub": "Pro、Pro+、Max、Business 与 Enterprise 都能用。",
+      "cols2": [
+        {
+          "k": "已明确",
+          "items": ["仓库级开关，默认全开", "审查功能不必关掉", "五档套餐都覆盖"]
+        },
+        {
+          "k": "未说明",
+          "items": ["组织能否统一配置", "历史评论是否受影响", "单个 PR 能否临时覆盖"]
+        }
+      ],
+      "verdict": "想精细管理人手，还得等文档补齐。"
+    }
+  ]
+}

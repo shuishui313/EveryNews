@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Weight Space Labs · 12-08",
+  "date": "2026.12.10",
+  "noImageReason": "已跑 grab.sh 查 Introducing Theta 研究页，正文图都是站点标识与排版元素，没有可引用的架构图或重建对比图。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "WEIGHT MODALITY · 权重模态",
+      "headline": ["神经网络权重", "被当成数据来训"],
+      "accentLine": 1,
+      "sub": "Theta 把权重矩阵切成 256 个一组当 token，压进 128 维潜空间再解回来。",
+      "num": "0.87",
+      "numLabel": "全库重建的中位 R²",
+      "rows": [
+        { "k": "训练数据", "v": "五万个检查点" },
+        { "k": "权重 token", "v": "约一千七百亿" },
+        { "k": "版本", "v": "200M、1B、3B" }
+      ],
+      "note": "全库重建整体可用，落到具体视觉模型就掉点。"
+    },
+    {
+      "type": "ledger",
+      "kicker": "RECONSTRUCTION COST · 重建代价",
+      "headline": ["整体能用", "落到模型就掉点"],
+      "accentLine": 1,
+      "sub": "ViT-S 在 ImageNet 上的准确率变化，迭代十步也补不回原始水平。",
+      "rows": [
+        { "k": "原始", "v": "79.4%", "d": "未压缩的 ViT-S", "on": true },
+        { "k": "编码后", "v": "0.8%", "d": "压进潜空间直接解回" },
+        { "k": "迭代十步", "v": "30.6%", "d": "latent refinement 之后" }
+      ],
+      "note": "数据集只到 30 亿参数，页面没有写许可。"
+    }
+  ]
+}
