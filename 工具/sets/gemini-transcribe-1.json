@@ -1,0 +1,39 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google Blog · 12-10",
+  "date": "2026.12.11",
+  "noImageReason": "已跑 grab.sh 查 Gemini Transcribe 1 发布页，正文只有文字与站点标识，没有可引用的词错率对照图或架构图。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "SPEECH TO TEXT · 语音转写",
+      "headline": ["非流式词错率", "降到二点二"],
+      "accentLine": 1,
+      "ghost": "2.2",
+      "num": "2.2%",
+      "numLabel": "Artificial Analysis 非流式词错率，上一代 2.6%",
+      "sub": "Live 1 主打八千赫兹电话音频与流式转写，Transcribe 1 主打八小时长录音。",
+      "rows": [
+        { "k": "语言", "v": "93 种批量 / 88 种实时" },
+        { "k": "术语偏置", "v": "单次最多一千条" },
+        { "k": "批量速度", "v": "比上一代快约三成" }
+      ],
+      "verdict": "FLEURS 的二十五种主要语言里，十九种低于百分之五词错率。"
+    },
+    {
+      "type": "table",
+      "kicker": "DEPLOYMENT LIMITS · 落地边界",
+      "headline": ["规格给足了", "价目表还空着"],
+      "accentLine": 1,
+      "sub": "发布页写清了可用范围，也留着几处要按自己的录音再量的栏。",
+      "head": ["项目", "给到的口径", "怎么用"],
+      "rows": [
+        { "a": "长音频", "b": "最长八小时", "c": "单次请求上限" },
+        { "a": "多说话人", "b": "最多八人", "c": "仅限十五分钟以下录音" },
+        { "a": "价格", "b": "未披露", "c": "API 与 AI Studio 已可用" },
+        { "a": "完整分数表", "b": "未给", "c": "只列排名与部分词错率" }
+      ],
+      "verdict": "生产接法还得按自己的录音重测。"
+    }
+  ]
+}

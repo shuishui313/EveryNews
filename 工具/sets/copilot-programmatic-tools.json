@@ -1,0 +1,44 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "GitHub Changelog · 12-10",
+  "date": "2026.12.11",
+  "noImageReason": "已跑 grab.sh 查 GitHub Changelog 程序化工具调用条目，页面只有文字、标签与站点控件，没有截图或流程图。",
+  "slides": [
+    {
+      "type": "before-after",
+      "kicker": "AGENT TOOLING · 代理工具链",
+      "headline": ["调用不再逐次", "回模型层"],
+      "accentLine": 1,
+      "sub": "Copilot 写一段 JavaScript，由 run_program 一次跑完互相依赖的调用。",
+      "segs": [
+        {
+          "label": "以往",
+          "from": { "box": "调一个工具回一次模型", "tone": "dim" },
+          "arrow": "→",
+          "to": { "box": "往返多，噪声进上下文", "tone": "dim" }
+        },
+        {
+          "label": "打开之后",
+          "from": { "box": "脚本串起依赖调用与筛选", "tone": "fill" },
+          "arrow": "→",
+          "to": { "box": "只把最终结果交回模型", "tone": "fill" }
+        }
+      ],
+      "verdict": "公开预览，默认关闭，四个客户端都要手动开启。"
+    },
+    {
+      "type": "list",
+      "kicker": "PREVIEW GUARDRAILS · 预览护栏",
+      "headline": ["能省往返", "不能绕权限"],
+      "accentLine": 1,
+      "sub": "程序跑在 Copilot runtime 自带的受限 JavaScript 环境里。",
+      "items": [
+        { "k": "运行环境", "v": "不能直接读文件、联网或调 shell" },
+        { "k": "权限", "v": "每段程序与每次工具调用照走提示与沙箱" },
+        { "k": "版本门槛", "v": "CLI 1.0.123+、App 1.7.0+、VS Code 1.150.0+、SDK 2.0.11+" },
+        { "k": "覆盖范围", "v": "所有套餐，企业版受组织策略管" }
+      ],
+      "verdict": "预览功能不改变现有权限边界。"
+    }
+  ]
+}

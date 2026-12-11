@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Ai2 / Google Cloud · 12-10",
+  "date": "2026.12.11",
+  "noImageReason": "已跑 grab.sh 查 Ai2 的 TPU 训练博客，正文没有图，列出的两张都是推荐位缩略图，不能当训练记录配图。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "TPU TRAINING RUN · 训练实录",
+      "headline": ["十四万亿 token", "十七点八天跑完"],
+      "accentLine": 1,
+      "sub": "Ai2 与 Google Cloud 用单个 TPU v4 slice 完成下一代 Olmo 的预训练。",
+      "cells": [
+        { "n": "3072", "l": "张 TPU v4", "d": "单个 slice，768 台主机" },
+        { "n": "72.6B", "l": "总参数", "d": "每 token 激活 41 亿" },
+        { "n": "30%", "l": "峰值 MFU", "d": "从开局约 12% 抬上来" }
+      ],
+      "note": "美元成本没有披露，模型目标在 2027 年初发布。"
+    },
+    {
+      "type": "timeline",
+      "kicker": "WALL CLOCK · 墙钟账",
+      "headline": ["训练占九成六", "重启只占两个点"],
+      "accentLine": 1,
+      "sub": "换训练栈这段路里，两处改动比参数表更值得记。",
+      "events": [
+        { "date": "开训前", "t": "两框架对账", "d": "Olmo-core 与 MaxText 互转检查点，对齐 loss 与评测" },
+        { "date": "第六天", "t": "改专家路由", "d": "从看整篇文档改成只看当前 token 之前的文本" },
+        { "date": "十月上旬", "t": "MFU 抬升", "d": "峰值从约 12% 走到约 30%" },
+        { "date": "十一月十八日", "t": "预训练收尾", "d": "同一 slice 接着做中期训练与监督微调" }
+      ],
+      "verdict": "训练 96.3%，检查点加评测 1.7%，非计划重启恢复 2.0%。"
+    }
+  ]
+}

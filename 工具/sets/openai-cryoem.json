@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "OpenAI Research · 12-10",
+  "date": "2026.12.11",
+  "noImageReason": "已跑 grab.sh 查 OpenAI 分子结构重建研究页，正文没有可下载的信息图，分辨率对照与任务分布只以文字和冻结图表呈现。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "CRYO-EM AGENT · 冷冻电镜代理",
+      "headline": ["几小时", "跑完过去数周"],
+      "accentLine": 1,
+      "sub": "GPT-6.2 Astra 在隔离容器里自己写 GPU 代码，完成从原始电影到原子模型的重建。",
+      "hero": { "num": "100", "unit": "道题" },
+      "chips": ["50 道重建", "30 道建模", "10 道端到端", "10 道局部分辨率"]
+    },
+    {
+      "type": "table",
+      "kicker": "RESOLUTION CHECK · 分辨率对照",
+      "headline": ["几个标样", "跟专家结果贴在一起"],
+      "accentLine": 1,
+      "sub": "标准样本的校正半图分辨率，按 FSC 0.143 评估。",
+      "head": ["样本", "Astra", "口径"],
+      "rows": [
+        { "a": "Apoferritin", "b": "1.50 Å", "c": "与沉积分辨率差在 0.1 Å 内" },
+        { "a": "β-galactosidase", "b": "1.76 Å", "c": "同上" },
+        { "a": "20S proteasome", "b": "2.03 Å", "c": "同上" },
+        { "a": "MAVS CARD filament", "b": "4.16 Å", "c": "按 FSC 0.5 测量" }
+      ],
+      "verdict": "页面没给总通过率，早期错误决策会带偏整条流程。"
+    }
+  ]
+}

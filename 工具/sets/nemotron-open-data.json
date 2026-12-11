@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "NVIDIA / Hugging Face · 12-10",
+  "date": "2026.12.11",
+  "noImageReason": "已跑 grab.sh 查 Nemotron 开放数据博客，正文没有图，列出的四张都是推荐位缩略图，不能当正文信息图用。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "OPEN TRAINING DATA · 开放训练数据",
+      "headline": ["七十二个数据集", "撑起七个模型"],
+      "accentLine": 1,
+      "sub": "英伟达把预训练、监督微调和强化学习用到的数据分批挂了出来。",
+      "num": "72",
+      "numLabel": "个 Hugging Face 数据集，覆盖 Nemotron 3 与 3.5",
+      "chips": ["开放度 83/100", "预训练 9.1 万亿 token", "强化学习 33.8 万条提示"],
+      "note": "这些只是训练数据的子集，不等于完整训练集。"
+    },
+    {
+      "type": "steps",
+      "kicker": "HOW TO REUSE · 照着搭",
+      "headline": ["先定阶段", "再按阶段取数"],
+      "accentLine": 1,
+      "sub": "三个阶段交出来的东西不一样，照文章给的路径逐层取用。",
+      "steps": [
+        { "n": "01", "t": "预训练", "d": "取网页、代码、数学与 STEM 专项数据", "g": "文本与代码" },
+        { "n": "02", "t": "监督微调", "d": "策展提示词交给老师模型写答案，再过滤验证", "g": "合成答案" },
+        { "n": "03", "t": "强化学习", "d": "用 NeMo Gym 建环境，公开的是提示与环境", "g": "单测与 schema" }
+      ],
+      "note": "图像只放标注与来源指针，许可证逐张数据卡确认。",
+      "verdict": "开放度写在数据卡里，别按一个统一许可去用。"
+    }
+  ]
+}

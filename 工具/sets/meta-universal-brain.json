@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Meta FAIR · 12-10",
+  "date": "2026.12.11",
+  "slides": [
+    {
+      "type": "shot",
+      "kicker": "BRAIN FOUNDATION MODEL · 脑机基础模型",
+      "headline": ["一个编码器", "吃下五种脑信号"],
+      "accentLine": 1,
+      "image": "img/meta-universal-brain-01.webp",
+      "cap": "从设备记录到统一编码器，再到下游评测与基准",
+      "caption": "五类设备的预训练时长与 NeuralBench 排名，图内标出各设备数据集数量",
+      "credit": "github.com/facebookresearch",
+      "sub": "十一万小时数据覆盖脑电、脑磁、颅内、功能磁共振与近红外，五种设备上均排第一。",
+      "wide": true,
+      "bg": "paper"
+    },
+    {
+      "type": "columns",
+      "kicker": "ACCESS TERMS · 开放边界",
+      "headline": ["代码能商用", "权重不能"],
+      "accentLine": 1,
+      "sub": "代码走 MIT，权重是 CC BY-NC 4.0，已放出的只是 v0.1 研究子集。",
+      "cols2": [
+        { "k": "拿得到的", "items": ["MIT 许可的训练与推理代码", "xtiny 到 base 四档权重", "NeuralBench 的 74 项任务"] },
+        { "k": "还空着的", "items": ["可商用权重许可", "large 版本权重", "十一万小时按设备的完整拆分"] }
+      ],
+      "note": "README 写明更新权重与 large 模型仍在路上。",
+      "verdict": "代码侧能直接接，权重侧先按非商用算。"
+    }
+  ]
+}

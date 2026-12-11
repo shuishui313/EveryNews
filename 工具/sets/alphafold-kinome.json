@@ -1,0 +1,31 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google DeepMind · 12-10",
+  "date": "2026.12.11",
+  "noImageReason": "已跑 grab.sh 查 AlphaFold Kinome 博客，正文没有信息图，列出的三张都是推荐位视频封面与装饰图，不能当论文配图用。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "KINASE SIGNALING · 激酶信号",
+      "headline": ["一亿五千万条", "激酶预测开放"],
+      "accentLine": 1,
+      "sub": "超过百分之九十五的已知磷酸化位点没有已知激酶，模型给每个位点排出候选顺序。",
+      "hero": { "num": "1.5", "unit": "亿条", "lines": ["预计算预测", "覆盖六个物种"] },
+      "chips": ["人类", "小鼠", "果蝇", "线虫", "两种酵母"],
+      "note": "预测发布在 AlphaFold Database，每个位点附五档置信度，仅供非商业研究。"
+    },
+    {
+      "type": "ledger",
+      "kicker": "CANDIDATE SHORTLIST · 候选清单",
+      "headline": ["从第三十三名", "提到第十二名"],
+      "accentLine": 1,
+      "sub": "已知激酶在候选排序里的平均位置，两个方法跑同一批人类位点。",
+      "rows": [
+        { "k": "模型", "v": "前十二名", "d": "AlphaFold Kinome 平均排名", "on": true },
+        { "k": "短肽筛选", "v": "前三十三名", "d": "传统湿实验方法" },
+        { "k": "高可信档", "v": "中位第五", "d": "Very High 档的真实激酶排名" }
+      ],
+      "note": "前四档覆盖约八成已编目人类位点，最低档建议直接弃权。"
+    }
+  ]
+}

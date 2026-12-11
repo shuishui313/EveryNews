@@ -1,0 +1,22 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Qwen · 12-10",
+  "date": "2026.12.11",
+  "noImageReason": "已跑 grab.sh 查 Qwen-SVG 项目页，正文只有一张循环演示动图，内容是作品拼贴而非信息图，不适合当数据卡配图。",
+  "slides": [
+    {
+      "type": "specs",
+      "kicker": "CODE AS MODALITY · 代码即模态",
+      "headline": ["图像语音", "都写进 SVG"],
+      "accentLine": 1,
+      "sub": "Qwen-SVG 用纯代码文件统一生成视觉、语言与音频信号。",
+      "cells": [
+        { "k": "视觉", "t": "<path>", "d": "路径、基础图形与渐变构成画面" },
+        { "k": "语言", "t": "<text> / <path>", "d": "文字可编辑，字形改写成笔画路径" },
+        { "k": "音频", "t": "<cosine> / <band>", "d": "量化系数配 JS 解码器还原波形" }
+      ],
+      "note": "视频另用 animateTransform 或 CSS 关键帧，示例用一百零七行代码重建七万三千多个音频采样点。",
+      "verdict": "权重、推理代码、许可证与标准评测都还没放出来。"
+    }
+  ]
+}
