@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "OpenAI · 12-11",
+  "date": "2026.12.12",
+  "noImageReason": "已跑 grab.sh 查 GPT-6.3 Astra 官方发布页，正文图是产品演示视频封面与装饰性系统卡缩略图，没有可引用的基准表或架构图。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "FRONTIER MODEL · 新旗舰",
+      "headline": ["同价换成新旗舰", "速度再提两成五"],
+      "accentLine": 1,
+      "sub": "GPT-6.3 Astra 覆盖聊天、Codex 与 API，价格与上代持平。",
+      "cells": [
+        { "n": "$8", "l": "每百万输入", "d": "缓存 0.40 美元，输出 40 美元" },
+        { "n": "3x", "l": "用量上限", "d": "Plus、Pro 与 Business 对比 6.2 Astra" },
+        { "n": "+25%", "l": "API 速度", "d": "标准档与快速档同时提速" }
+      ],
+      "note": "Terminal-Bench 4.1 拿到 67.3%，单次成本 4.40 美元。"
+    },
+    {
+      "type": "columns",
+      "kicker": "THIRD-PARTY CHECK · 第三方复核",
+      "headline": ["官方说新前沿", "榜单说排第二"],
+      "accentLine": 1,
+      "sub": "Artificial Analysis 十二月的复核把官方口径与实测放在同一张表上。",
+      "cols2": [
+        { "k": "官方强调", "items": ["音视频直接进 token", "Codex 可跑持久模式", "八成五网站偏好胜过上代"] },
+        { "k": "第三方记下", "items": ["智能指数 64，落后 Fable 5.2 一分", "幻觉率升到 64%", "超 27.2 万 token 按 2 倍输入计价"] }
+      ],
+      "note": "官网发布页只写了标准价，分层计价由第三方复核点出。",
+      "verdict": "持久模式在代码评测涨分，在科学评测反而掉四点。"
+    }
+  ]
+}

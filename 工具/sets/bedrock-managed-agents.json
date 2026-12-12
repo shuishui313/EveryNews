@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "AWS · 12-11",
+  "date": "2026.12.12",
+  "slides": [
+    {
+      "type": "shot",
+      "kicker": "HOSTED AGENT LOOP · 托管循环",
+      "headline": ["循环交给 AWS", "工具留在你账户"],
+      "accentLine": 1,
+      "image": "img/bedrock-managed-agents-02.png",
+      "wide": true,
+      "cap": "托管服务与客户环境的分工",
+      "caption": "Claude Managed Agents 管循环与会话状态，工具运行器与 MCP 网关仍在客户侧",
+      "credit": "aws.amazon.com",
+      "creditLabel": "架构图来源",
+      "sub": "应用只发消息并读事件，模型调用、工具回传与进度流式都由托管服务负责。",
+      "verdict": "工具运行器不限制命令能做什么，权限得自己收紧。"
+    },
+    {
+      "type": "ledger",
+      "kicker": "COST & LIMITS · 账单与边界",
+      "headline": ["服务不另收费", "资源照常计费"],
+      "accentLine": 1,
+      "sub": "预览期只在部分区域可用，模型要填本区域的推理配置 ID。",
+      "rows": [
+        { "k": "协调者上限", "v": "20 个", "d": "被调用智能体不能再派生子智能体", "on": true },
+        { "k": "会话角色", "v": "创建后不可改", "d": "须带 ManagedAgentsExecutionRole 标签", "on": false },
+        { "k": "闲置也在扣", "v": "ECR 与日志", "d": "没有会话运行仍按存储收费", "on": false }
+      ],
+      "note": "会话记录、事件与记忆库会保留到用户删除为止。"
+    }
+  ]
+}

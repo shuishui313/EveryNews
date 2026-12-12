@@ -1,0 +1,42 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "GitHub · 12-11",
+  "date": "2026.12.12",
+  "noImageReason": "已跑 grab.sh 查 Claude Code v2.1.346 release 页，是纯文字变更清单，没有可引用的界面截图或流程图。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "DEV TOOLING · 开发工具",
+      "headline": ["Linux 沙箱换内核工具", "PATH 里的旧程序让位"],
+      "stamp": ["v2.1.346"],
+      "accentLine": 1,
+      "sub": "十二月十一日的版本给 Linux 沙箱带来一条破坏性改动。",
+      "hero": {
+        "num": "bwrap",
+        "unit": "与 socat · 直接启动系统程序",
+        "lines": [
+          "即使 PATH 里有别的同名程序也按系统版走",
+          "可用 sandbox.bwrapPath 与 socatPath 改回",
+          "系统提示写进追踪的开关默认关闭"
+        ]
+      },
+      "chips": [
+        "macOS 新增 allowNewRepositories",
+        "mcp get 隐藏密钥头与环境变量",
+        "修掉 Stop 后旧消息重跑"
+      ]
+    },
+    {
+      "type": "columns",
+      "kicker": "WHAT CHANGED · 这次动了什么",
+      "headline": ["可观测性补上", "会话故障收一批"],
+      "accentLine": 1,
+      "sub": "新版把追踪字段与几类会话故障一起处理。",
+      "cols2": [
+        { "k": "新增", "items": ["OTEL_LOG_SYSTEM_PROMPTS 写入系统提示", "span 增加 error.type 与工具名", "自托管 runner 密钥到期前三十天告警"] },
+        { "k": "修复", "items": ["按 Esc 后下一条消息被吞", "按 Stop 后旧消息偶尔重跑", "超过十分钟的命令被提前掐断"] }
+      ],
+      "note": "同版没有给出安装耗时或性能对照。"
+    }
+  ]
+}

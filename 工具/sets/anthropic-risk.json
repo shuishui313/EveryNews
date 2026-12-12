@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Anthropic · 12-10",
+  "date": "2026.12.12",
+  "noImageReason": "已跑 grab.sh 查风险报告更新页，正文只找到一张装饰性拼图头图，没有评级对照表或评估流程图可引用。",
+  "slides": [
+    {
+      "type": "matrix",
+      "kicker": "RISK UPDATE · 风险评级",
+      "headline": ["失准仍算低", "自动研发改不确定"],
+      "accentLine": 1,
+      "sub": "Anthropic 更新八月风险报告的两项评级，对应内部第七代模型。",
+      "groups": [
+        { "label": "失准灾难风险", "value": "低", "filled": 2, "tone": "muted" },
+        { "label": "自动 AI 研发风险", "value": "不确定", "filled": 3 }
+      ],
+      "note": "失准风险仍评低但较八月上升，官方明说不来自任何内部事故。"
+    },
+    {
+      "type": "list",
+      "kicker": "MITIGATIONS ·  mitigations",
+      "headline": ["预训练推迟", "等待期试行"],
+      "accentLine": 1,
+      "sub": "评级变化同时带来几项具体动作。",
+      "items": [
+        { "k": "推迟预训练", "v": "下一代前沿模型延到一月，不满意再往后" },
+        { "k": "等待期", "v": "试行十四天后再用于能力研究" },
+        { "k": "受限集群", "v": "最强模型的训练与运行改用高隔离集群" },
+        { "k": "评估前移", "v": "强化学习阶段与内部部署前各写一次评估" }
+      ],
+      "verdict": "官方承认没有哪家实验室能挡住资源充足的对手偷权重。"
+    }
+  ]
+}
