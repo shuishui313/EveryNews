@@ -1,0 +1,35 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-12",
+  "date": "2026.12.13",
+  "noImageReason": "查過 GitHub Changelog 的 Copilot usage reporting 條目頁，內文是欄位說明與過渡提示，grab.sh 沒有抓到正文資訊圖，只有站點按鈕與導覽圖示。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "USAGE METRICS · 用量口徑",
+      "headline": ["儀表少一塊", "帳單沒變"],
+      "sub": "GitHub 把程式碼審查從雲端代理活動裡摘開，活躍數會下降，實際用量沒有變。",
+      "num": "1",
+      "unit": "場",
+      "numLabel": "每次審查只記一場 · session_count 新口徑",
+      "rows": [
+        { "k": "代理口徑", "v": "used_copilot_cloud_agent 只算真正的代理呼叫" },
+        { "k": "帳單不動", "v": "請求數、token 總數與 ai_credits_used 不變" },
+        { "k": "生效日", "v": "十二月十日起的報告" }
+      ],
+      "note": "二十八天報告在舊資料退出窗口前會新舊混算。"
+    },
+    {
+      "type": "timeline",
+      "kicker": "過渡節奏",
+      "headline": ["先改口徑", "再改階段"],
+      "sub": "兩次變動前後錯開，讀報表的人要知道自己在看哪一版。",
+      "events": [
+        { "date": "12-10", "t": "計數生效", "d": "審查不再算雲端代理，每次審查記一場" },
+        { "date": "28天", "t": "混算窗口", "d": "舊資料退出前，報告新舊口徑並存" },
+        { "date": "1月", "t": "階段改 v2", "d": "第三階段看用了哪種代理工具" }
+      ],
+      "verdict": "帳單數字不受影響，變的是歸類與採用量階段。"
+    }
+  ]
+}

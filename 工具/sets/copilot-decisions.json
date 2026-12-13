@@ -1,0 +1,39 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-12",
+  "date": "2026.12.13",
+  "noImageReason": "查過 GitHub Changelog 的 Decision models 條目頁，正文為純文字清單，grab.sh 只抓到站點導覽圖示與 Copilot 品牌標誌，沒有可引用的正文資訊圖。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "DECISION MODELS · 決策模型",
+      "headline": ["一次問完", "三十二道題"],
+      "sub": "GitHub 把分類、路由與打分從整輪對話裡拆出來，放進 Copilot 公開預覽。",
+      "hero": {
+        "num": "32",
+        "unit": "題 · 單次請求上限",
+        "lines": ["decisions.ask 一次問完", "每題只回各選項機率"]
+      },
+      "chips": ["公開預覽", "不進選擇器", "命令列可跑"],
+      "note": "每題回傳各選項的機率，命令列走 copilot -p 加 --decision。"
+    },
+    {
+      "type": "columns",
+      "kicker": "能用 / 沒給",
+      "headline": ["寫得清的", "和還沒寫的"],
+      "sub": "同一則更新把呼叫方式列得很細，定價與延遲留白。",
+      "cols2": [
+        {
+          "k": "已寫明",
+          "items": ["SDK 的 decisions.ask 一次最多三十二題", "布林或多選，輸出純文字或 JSONL", "models.list 列出兩個決策型號", "全部 Copilot 方案可用"]
+        },
+        {
+          "k": "未寫明",
+          "items": ["每題單價與計費口徑", "與一般聊天輪次的速度對照", "公開預覽的結束時間", "互動式選擇器何時會出現"]
+        }
+      ],
+      "note": "型號為 gpt-6-luna-decisions 與 microsoft-decision-1-1。",
+      "verdict": "能照著接的是呼叫方式，要自己量的是成本與延遲。"
+    }
+  ]
+}

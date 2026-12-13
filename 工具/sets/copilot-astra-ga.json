@@ -1,0 +1,32 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-12",
+  "date": "2026.12.13",
+  "noImageReason": "查過 GitHub Changelog 的 GPT-6.3 Astra in Copilot 條目頁，正文只有型號、方案與入口清單，grab.sh 抓到的都是使用者頭像與站點圖示，沒有正文資訊圖。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "MODEL ROLLOUT · 模型上線",
+      "headline": ["審查抓到的", "真問題翻倍"],
+      "by": "GitHub Changelog · 12-12",
+      "lines": [
+        "Astra 6.3 正式進 Copilot，[[十個入口]]都能選到",
+        "早測終端機與 6.2 持平或更好，[[token 與步驟更少]]",
+        "程式碼審查抓到的真問題，[[接近 GPT-6.1 Sol 兩倍]]"
+      ],
+      "note": "Pro+、Max、Business、Enterprise 可用，推送分批，按用量帳計費。"
+    },
+    {
+      "type": "list",
+      "kicker": "落地清單",
+      "headline": ["能點到的", "十個入口"],
+      "sub": "模型選擇器覆蓋桌面、命令列、網頁與手機。",
+      "items": [
+        { "k": "桌面與 IDE", "v": "VS Code、Visual Studio、JetBrains、Xcode、Eclipse" },
+        { "k": "命令列與代理", "v": "Copilot CLI、coding agent" },
+        { "k": "網頁與行動", "v": "github.com、GitHub Mobile、Copilot app" }
+      ],
+      "verdict": "管理員可用模型政策控制開關，新模型預設自動啟用。"
+    }
+  ]
+}

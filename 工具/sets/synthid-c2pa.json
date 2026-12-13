@@ -1,0 +1,30 @@
+{
+  "brand": "@gsspai",
+  "source": "Google Blog · 12-10",
+  "date": "2026.12.13",
+  "slides": [
+    {
+      "type": "photo-cover",
+      "image": "img/12-13-04-01.webp",
+      "kicker": "CONTENT PROVENANCE · 內容溯源",
+      "headline": ["水印之外", "再讀一層憑證"],
+      "sub": "SynthID 偵測器把隱藏水印與 C2PA 內容憑證放進同一個結果。",
+      "facts": [
+        "圖片、影片、音訊都能查",
+        "可見創作者與編輯歷史",
+        "Verify AI API 圖片偵測轉正式"
+      ],
+      "note": "圖為官方 SynthID Detector 介面，圖中憑證卡列出 Google LLC 與編輯時間。"
+    },
+    {
+      "type": "shot",
+      "image": "img/12-13-04-01.webp",
+      "cap": "Content Credentials were detected",
+      "caption": "官方介面把內容憑證與 SynthID  Detection 並列，右側另列公司與作業系統。",
+      "credit": "blog.google",
+      "wide": true,
+      "sub": "浮水印合作方新增 HeyGen，既有名單含 OpenAI、NVIDIA、Apple 等。",
+      "verdict": "官方未給準確率與誤報率，Detect 與 Verify 分工要到各自文件核對。"
+    }
+  ]
+}
