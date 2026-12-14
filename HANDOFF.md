@@ -5,16 +5,23 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-13 08:46　·　批次 2026-12-13　·　everynews-editorial V3
+最后更新　2026-12-14 08:48　·　批次 2026-12-14　·　everynews-editorial V3
 
-- 产物　公开页 `20261213.html` 有（60 KB） · 外置 WebP 配图 `cards/20261213/` 8 张（共 424 KB）
-- 快讯　① 決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來　② 用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來　③ 水印與內容憑證查成一處，SynthID 辨識多了一層來源　④ Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍
-- 讲解　2 篇（講① 快取寫入一月起收費，長會話的成本要重算一次　講② 二十九個任務把研究全流程串起來，最好模型過線率只有百分之三點四）
-- 闸门　`python3 工具/review.py 2026-12-13 --check`　已过
+- 产物　公开页 `20261214.html` 有（61 KB） · 外置 WebP 配图 `cards/20261214/` 8 张（共 396 KB）
+- 快讯　① 十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源　② 一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費　③ 撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批　④ 谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度
+- 讲解　2 篇（講① 會話中途改規則，怎麼換工具又不失效快取　講② 四十八題專家驗收，怎麼讀「智能體超過人類最優」這句話）
+- 闸门　`python3 工具/review.py 2026-12-14 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-14 · 当日出稿经验
+
+1. 週末窗口偏薄，出四條快訊不硬湊滿六條。grab.sh 在 Aleph Alpha 博客與 Cloudflare 文件頁都抓回 0 張候選，前者唯一的Overall對照圖是 SVG（grab.sh 會排掉 svg），改用 headless Chrome 截成 1400×760 PNG 再走 `shot` 的 `wide: true` 畫框；後者寫了 `noImageReason`。Duet 變更頁與 Google Ultra 博文各有可引用的 16:9 正文圖，一張產品截圖一張合作代理清單，逐字核過圖上文字。
+2. 選稿時把硅心 aiXdecision-4B 與 Andon Labs 代理創業兩條踢出候選池，前者找不到可核的一手倉庫 URL，後者找不到一手報告，依 WRITING.md §2 不進池；改以可追到官方部落格的 Google Ultra 試點補第四條。
+3. 初稿全部結構與紅線一次通過，僅 raw 模式查出候選池注記一處冒號，改成逗號後連全檔 lint 也歸零；快訊字數落在 209 至 272，講解 651 與 707 漢字。
+4. 版式首輪撞車，Bienenelfe 與 Duet 都以 `shot` 開場、`columns` 出現三次；把 Bienenelfe 改成 `bigfact` 開場、圖表退到第二張，Duet 第二張換 `list`，查重通過。推送網頁時一併提交 `20261214.html`、`cards/20261214/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-13 · 当日出稿经验
 

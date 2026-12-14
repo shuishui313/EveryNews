@@ -1,0 +1,38 @@
+{
+  "brand": "@gsspai",
+  "source": "Google Blog · 12-09",
+  "date": "2026.12.14",
+  "slides": [
+    {
+      "type": "photo-cover",
+      "image": "img/12-14-ultra-01.webp",
+      "kicker": "PLAN PORTABILITY · 套餐跨平台",
+      "headline": ["Ultra 套餐", "走進七個編碼代理"],
+      "sub": "谷歌把個人 Ultra 套餐接進第三方編碼工具，三十天試點另給一份月度額度。",
+      "facts": [
+        "Amp、OpenCode、Pi 等七個代理",
+        "獨立額度不影響 Antigravity",
+        "只授予推論權限"
+      ],
+      "note": "圖為官方博文的合作代理清單，列出 OpenCode、Hermes Agent、OpenClaw 等七款工具。"
+    },
+    {
+      "type": "columns",
+      "kicker": "ELIGIBILITY · 資格與邊界",
+      "headline": ["能接的", "接不了的"],
+      "sub": "個人帳號與家庭方案管理者才合乎資格，商用場景要另接金鑰。",
+      "cols2": [
+        {
+          "k": "可連接",
+          "items": ["個人 Google 帳號的 Ultra 訂戶", "家庭方案管理者", "額度用盡可接 Gemini API 金鑰", "試點至 2027 年 1 月 9 日"]
+        },
+        {
+          "k": "不在範圍",
+          "items": ["Gmail、雲端硬碟與聊天記錄", "Cloud Billing 與 API 金鑰", "Workspace、教育與商用帳號", "家庭群組的共享成員"]
+        }
+      ],
+      "note": "模型為 Gemini 4 Neon、Carbon、Hydrogen 與 Gemini 3.5 Flash-Lite。",
+      "verdict": "商用程式或團隊帳號，仍得走付費 API 金鑰。"
+    }
+  ]
+}

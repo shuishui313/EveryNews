@@ -1,0 +1,32 @@
+{
+  "brand": "@gsspai",
+  "source": "Anthropic Changelog · 12-10",
+  "date": "2026.12.14",
+  "slides": [
+    {
+      "type": "shot",
+      "image": "img/12-14-duet-01.png",
+      "kicker": "PROACTIVE AGENT · 主動式代理",
+      "headline": ["撤掉候補名單", "少問三分之一次"],
+      "cap": "Duet 的晨間簡報與待確認動作",
+      "caption": "官方截圖裡，面試排程已辦好，芝加哥場地許可仍等人點頭。",
+      "credit": "claude.com",
+      "wide": true,
+      "sub": "Duet 撤出研究預覽、取消候補，Pro、Max、Ultra、Team 在 150 多國可用。",
+      "verdict": "付款與刪除仍要人確認，歐洲經濟區、英國、瑞士暫不開放。"
+    },
+    {
+      "type": "list",
+      "kicker": "ACCESS & LIMITS · 開放與邊界",
+      "headline": ["放開的", "留著的"],
+      "sub": "研究預覽升級成正式，權限與地區仍有清楚的底線。",
+      "items": [
+        { "k": "150 多國", "v": "取消候補名單，Pro、Max、Ultra、Team 可直接用" },
+        { "k": "少三分之一", "v": "動手改郵件與文件前請求批准的次數比預覽期低" },
+        { "k": "Opus 5.5", "v": "預設模型，獨立應用覆蓋 iOS、Android、Mac 與網頁" },
+        { "k": "仍要人點頭", "v": "付款與刪除等高風險動作，另有 Tasks 分頁回看" }
+      ],
+      "verdict": "與 Claude、Claude Code 共用額度，歐洲經濟區、英國、瑞士暫不開放。"
+    }
+  ]
+}

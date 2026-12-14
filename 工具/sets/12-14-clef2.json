@@ -1,0 +1,31 @@
+{
+  "brand": "@gsspai",
+  "source": "Cloudflare Workers AI Docs · 12-11",
+  "date": "2026.12.14",
+  "noImageReason": "查過 Cloudflare Workers AI 的 clef-2 模型文件頁，正文是參數表、程式範例與 API schema，grab.sh 只抓到站點導覽圖示，沒有可引用的正文資訊圖。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "DECISION MODELS · 決策模型",
+      "headline": ["一次六十四題", "還能讀三十二圖"],
+      "sub": "Cloudflare 把決策模型推到第二代，輸出是每個選項的概率，不生成文字。",
+      "num": "64",
+      "numLabel": "題 · 單次請求上限",
+      "chips": ["Qwen4 MoE 骨架", "Apache 2.0 權重", "圖片各折算 1024 token"],
+      "note": "@cf/cloudflare/clef-2 在 Workers AI 上線，上下文 65,536 token。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "PRICING & SPEED · 定價與速度",
+      "headline": ["輸出不算錢", "長文快二點七倍"],
+      "sub": "做分流與審核的團隊，成本口径寫在文件裡。",
+      "cells": [
+        { "n": "0.24", "l": "美元 / 百萬輸入", "d": "輸出 token 不收費，圖片按 1024 token 上限計" },
+        { "n": "32", "l": "張圖 / 請求", "d": "只收嵌入圖片，不接受遠端網址" },
+        { "n": "9/12", "l": "決策基準領先", "d": "官方自評十二項拿下九項，約 100 毫秒回應" }
+      ],
+      "note": "音訊與影片不支援，需改用 @cf/cloudflare/clef-omni。",
+      "verdict": "上線前先確認素材是嵌入圖片，遠端連結會被拒。"
+    }
+  ]
+}

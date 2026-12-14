@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EveryNews · Issue No.034 (2026-12-13)</title>
+<title>EveryNews · Issue No.035 (2026-12-14)</title>
 <meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
 <script>
 (function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -405,13 +405,13 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <body>
 <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
 
-<header class="topbar issue-nav" data-current="20261213.html">
+<header class="topbar issue-nav" data-current="20261214.html">
   <div class="topbar-inner">
     <div class="topbar-left">
       <a href="index.html" class="mini-brand">EveryNews.</a>
       <span class="topbar-sep">/</span>
       <div class="issue-switcher">
-        <select id="issue-select" aria-label="切換期次"><option value="20261213.html" selected>No.034 · 2026-12-13</option><option value="archive.html">往期刊物架</option></select>
+        <select id="issue-select" aria-label="切換期次"><option value="20261214.html" selected>No.035 · 2026-12-14</option><option value="archive.html">往期刊物架</option></select>
         <a href="archive.html" class="archive-link">往期刊物架 →</a>
       </div>
     </div>
@@ -429,7 +429,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <section class="masthead">
   <div class="masthead-meta">
     <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
-    <span>SUN · 13 DEC 2026 · 約 6 分鐘讀完</span>
+    <span>MON · 14 DEC 2026 · 約 5 分鐘讀完</span>
   </div>
   <div class="masthead-hero">
     <div>
@@ -437,25 +437,25 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
       <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
     </div>
     <div class="issue-box">
-      <span class="ib-kicker">ISSUE NO. 034 · 週日</span>
-      <div class="ib-date">2026-12-13</div>
+      <span class="ib-kicker">ISSUE NO. 035 · 週一</span>
+      <div class="ib-date">2026-12-14</div>
       <p class="stat">4 篇快訊 · 8 張圖版 · 2 篇專欄</p>
     </div>
   </div>
 </section>
 
-<nav class="jump jump-compat" aria-hidden="true"><a href="#copilot-decisions">① 決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來</a><a href="#copilot-usage-count">② 用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來</a><a href="#synthid-c2pa">③ 水印與內容憑證查成一處，SynthID 辨識多了一層來源</a><a href="#copilot-astra-ga">④ Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍</a></nav>
+<nav class="jump jump-compat" aria-hidden="true"><a href="#12-14-bienenelfe">① 十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源</a><a href="#12-14-clef2">② 一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費</a><a href="#12-14-duet">③ 撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批</a><a href="#12-14-ultra">④ 谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度</a></nav>
 
 <div class="mag-shell">
   <aside class="toc-rail" aria-label="本期目錄">
     <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#copilot-decisions" data-toc="copilot-decisions"><span class="toc-no">01</span><span>決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來</span></a></li><li><a class="toc-link" href="#copilot-usage-count" data-toc="copilot-usage-count"><span class="toc-no">02</span><span>用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來</span></a></li><li><a class="toc-link" href="#synthid-c2pa" data-toc="synthid-c2pa"><span class="toc-no">03</span><span>水印與內容憑證查成一處，SynthID 辨識多了一層來源</span></a></li><li><a class="toc-link" href="#copilot-astra-ga" data-toc="copilot-astra-ga"><span class="toc-no">04</span><span>Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍</span></a></li>
+    <li><a class="toc-link" href="#12-14-bienenelfe" data-toc="12-14-bienenelfe"><span class="toc-no">01</span><span>十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源</span></a></li><li><a class="toc-link" href="#12-14-clef2" data-toc="12-14-clef2"><span class="toc-no">02</span><span>一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費</span></a></li><li><a class="toc-link" href="#12-14-duet" data-toc="12-14-duet"><span class="toc-no">03</span><span>撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批</span></a></li><li><a class="toc-link" href="#12-14-ultra" data-toc="12-14-ultra"><span class="toc-no">04</span><span>谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>快取寫入一月起收費，長會話的成本要重算一次</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>二十九個任務把研究全流程串起來，最好模型過線率只有百分之三點四</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>會話中途改規則，怎麼換工具又不失效快取</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>四十八題專家驗收，怎麼讀「智能體超過人類最優」這句話</span></a></li>
          </ul>
 
     <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
@@ -463,182 +463,182 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 
   <main class="mag-main">
     <section class="dispatches">
-      <article class="story reveal is-lead" id="copilot-decisions" data-spy="copilot-decisions">
+      <article class="story reveal is-lead" id="12-14-bienenelfe" data-spy="12-14-bienenelfe">
   <div class="story-meta">
     <span class="story-folio">01</span>
-    <span class="story-rubric">GitHub</span>
+    <span class="story-rubric">Aleph Alpha</span>
     <span class="lead-badge">COVER STORY · 本期頭條</span>
   </div>
-  <h3 class="story-title">決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來</h3>
+  <h3 class="story-title">十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261213/01-copilot-decisions-01.webp" data-group="copilot-decisions" data-index="0" data-caption="① 決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來 — 圖版 1/2">
-              <img src="cards/20261213/01-copilot-decisions-01.webp" alt="決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261214/01-12-14-bienenelfe-01.webp" data-group="12-14-bienenelfe" data-index="0" data-caption="① 十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源 — 圖版 1/2">
+              <img src="cards/20261214/01-12-14-bienenelfe-01.webp" alt="十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
-          </figure><figure class="plate">
-            <a class="shot" href="cards/20261213/01-copilot-decisions-02.webp" data-group="copilot-decisions" data-index="1" data-caption="① 決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來 — 圖版 2/2">
-              <img src="cards/20261213/01-copilot-decisions-02.webp" alt="決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來" loading="lazy" decoding="async">
+          </figure><figure class="plate wide">
+            <a class="shot" href="cards/20261214/01-12-14-bienenelfe-02.webp" data-group="12-14-bienenelfe" data-index="1" data-caption="① 十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源 — 圖版 2/2">
+              <img src="cards/20261214/01-12-14-bienenelfe-02.webp" alt="十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>GitHub 把決策模型放進 Copilot 公開預覽，讓代理把分類和打分從對話輪次裡拆出來。Copilot SDK 的 decisions.ask 一次請求最多問三十二道結構題，每題回傳各選項的機率；命令列用 copilot -p 加 --decision 也能直接跑，接受布林或選擇題，輸出純文字或 JSONL。型號有 gpt-6-luna-decisions 與 microsoft-decision-1-1，用 models.list 查得到。模型不進互動式選擇器，只供程式呼叫，所有 Copilot 方案都能用。官方沒有給單價、延遲或與一般聊天輪次的速度對照，省下多少仍要自己量。</p></div>
+    <div class="post"><p>德國 Aleph Alpha 十二日放出 Bienenelfe-Mini，一個英德雙語的稀疏模型，總參數 11.9B，每個 token 只激活 0.65B。它原先當作 Bienenelfe 1.0 與 1.1 的實驗代理，如今把 base、SFT、RL 各階段的檢查點連同量化版一起按 Apache 2.0 開源，單張 H100 就能跑 FP8 版。官方用它比過十八套數據配方，凡是分數差超過十分的，小模型與大模型的排序一致率約九成，代理任務上卻只停在隨機水準。想拿它上新服務要先看清楚，官方明說這是研究用途，後訓練總分 65.5，比自家 1.1 的 75.6 差了一截，長上下文和工具調用也偏弱。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://aleph-alpha.com/en/blog/bienenelfe-mini/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>blog.github.com</small>
+              <small>aleph-alpha.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#copilot-decisions">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#12-14-bienenelfe">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-copilot-decisions">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-14-bienenelfe">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-count">11 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-copilot-decisions">
+        <div class="dossier-panel" id="facts-12-14-bienenelfe">
           <div class="dossier-inner">
-            <table><tbody><tr><th>時間</th><td>2026 年 12 月 12 日</td></tr><tr><th>主體</th><td>GitHub</td></tr><tr><th>狀態</th><td>Copilot SDK 與全部客戶端公開預覽，不出現在互動式模型選擇器</td></tr><tr><th>能力</th><td>單次回傳是非、多選與打分題，每題附各選項機率</td></tr><tr><th>用量</th><td>decisions.ask 一次請求最多三十二道結構化問題，共用上下文</td></tr><tr><th>命令列</th><td>copilot -p 加 --decision，標準輸入餵上下文，輸出純文字或 JSONL</td></tr><tr><th>型號</th><td>models.list 列出 gpt-6-luna-decisions 與 microsoft-decision-1-1</td></tr><tr><th>边界</th><td>所有 Copilot 方案可用，官方未給單價、延遲與聊天輪次對照</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/</a></td></tr></tbody></table>
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 12 日</td></tr><tr><th>主體</th><td>Aleph Alpha，德國</td></tr><tr><th>型號</th><td>Bienenelfe-Mini，英德雙語稀疏 MoE</td></tr><tr><th>參數</th><td>總 11.9B，每 token 激活 0.65B，五十層全 MoE，每層 384 路由專家加 1 共享專家，取 6 個</td></tr><tr><th>上下文</th><td>原生 262,144 token，外推至 1,048,576</td></tr><tr><th>開源</th><td>base、SFT、RL 各階段檢查點與 GGUF 量化版，Apache 2.0</td></tr><tr><th>硬體</th><td>FP8 約 12.2 GB 單張 H100，GGUF Q4_K_M 約 8 GB 可上 CPU</td></tr><tr><th>成績</th><td>後訓練 Overall 65.5，基座 71.0；自家 1.1 為 75.6；Qwen3.5 4B 為 59.4</td></tr><tr><th>代理實驗</th><td>十八套數據配方，分數差十分以上的排序一致率約九成，agentic 任務停在隨機水準</td></tr><tr><th>邊界</th><td>官方明說供研究、不作生產用途，分數出自自家評測框架，Overall 不可跨論文比</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://aleph-alpha.com/en/blog/bienenelfe-mini/" target="_blank" rel="noopener">https://aleph-alpha.com/en/blog/bienenelfe-mini/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="copilot-usage-count" data-spy="copilot-usage-count">
+</article><article class="story reveal" id="12-14-clef2" data-spy="12-14-clef2">
   <div class="story-meta">
     <span class="story-folio">02</span>
-    <span class="story-rubric">GitHub</span>
+    <span class="story-rubric">Cloudflare</span>
     
   </div>
-  <h3 class="story-title">用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來</h3>
+  <h3 class="story-title">一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261213/02-copilot-usage-count-01.webp" data-group="copilot-usage-count" data-index="0" data-caption="② 用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來 — 圖版 1/2">
-              <img src="cards/20261213/02-copilot-usage-count-01.webp" alt="用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261214/02-12-14-clef2-01.webp" data-group="12-14-clef2" data-index="0" data-caption="② 一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費 — 圖版 1/2">
+              <img src="cards/20261214/02-12-14-clef2-01.webp" alt="一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261213/02-copilot-usage-count-02.webp" data-group="copilot-usage-count" data-index="1" data-caption="② 用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來 — 圖版 2/2">
-              <img src="cards/20261213/02-copilot-usage-count-02.webp" alt="用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261214/02-12-14-clef2-02.webp" data-group="12-14-clef2" data-index="1" data-caption="② 一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費 — 圖版 2/2">
+              <img src="cards/20261214/02-12-14-clef2-02.webp" alt="一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>用量報表在十二月十二日改了兩處計數，企業儀表板上的代理活躍數會變小，但實際使用量沒變。GitHub 說程式碼審查先前和雲端代理擠在同一個平台，活動被算進代理使用，現在拆開，used_copilot_cloud_agent 及其別名只統計真正的代理呼叫。一次審查背後可能跑多個工作階段，改完後每次審查只記一個 session_count。修正從十二月十日報表起生效，帳單的請求數、token 總數和 ai_credits_used 都不動。二十八天報告會在舊資料退出窗口前混算，一月再把採用階段改成 v2，那時第三階段看的是用了哪種代理工具，不看第二階段工具用了多少次。</p></div>
+    <div class="post"><p>Cloudflare 把決策模型推到第二代，@cf/cloudflare/clef-2 一次請求最多問六十四道選擇題，還能同時讀三十二張圖，回傳的是每個選項的概率，不生成文字。計費按輸入算，每百萬輸入 token 收 0.24 美元，輸出不另收錢，圖片每張最多折算 1024 token。它改用 Qwen4-35B-A3B 的混合專家骨架，官方稱長文本處理比上一代快最多 2.7 倍，十二項決策基準裡拿下九項。做分流和審核的人要注意，音訊與影片它不收，得改走 clef-omni，遠端圖片網址也不認，只能嵌入進來。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://developers.cloudflare.com/workers-ai/models/clef-2/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>blog.github.com</small>
+              <small>developers.cloudflare.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#copilot-usage-count">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#12-14-clef2">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-copilot-usage-count">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-14-clef2">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-count">10 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-copilot-usage-count">
+        <div class="dossier-panel" id="facts-12-14-clef2">
           <div class="dossier-inner">
-            <table><tbody><tr><th>時間</th><td>2026 年 12 月 11 日更新，頁面顯示 12 月 12 日</td></tr><tr><th>主體</th><td>GitHub</td></tr><tr><th>改动一</th><td>程式碼審查不再計入雲端代理活動，used_copilot_cloud_agent 及其別名只統計真正的雲端代理</td></tr><tr><th>改动二</th><td>一次審查只記一個 session_count，不再按背後多個工作階段重複計</td></tr><tr><th>生效</th><td>十二月十日起的報告，帳單請求數、token 總數與 ai_credits_used 不變</td></tr><tr><th>過渡</th><td>二十八天報告在舊資料退出窗口前混算，一月採用量階段改 v2</td></tr><tr><th>边界</th><td>第三階段看用了哪種代理工具，不看第二階段工具的次數</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/</a></td></tr></tbody></table>
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 11 日上線 Workers AI</td></tr><tr><th>主體</th><td>Cloudflare</td></tr><tr><th>型號</th><td>@cf/cloudflare/clef-2</td></tr><tr><th>骨架</th><td>Qwen4-35B-A3B 混合專家，BF16，含視覺編碼器；Hugging Face 權重 Apache 2.0</td></tr><tr><th>能力</th><td>輸入文字、JSON 或最多三十二張圖，1 至 64 道結構化問題，回傳各選項概率，不生成文字</td></tr><tr><th>上下文</th><td>65,536 token，每張圖最多折算 1024 token</td></tr><tr><th>定價</th><td>每百萬輸入 token 0.24 美元，輸出不收費</td></tr><tr><th>速度</th><td>官方稱典型請求約 100 毫秒，長文本比上一代快最多 2.7 倍；十二項決策基準拿下九項</td></tr><tr><th>邊界</th><td>不收音訊影片，需改用 clef-omni；不接受遠端圖片網址，只收嵌入圖片</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://developers.cloudflare.com/workers-ai/models/clef-2/" target="_blank" rel="noopener">https://developers.cloudflare.com/workers-ai/models/clef-2/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="synthid-c2pa" data-spy="synthid-c2pa">
+</article><article class="story reveal" id="12-14-duet" data-spy="12-14-duet">
   <div class="story-meta">
     <span class="story-folio">03</span>
-    <span class="story-rubric">Google</span>
+    <span class="story-rubric">Anthropic</span>
     
   </div>
-  <h3 class="story-title">水印與內容憑證查成一處，SynthID 辨識多了一層來源</h3>
+  <h3 class="story-title">撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批</h3>
   <div class="plate-wrap">
-    <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261213/03-synthid-c2pa-01.webp" data-group="synthid-c2pa" data-index="0" data-caption="③ 水印與內容憑證查成一處，SynthID 辨識多了一層來源 — 圖版 1/2">
-              <img src="cards/20261213/03-synthid-c2pa-01.webp" alt="水印與內容憑證查成一處，SynthID 辨識多了一層來源" loading="lazy" decoding="async">
+    <div class="strip strip-2"><figure class="plate wide">
+            <a class="shot" href="cards/20261214/03-12-14-duet-01.webp" data-group="12-14-duet" data-index="0" data-caption="③ 撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批 — 圖版 1/2">
+              <img src="cards/20261214/03-12-14-duet-01.webp" alt="撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
-          </figure><figure class="plate wide">
-            <a class="shot" href="cards/20261213/03-synthid-c2pa-02.webp" data-group="synthid-c2pa" data-index="1" data-caption="③ 水印與內容憑證查成一處，SynthID 辨識多了一層來源 — 圖版 2/2">
-              <img src="cards/20261213/03-synthid-c2pa-02.webp" alt="水印與內容憑證查成一處，SynthID 辨識多了一層來源" loading="lazy" decoding="async">
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261214/03-12-14-duet-02.webp" data-group="12-14-duet" data-index="1" data-caption="③ 撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批 — 圖版 2/2">
+              <img src="cards/20261214/03-12-14-duet-02.webp" alt="撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>SynthID 偵測器十二月十日多了一層查核，上傳圖片、影片和音訊時，除了找肉眼看不到的水印，也一併讀 C2PA 內容憑證，把創作者和編輯歷史放在同一個結果裡。浮水印合作名單除了 Google、OpenAI、NVIDIA、Kakao、Apple，新加了 HeyGen。Google Cloud 同日讓 Verify AI API 的圖片偵測轉為正式可用，把內容憑證和更廣的 AI 圖片偵測放進同一支 API。官方這篇沒給偵測準確率、誤報率或支援的檔案上限，Detect 與 Verify 兩支服務各自適合什麼流程，也要到各自文件裡再對一次。</p></div>
+    <div class="post"><p>Anthropic 十日把主動式工作代理 Duet 撤出研究預覽，取消候補名單，Pro、Max、Ultra 與 Team 訂戶在 150 多個國家可直接用，企業版仍要向業務申請私測。Duet 是獨立應用，連上郵箱和日曆後會自己找待辦、寫晨間簡報，官方說正式版在動手改郵件和文件前請求批准的次數比預覽期少了約三分之一，付款和刪除這類動作仍要人點頭。用量和 Claude、Claude Code 共用同一份額度，歐洲經濟區、英國和瑞士暫時開不了。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://claude.com/changelog/claude-duet-out-of-research-preview" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>blog.google</small>
+              <small>claude.com</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#synthid-c2pa">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#12-14-duet">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-synthid-c2pa">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-14-duet">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-count">9 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-synthid-c2pa">
+        <div class="dossier-panel" id="facts-12-14-duet">
           <div class="dossier-inner">
-            <table><tbody><tr><th>時間</th><td>2026 年 12 月 10 日</td></tr><tr><th>主體</th><td>Google</td></tr><tr><th>改动</th><td>SynthID 偵測器查圖片、影片與音訊時，除 SynthID 水印也讀 C2PA 內容憑證</td></tr><tr><th>合作方</th><td>Google、OpenAI、NVIDIA、Kakao、Apple，新加入 HeyGen</td></tr><tr><th>API</th><td>Google Cloud 的 Verify AI API 圖片偵測正式可用，憑證與 AI 圖片偵測合在一支 API</td></tr><tr><th>边界</th><td>官方未給準確率、誤報率與檔案上限，Detect 與 Verify 的分工要另查文件</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/</a></td></tr></tbody></table>
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 10 日</td></tr><tr><th>主體</th><td>Anthropic</td></tr><tr><th>狀態</th><td>撤出研究預覽、取消候補名單，150 多個國家</td></tr><tr><th>方案</th><td>Pro、Max、Ultra、Team 含在內，企業版仍走業務私測</td></tr><tr><th>型號</th><td>預設 Claude Opus 5.5，獨立應用覆蓋 iOS、Android、Mac 與網頁</td></tr><tr><th>能力</th><td>連郵箱與日曆主動找待辦、寫晨間簡報、起草回覆，另有 Tasks 分頁回看</td></tr><tr><th>變化</th><td>動手改郵件與文件前請求批准的次數比預覽期少約三分之一</td></tr><tr><th>邊界</th><td>付款與刪除等高風險動作仍需人確認；歐洲經濟區、英國、瑞士暫不開放；與 Claude 及 Claude Code 共用額度</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://claude.com/changelog/claude-duet-out-of-research-preview" target="_blank" rel="noopener">https://claude.com/changelog/claude-duet-out-of-research-preview</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
   </div>
-</article><article class="story reveal" id="copilot-astra-ga" data-spy="copilot-astra-ga">
+</article><article class="story reveal" id="12-14-ultra" data-spy="12-14-ultra">
   <div class="story-meta">
     <span class="story-folio">04</span>
-    <span class="story-rubric">GitHub</span>
+    <span class="story-rubric">Google</span>
     
   </div>
-  <h3 class="story-title">Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍</h3>
+  <h3 class="story-title">谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度</h3>
   <div class="plate-wrap">
     <div class="strip strip-2"><figure class="plate">
-            <a class="shot" href="cards/20261213/04-copilot-astra-ga-01.webp" data-group="copilot-astra-ga" data-index="0" data-caption="④ Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍 — 圖版 1/2">
-              <img src="cards/20261213/04-copilot-astra-ga-01.webp" alt="Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261214/04-12-14-ultra-01.webp" data-group="12-14-ultra" data-index="0" data-caption="④ 谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度 — 圖版 1/2">
+              <img src="cards/20261214/04-12-14-ultra-01.webp" alt="谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
           </figure><figure class="plate">
-            <a class="shot" href="cards/20261213/04-copilot-astra-ga-02.webp" data-group="copilot-astra-ga" data-index="1" data-caption="④ Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍 — 圖版 2/2">
-              <img src="cards/20261213/04-copilot-astra-ga-02.webp" alt="Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍" loading="lazy" decoding="async">
+            <a class="shot" href="cards/20261214/04-12-14-ultra-02.webp" data-group="12-14-ultra" data-index="1" data-caption="④ 谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度 — 圖版 2/2">
+              <img src="cards/20261214/04-12-14-ultra-02.webp" alt="谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度" loading="lazy" decoding="async">
               <span class="zoom-pill">檢視原圖</span>
             </a>
             <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
           </figure></div>
   </div>
   <div class="story-body">
-    <div class="post"><p>Astra 6.3 正式進了 GitHub Copilot，十二月十一日上線，Pro+、Max、Business 與 Enterprise 都能在模型選擇器點到，覆蓋 VS Code、CLI、coding agent、github.com、手機、JetBrains、Xcode 與 Eclipse 等入口。早測給了兩組數字，終端機任務做到與 6.2 Astra 持平或更好，耗用的 token 和步驟更少；程式碼審查抓到的真問題接近 GPT-6.1 Sol 的兩倍。計費走供應商定價的用量帳，管理員可用模型政策控制開關，新模型預設自動啟用。官方沒給測試集大小，也沒說這兩倍在哪些倉庫上量出來。</p></div>
+    <div class="post"><p>谷歌把 Ultra 套餐伸手進第三方編碼工具，九日起為期三十天的試點讓訂戶把個人套餐連到 Amp、OpenCode、Pi 等七個代理，另給一份獨立月度額度，動用時不影響 Antigravity 和 Gemini app 的原有上限。連接只授予推論權限，Gmail、雲端硬碟與 API 金鑰都不在範圍內，個人 Google 帳號與家庭方案管理者才合乎資格，Workspace 和商用帳號得改接付費金鑰。額度用盡後可隨時接上 Gemini API 金鑰續用，試點跑到 2027 年 1 月 9 日，谷歌說會依這一個月的回饋決定是否延長。</p></div>
     <div class="story-actions">
-      <a class="src-btn" href="https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/" target="_blank" rel="noopener">
+      <a class="src-btn" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">
               <span>閱讀一手原文</span>
-              <small>blog.github.com</small>
+              <small>blog.google</small>
               <i aria-hidden="true">↗</i>
             </a>
-      <button type="button" class="share-btn" data-copy="#copilot-astra-ga">複製本節連結</button>
+      <button type="button" class="share-btn" data-copy="#12-14-ultra">複製本節連結</button>
     </div>
     <div class="dossier" data-open="false">
-        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-copilot-astra-ga">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-14-ultra">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-count">9 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
-        <div class="dossier-panel" id="facts-copilot-astra-ga">
+        <div class="dossier-panel" id="facts-12-14-ultra">
           <div class="dossier-inner">
-            <table><tbody><tr><th>時間</th><td>2026 年 12 月 11 日更新，頁面顯示 12 月 12 日</td></tr><tr><th>主體</th><td>GitHub</td></tr><tr><th>狀態</th><td>GPT-6.3 Astra 在 Copilot 正式可用，分批推送</td></tr><tr><th>方案</th><td>Pro+、Max、Business、Enterprise，管理員可用模型政策控制</td></tr><tr><th>入口</th><td>VS Code、Visual Studio、CLI、coding agent、github.com、手機、JetBrains、Xcode、Eclipse</td></tr><tr><th>早測</th><td>終端機任務與 6.2 Astra 持平或更好，token 與步驟更少；審查抓到的真問題接近 GPT-6.1 Sol 兩倍</td></tr><tr><th>邊界</th><td>按供應商定價走用量帳，官方未給測試集大小與倉庫清單</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/</a></td></tr></tbody></table>
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 9 日開始，為期三十天</td></tr><tr><th>主體</th><td>Google</td></tr><tr><th>試點</th><td>個人 Ultra 套餐可連到 Amp、fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi 共七個代理</td></tr><tr><th>額度</th><td>另給一份獨立月度額度，不影響 Antigravity、Gemini app 與 AI Studio 的原有上限</td></tr><tr><th>型號</th><td>Gemini 4 Neon、Carbon、Hydrogen 與 Gemini 3.5 Flash-Lite</td></tr><tr><th>權限</th><td>只授予推論權限，不含 Gmail、雲端硬碟、聊天、Cloud Billing 與 API 金鑰</td></tr><tr><th>資格</th><td>個人帳號與家庭方案管理者，Workspace、教育與商用帳號不合適；試點至 2027 年 1 月 9 日</td></tr><tr><th>邊界</th><td>額度用盡可接付費 Gemini API 金鑰續用；官方說依一個月回饋決定是否延長</td></tr><tr><th>来源</th><td><a class="inline-url" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
@@ -654,48 +654,48 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
             <article class="essay reveal" id="lect-01" data-spy="lect-01">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 01</span>
-    <span class="essay-stat">777 漢字 · 深度拆解</span>
+    <span class="essay-stat">651 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">快取寫入一月起收費，長會話的成本要重算一次</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">https://ai.google.dev/gemini-api/docs/changelog</a></span></div><div class="brief-cell"><span class="bk">判据</span><span class="bv">讀完能照做 · 寫清邊界 · 三個月不過時</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">Gemini API 的定價頁十二月十一日貼出一條改動，明年初生效。讀完能拿走一套重算長會話帳單的方法，知道哪些流量該留著快取，哪些該在請求裡關掉。Google 把它藏在更新記錄的一行裡，篇幅很短，卻牽動每一個反覆送同一段前綴的應用。</p><p>規則落在寫入端。從二〇二七年一月十二日起，所有 Gemini 4 模型的快取寫入按服務層基礎輸入價的一點二五倍計費，此前這一步免費。讀取端沒動，命中快取的 token 仍是零點零五倍，也就是九成五折扣，並給出預設最低五分鐘的存活時間。起算門檻照舊是四千零九十六 token，低於這條線的請求根本進不了快取。</p><p>多家長期代理的帳單會先受益。聊天、編程助手和 agent loop 跨輪次重複利用同一段前綴，每次命中都把五分鐘窗口刷新一次，寫入多付的兩成五很快被後續折扣抵掉。單輪或提示詞每次都不同的流量正好相反，這些請求很少回頭讀自己的前綴，一月起等於替每個可快取的 token 多付兩成五，卻拿不到回報。</p><p>算完帳會發現，抵消這筆加價只要一次命中就夠。寫入按一點二五倍付，一次正常的讀是按一倍，命中後改按零點零五倍，光一次就省下接近原價的九成五，早已蓋過寫入多出的零點二五。真正會吃虧的是寫了卻沒再讀的情形，前綴只送一次、或因路由與容量被提前擠出快取，加價就落在帳上而沒人享受到折扣。</p><p>不適合的流量可以主動退出。請求加上 cache_control 就能關掉新的寫入，回到一倍基礎輸入價，已經放進快取的內容仍然容許讀取。Interactions API 把這個開關設成只進不出，而且不會順著 previous_interaction_id 帶到下一輪，想每輪都關就得每輪寫一次。這個細節在文件裡只有一行，漏掉的話一月帳單會和預算對不上。</p><p>邊界寫得很清楚。Batch API 暫時不跟這波改動，仍維持免費的快取，Gemini 3 與更早型號的行為和價格都不變。Gemini 4 全系只有隱式快取可用，沒有自訂物件，存活時間不能自己訂。每次請求還會重算尾端兩千零五十 token，按標準輸入價計，短追問不會被當成完全命中。命令列與 SDK 的計費口徑相同，文件沒有給跨層級的試算表。</p><p>我想補的一點是，改價其實逼著你把前綴整理乾淨。與其把整份手冊塞進每一輪，不如把共享部分固定成同一段文字，維持在門檻以上又別長到把尾端重算拉高。命中次數決定這筆帳的正負，前綴寫得越穩，退出開關就越用不上。</p></div>
+  <h3 class="essay-title">會話中途改規則，怎麼換工具又不失效快取</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</a></span></div><div class="brief-cell"><span class="bk">判据</span><span class="bv">讀完能照做 · 寫清邊界 · 三個月不過時</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">長時間跑下來的代理最怕改規矩，改一句系統提示就得把整段對話重讀一遍，錢和延遲一起漲。Gemini API 十二月把會話中途改指令與改工具放進公開預覽，讀完能拿走一套在長會話裡換規則又不失效快取的做法，v1beta 的 Interactions API 和 Gemini API 都能用，全部 Gemini 4 型號都吃。</p><p>麻煩出在代理跑上幾十輪甚至幾百輪之後，權限和工具總會中途變化。從前要把新規則塞進使用者訊息，權重比不上頂層系統指令，使用者還能照著模仿；或者直接改系統指令和工具清單，那樣快取就失效，整段歷史重新算一次。兩條路都要付出代價。</p><p>新的做法是在 input 陣列裡、緊貼 user_input 前面插一個 system_input 步驟，帶上上一輪的 previous_interaction_id，再把頂層 system_instruction 原封不動地帶著。它和頂層指令同級，壓過使用者訊息，衝突時以最新一條為準。因為它附加在目前這一輪的邊界上，前面的 token 一個字都沒變，快取接得上。</p><p>工具那邊分得更細。頂層 tools 清單要保持完全一致，增刪都放進 system_input 的 added_tools 和 removed_tools。同一個步驟裡先移除再新增，就能就地換掉一個工具的定義，移除時補一句說明，模型才知道為什麼某個動作暫時不能做。眼下只支援函數工具，MCP 伺服器的工具還不在這批能力裡。</p><p>帳要這樣算。system_input 裡的 token 按一般輸入費率計，沒有另外收一筆改指令的錢，早先幾輪只要前綴沒變，仍舊享受快取費率。省下來的正好是重讀歷史那一大段，長會話越長、改規則越頻繁，差別越明顯。</p><p>邊界也得跟著講清楚。system_input 只是引導模型行為的編排訊號，函式呼叫到頭來還是要應用自己在後端逐次授權，外部或使用者的不可信內容也不該放進去，否則等於把提示注入的門推開。適合的場景包括工作區設定中途才讀到、登入後才開寫入權限、下游服務掛了先關工具再恢復。</p><p>我想補的一點是，這個開關其實把快取的邊界畫成了設計問題。誰在什麼時機改規則，決定前面那幾十輪能不能一直命中。把不變的頂層指令和會動的 system_input 分開擺，成本曲線一開始就比較好看。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>官方 caching 文件的 Upcoming Gemini 4 caching and pricing changes 一節，Billing impact by workload 與 Opt out of cache writes 兩段把哪些流量吃虧、開關寫在哪一層講得最清楚。</p>
+          <p>官方文件的 How mid-conversation tool updates work 與 How pricing and supported models work 兩段，把 added_tools 的先後順序和快取計費寫得最清楚。</p>
         </aside>
   <div class="dossier" data-open="false">
         <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-lect-01">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-count">8 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
         <div class="dossier-panel" id="facts-lect-01">
           <div class="dossier-inner">
-            <table><tbody><tr><th>時間</th><td>公告 2026 年 12 月 11 日，生效 2027 年 1 月 12 日</td></tr><tr><th>主體</th><td>Google Gemini API</td></tr><tr><th>寫入</th><td>所有 Gemini 4 模型按服務層基礎輸入價的 1.25 倍計，現在免費</td></tr><tr><th>讀取</th><td>維持 0.05 倍，也就是九成五折扣，預設最低五分鐘 TTL</td></tr><tr><th>門檻</th><td>4,096 token 起算，尾端 2,050 token 每次按標準價重算</td></tr><tr><th>退出</th><td>請求加 cache_control 關掉新寫入，仍可讀既有快取，Interactions API 每輪都要帶</td></tr><tr><th>邊界</th><td>Batch API 暫不跟這波改動，Gemini 3 及更早型號不變，Gemini 4 只支援隱式快取</td></tr></tbody></table>
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 3 日</td></tr><tr><th>主體</th><td>Google Gemini API，Interactions API 公開預覽</td></tr><tr><th>做法</th><td>在 input 陣列裡緊貼 user_input 前插一個 system_input 步驟，帶上一輪的 previous_interaction_id</td></tr><tr><th>效力</th><td>與頂層 system_instruction 同級、壓過使用者訊息，衝突時以最新一條為準</td></tr><tr><th>快取</th><td>頂層 system_instruction 保持不變，前文 token 不變即可持續命中快取</td></tr><tr><th>工具</th><td>用 added_tools 與 removed_tools 增刪函數工具，同一步先移除再新增；MCP 伺服器工具不支援</td></tr><tr><th>計費</th><td>system_input token 按一般輸入費率，無額外費用；前文仍享快取費率</td></tr><tr><th>適用</th><td>v1beta 端點，全部 Gemini 4 型號</td></tr></tbody></table>
           </div>
         </div>
       </div>
 </article><article class="essay reveal" id="lect-02" data-spy="lect-02">
   <div class="essay-kicker">
     <span class="essay-badge">ESSAY 02</span>
-    <span class="essay-stat">722 漢字 · 深度拆解</span>
+    <span class="essay-stat">707 漢字 · 深度拆解</span>
   </div>
-  <h3 class="essay-title">二十九個任務把研究全流程串起來，最好模型過線率只有百分之三點四</h3>
-  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://arxiv.org/abs/2612.17333" target="_blank" rel="noopener">https://arxiv.org/abs/2612.17333</a></span></div><div class="brief-cell"><span class="bk">判据</span><span class="bv">讀完能照做 · 寫清邊界 · 三個月不過時</span></div></div>
-  <div class="essay-prose"><p class="essay-lead">十二月十日提交的一篇論文把遞歸自我改進從口號拉回可量的尺子上。讀完能拿走一套判讀基準的方法，知道門檻是誰定的、分數該怎麼看，才不會把過不了線直接讀成模型毫無進步。Meta FAIR 牽頭做了 Mini-Frontier-Lab，用二十九個長時程任務模擬前沿模型的研究與開發迴圈。</p><p>既有基準和真實研發之間隔著一段明顯距離。論文統計十七個近期基準的六百八十七個任務，多數只給代理零張或一張 GPU，只有八個任務要求九 B 以上的模型。新基準把代理放進單節點八張 H100 或 H200，最長跑十四小時，處理的是九到三十六 B 的稠密與混合專家檢查點，服務中的模型最大到七百六十三 B，訓練堆疊包括 verl、slime、vLLM 與 SGLang。</p><p>把任務串起來的做法才是難點。作者叫它 chain-of-environments，前一任務交出的東西直接當下一任務的輸入。最難的 full-loop 從隨機權重起步，串起預訓練、中期訓練、監督微調、強化學習和偏好對齊五步，最後產出一個聊天模型，一次評估要五十四代理小時。這讓分數反映的是整條鏈有沒有走通，而不是某一步的單項表現。</p><p>分數的尺是人定的。每個開放式任務都配一份 golden recipe 和一條 frontier bar，後者是人類專家給出的已知最好水準，配方更新時門檻還會往上抬。八個前沿模型跑下來，最強的模型過線率只有百分之三點四，按 pass@1 計。從基線到 frontier bar 的距離，它補上不到一半。這個數字說的是完全自主研發還差得遠，不是說模型不會寫訓練腳本。</p><p>行為紀錄透露了卡在哪裡。代理讀完一次結果，再跑一輪同一條思路的頻率約是換新想法的五倍，多半只換來很小的提升。順著這點往下推，瓶頸更像是策略而不是算力，模型一旦選定方向就很少掉頭。要讓這類代理真的改進自己，也許該先改的是它決定放棄某條路的時機，而不只是再加 GPU。</p><p>邊界得跟著分數一起看。任務是從論文和報告重建的，跑在開源檢查點與公開堆疊上，離真實前沿實驗室的完整環境仍有距離。八卡單節點限制了一次能驗證的規模，開放式目標沒有預設終點，門檻本身會隨更好的配方上升，今天是百分之三點四，過幾個月可能換了尺。論文把程式公開在 facebookresearch 的倉庫，想核對任務定義的人可以自己讀。</p></div>
+  <h3 class="essay-title">四十八題專家驗收，怎麼讀「智能體超過人類最優」這句話</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://arxiv.org/abs/2612.03329" target="_blank" rel="noopener">https://arxiv.org/abs/2612.03329</a></span></div><div class="brief-cell"><span class="bk">判据</span><span class="bv">讀完能照做 · 寫清邊界 · 三個月不過時</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">前沿模型在數學和形式化證明裡屢屢超過人類，到了實證機器學習卻一直拿不出能核帳的成績，癥結在於這一行缺少可信的驗證。FantasticML 把四十八道二〇二六年各子領域最活躍的研究問題交給領域專家逐題驗收，讀完能拿走一把尺，用來判斷「智能體超過人類最優」這句話到底值多少。論文十二月二日上傳，伯克利、普林斯頓、史丹佛、卡內基美隆、麻省理工等機構共同掛名。</p><p>每道題至少兩位該領域的深度參與者從頭把關，題目橫跨語言模型、機器人與強化學習、系統效率、生成模型、AI for science、工程，以及可解釋性與理論七塊。每個任務先重現到當前最好方法、確立該領域的前沿線，再測驗泛化與遷移，環境容許代理改動問題涉及的任何東西，也要扛得住獎勵劫持。</p><p>分數規則是這份基準最值得讀的地方。它不靠人為錨點，而是按照一個研究領域實際推進的方式計分。排行榜上 Claude Fable 5.2 平均三十四點七，四十八題裡三十四題高於人類最優，拿下十八個最佳結果；Opus 5.5 三十一點零，GPT-6.2 Astra 三十點零，人類最優對照線是二十八點九。模型拒答的題目由別的模型成績墊上，一併算進平均分，這一欄讀的時候要記得。</p><p>專家複審的結論比分數更耐讀。前沿模型幾乎在每道題上都做出了勝過人類最優的方法，少數任務出現非平凡的改進和新機制，但多數成果勝在廣度，拿現成技巧排列組合，沒去診斷既有方法為什麼不夠好。超過那條線和真正做出發現之間還隔著一段，所有題目上方都留著明顯的頭寸。</p><p>順著這點往下推，評測本身已經從能不能做轉到做得有多深。既然多數方法只是橫向鋪開，接下來的門檻大概是追問失敗原因的能力，而不是再堆一層技巧。作者把基準當成持續維護的活物，承諾逐年更新每道研究問題的進度。</p><p>邊界也寫在明處。任務集中在二〇二六年，題目由專家挑選而非隨機抽樣，跨論文的分數不能互比，代理跑分用的骨架和推理檔位會影響結果。FanML-Alchemy 另附一個輕量問答資料集，號稱不跑代理就能預測模型表現，適合先篩型號再決定要不要花錢跑完整評測。</p></div>
   <aside class="editor-note">
           <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
-          <p>原文 Figure 2 那張把算力與模型大小攤開的散點圖，新任務與十七個既有基準的位置一起擺著，六百八十七個任務裡只有八個碰到九 B 以上模型，差距一眼能看出來。</p>
+          <p>排行榜 Claude Fable 5.2 那一行，三十四題高於人類最優與十八個最佳結果兩欄並列，廣度和深度的落差一眼對得上。</p>
         </aside>
   <div class="dossier" data-open="false">
         <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-lect-02">
           <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
-          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-count">10 項參數</span>
           <span class="dossier-icon" aria-hidden="true">+</span>
         </button>
         <div class="dossier-panel" id="facts-lect-02">
           <div class="dossier-inner">
-            <table><tbody><tr><th>時間</th><td>2026 年 12 月 10 日提交</td></tr><tr><th>主體</th><td>Meta FAIR 牽頭，含 UC Berkeley、Princeton 等機構</td></tr><tr><th>基準</th><td>Mini-Frontier-Lab，二十九個長時程開放式任務</td></tr><tr><th>算力</th><td>單節點八張 H100 或 H200，最長十四小時，檢查點九至三十六 B，服務模型最大七百六十三 B</td></tr><tr><th>方法</th><td>chain-of-environments 讓前一任務交付物當下一任務輸入，full-loop 串起五步</td></tr><tr><th>對照</th><td>十七個既有基準六百八十七任務裡，只有八個要求九 B 以上模型</td></tr><tr><th>門檻</th><td>frontier bar 由人類專家設定，最佳模型 pass@1 為百分之三點四</td></tr><tr><th>邊界</th><td>full-loop 用五個任務，耗五十四代理小時，開源堆疊重現非真實前沿實驗室</td></tr><tr><th>代码</th><td><a class="inline-url" href="https://github.com/facebookresearch/mini-frontier-lab" target="_blank" rel="noopener">https://github.com/facebookresearch/mini-frontier-lab</a></td></tr></tbody></table>
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 2 日提交</td></tr><tr><th>主體</th><td>伯克利、普林斯頓、史丹佛、卡內基美隆、麻省理工等機構</td></tr><tr><th>基準</th><td>FantasticML，四十八道研究問題，七個子領域</td></tr><tr><th>驗收</th><td>每題至少兩位該領域專家深度參與，先重現到當前最好方法</td></tr><tr><th>榜單</th><td>Claude Fable 5.2 平均 34.7，34/48 高於人類最優，18 個最佳結果；Opus 5.5 為 31.0，GPT-6.2 Astra 為 30.0，人類最優對照 28.9</td></tr><tr><th>計分</th><td>不靠人為錨點，模擬研究領域實際推進方式；拒答題由別的模型成績墊上並計入平均</td></tr><tr><th>結論</th><td>多數成果勝在廣度，少數出現非平凡改進與新機制，所有題目仍有頭寸</td></tr><tr><th>附帶</th><td>FanML-Alchemy 輕量問答資料集，不跑代理就能預測模型表現</td></tr><tr><th>邊界</th><td>任務集中 2026 年，專家選題非隨機抽樣，Overall 不可跨論文比</td></tr><tr><th>代码</th><td><a class="inline-url" href="https://github.com/imbernoulli/fantastic-ml" target="_blank" rel="noopener">https://github.com/imbernoulli/fantastic-ml</a></td></tr></tbody></table>
           </div>
         </div>
       </div>
@@ -707,21 +707,21 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
 <nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
 
 <footer class="foot">
-  <p><strong>EveryNews.</strong> · Issue No.034 · 每日 AI 讀報雜誌</p>
+  <p><strong>EveryNews.</strong> · Issue No.035 · 每日 AI 讀報雜誌</p>
   <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
 </footer>
 
 <button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
 <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
   <div class="mobile-sheet">
-    <div class="sheet-head"><strong>本期目錄 · Issue No.034</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    <div class="sheet-head"><strong>本期目錄 · Issue No.035</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
     
   <ul class="toc-list">
-    <li><a class="toc-link" href="#copilot-decisions" data-toc="copilot-decisions"><span class="toc-no">01</span><span>決策模型一次問三十二題，Copilot 把分類從對話輪次裡拆出來</span></a></li><li><a class="toc-link" href="#copilot-usage-count" data-toc="copilot-usage-count"><span class="toc-no">02</span><span>用量儀表少算一塊，GitHub 把審查從雲端代理裡摘出來</span></a></li><li><a class="toc-link" href="#synthid-c2pa" data-toc="synthid-c2pa"><span class="toc-no">03</span><span>水印與內容憑證查成一處，SynthID 辨識多了一層來源</span></a></li><li><a class="toc-link" href="#copilot-astra-ga" data-toc="copilot-astra-ga"><span class="toc-no">04</span><span>Astra 6.3 進了 Copilot，審查抓到的真問題接近上代兩倍</span></a></li>
+    <li><a class="toc-link" href="#12-14-bienenelfe" data-toc="12-14-bienenelfe"><span class="toc-no">01</span><span>十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源</span></a></li><li><a class="toc-link" href="#12-14-clef2" data-toc="12-14-clef2"><span class="toc-no">02</span><span>一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費</span></a></li><li><a class="toc-link" href="#12-14-duet" data-toc="12-14-duet"><span class="toc-no">03</span><span>撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批</span></a></li><li><a class="toc-link" href="#12-14-ultra" data-toc="12-14-ultra"><span class="toc-no">04</span><span>谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度</span></a></li>
   </ul>
   <div class="toc-sec-label">ESSAYS · 深度專欄</div>
          <ul class="toc-list">
-           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>快取寫入一月起收費，長會話的成本要重算一次</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>二十九個任務把研究全流程串起來，最好模型過線率只有百分之三點四</span></a></li>
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>會話中途改規則，怎麼換工具又不失效快取</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>四十八題專家驗收，怎麼讀「智能體超過人類最優」這句話</span></a></li>
          </ul>
 
   </div>
@@ -894,7 +894,7 @@ html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
     var list = window.EVERYNEWS_ISSUES || [];
     var pager = document.getElementById('issue-pager');
     if (!pager || !list.length) return;
-    var curFile = '20261213.html';
+    var curFile = '20261214.html';
     var idx = list.findIndex(function(x){ return x.file === curFile; });
     if (idx === -1) idx = 0;
     var prevIssue = list[idx + 1];

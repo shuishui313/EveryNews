@@ -1,0 +1,35 @@
+{
+  "brand": "@gsspai",
+  "source": "Aleph Alpha Blog · 12-12",
+  "date": "2026.12.14",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "OPEN MODEL · 開源模型",
+      "headline": ["十一點九B", "只激活零點六五B"],
+      "accentLine": 1,
+      "sub": "Aleph Alpha 放出英德雙語稀疏模型 Bienenelfe-Mini，各訓練階段檢查點全開。",
+      "num": "0.65B",
+      "unit": "每 token 激活",
+      "numLabel": "總參數 11.9B · 五十層全 MoE",
+      "rows": [
+        { "k": "基座 Overall", "v": "71.0" },
+        { "k": "後訓練 Overall", "v": "65.5", "d": "自家 1.1 為 75.6" },
+        { "k": "上下文", "v": "262144", "d": "外推可達 1M" }
+      ],
+      "note": "Apache 2.0，FP8 約 12.2 GB 單張 H100，GGUF Q4_K_M 約 8 GB。官方明說只供研究。"
+    },
+    {
+      "type": "shot",
+      "image": "img/12-14-bienenelfe-01.png",
+      "kicker": "MODEL SCALING · 模型縮放",
+      "headline": ["激活六億五", "站上帕累托前沿"],
+      "cap": "Overall score vs active parameters per token",
+      "caption": "官方對照圖把基座與後訓練分兩欄，Bienenelfe-Mini 在 0.65B 激活處落在前沿線上。",
+      "credit": "aleph-alpha.com",
+      "wide": true,
+      "sub": "用小模型當配方代理，分數差十分以上的排序一致率約九成。",
+      "verdict": "agentic 任務只停在隨機水準，拿它篩配方可以，上生產不行。"
+    }
+  ]
+}
