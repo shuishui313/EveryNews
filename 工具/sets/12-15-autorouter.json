@@ -1,0 +1,37 @@
+{
+  "brand": "@gsspai",
+  "source": "Anthropic Claude · 12-14",
+  "date": "2026.12.15",
+  "noImageReason": "查過 Claude 官方 Auto model router 文章頁，grab.sh 未取到正文資訊圖；頁面為文字為主，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "MODEL ROUTER · 模型路由",
+      "headline": ["讓 Claude", "自己挑模型"],
+      "accentLine": 1,
+      "sub": "Auto 測試版讀每條新對話第一句，決定模型與努力檔。",
+      "cells": [
+        { "n": "Haiku 5.5", "t": "短活", "d": "摘要郵件、抽取數據、改語法", "main": true },
+        { "n": "Sonnet 5.5", "t": "日常工作", "d": "起草文檔、跨應用更新記錄" },
+        { "n": "Opus 5.5", "t": "高風險", "d": "多步驟分析與戰略規劃" }
+      ],
+      "verdict": "開口只是打招呼，通常先落在 Sonnet。"
+    },
+    {
+      "type": "table",
+      "kicker": "COST LEDGER · 成本賬",
+      "headline": ["省了培訓", "未必省錢"],
+      "accentLine": 1,
+      "sub": "路由器不另收費，各對話按選中模型標準費率計。",
+      "head": ["項目", "數字", "口徑"],
+      "rows": [
+        { "a": "提示快取重用", "b": "5% 至 10%", "c": "佔標準輸入價" },
+        { "a": "中途換模型", "b": "整段重算", "c": "每個模型各有快取" },
+        { "a": "整體成本", "b": "大致中性", "c": "Anthropic 自測，因組織而異" },
+        { "a": "原用小模型的組織", "b": "略增", "c": "啟用 Auto 後", "hot": true }
+      ],
+      "note": "開啟 Auto 會覆蓋 Haiku、Sonnet、Opus 5.5 的既有模型與努力限制。",
+      "verdict": "用零數據留存或自管金鑰的組織暫時用不上。"
+    }
+  ]
+}

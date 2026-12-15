@@ -5,16 +5,23 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-14 08:48　·　批次 2026-12-14　·　everynews-editorial V3
+最后更新　2026-12-15 08:36　·　批次 2026-12-15　·　everynews-editorial V3
 
-- 产物　公开页 `20261214.html` 有（61 KB） · 外置 WebP 配图 `cards/20261214/` 8 张（共 396 KB）
-- 快讯　① 十一點九B 只激活零點六五B，Aleph Alpha 把各階段檢查點一起開源　② 一次六十四題、三十二張圖，Cloudflare 讓決策模型按概率計費　③ 撤掉候補名單，Anthropic 讓 Duet 少問三分之一次審批　④ 谷歌 Ultra 套餐進第三方編碼工具，另給一份獨立月度額度
-- 讲解　2 篇（講① 會話中途改規則，怎麼換工具又不失效快取　講② 四十八題專家驗收，怎麼讀「智能體超過人類最優」這句話）
-- 闸门　`python3 工具/review.py 2026-12-14 --check`　已过
+- 产物　公开页 `20261215.html` 有（70 KB） · 外置 WebP 配图 `cards/20261215/` 12 张（共 626 KB）
+- 快讯　① 十七倍速度之外，OpenAI 讓 Skydive 先從 Mac 開始　② 不漲價換長程代理，DeepSeek 把並行工具調用塞進 Flash　③ 能替你花錢的 Gemini，把授權釘在確認與隔離上　④ 讓 Claude 自己挑模型，企業省了培訓卻要多算一筆帳　⑤ 繞過雙驗證的發布令牌被判死刑，npm 給了遷移期限　⑥ 包防火牆從 npm 扩到 PyPI，管理員能擋的是這幾類包
+- 讲解　2 篇（講① 把倉庫重寫小四成半，nanolize 靠的是把改寫和驗證拆開　講② 把一個請求編譯成會自檢的程序，IBM 讓失敗只修壞掉那一段）
+- 闸门　`python3 工具/review.py 2026-12-15 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-15 · 当日出稿经验
+
+1. 周一窗口一手更新充足，出满六条快讯。grab.sh 在 OpenAI Skydive 官方页抓回 0 张候选，headless Chrome 打开落在 Just a moment 验证页，写明 noImageReason；只有 DeepSeek 的 Hugging Face 模型卡有一张 3279×1380 的官方 Pareto 对照图（DeepSWE v1.1 与 Terminal-Bench 4.1，星形为 1214、三角为 1017，Low/High/Max 三档），逐字核过坐标与图例后走 shot 的 wide: true 画框。其餘五條源頁（DeepSeek changelog、Google Gemini agent、Claude Auto router、兩條 GitHub changelog）都是純文字或嵌入影片，逐條寫了 noImageReason。講解兩篇照例生成卡片，公開頁只掛快訊的 12 張。
+2. 初稿六條起手有五條落到「十四」，check-post 報前兩字撞車，改成 OpenAI 新推、DeepSeek 更新、谷歌十四日、Anthropic 上線、GitHub 終止等錯開切入；①②③④ 字數超 280，按正文只留一兩個撑判斷的數字逐條砍到 224 至 277。lint 報快訊⑤「繞過雙」、⑥「防火牆」三項同構，講①「百分之」三項同構與「省的不是…是…」翻案腔，全部改寫後紅線歸零，快訊 236 至 277 字，講解 720 與 688 漢字。
+3. 成稿首尾核了一遍繁簡，初稿正文混進約五十個简字（实、发、边、项、复等），用映射表统一转繁后重跑四道闸门、重新渲染卡片再出稿；公开页正文已是全繁中，HTML 里残留的简字只在共享模板的 CSS 注释里，不进内容。
+4. 版式十二张卡用了十二种不同页型，首图 cover-min、cover、cover-split、mosaic、statement、kpi 互不撞款。推送网页时一并提交 `20261215.html`、`cards/20261215/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-14 · 当日出稿经验
 

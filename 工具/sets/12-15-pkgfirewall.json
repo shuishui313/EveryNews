@@ -1,0 +1,37 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-14",
+  "date": "2026.12.15",
+  "noImageReason": "查過 GitHub package firewall 支持 PyPI 的 changelog 頁，grab.sh 回 0 張候選；頁面為文字說明，走純卡片。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "PACKAGE FIREWALL · 包防火牆",
+      "headline": ["從 npm", "擴到 PyPI"],
+      "accentLine": 1,
+      "sub": "Python 包管理器指向企業端點，拉的每個包安裝前先過策略。",
+      "cells": [
+        { "n": "4 類", "l": "可攔下的包", "d": "惡意公告、漏洞達標、新上架、證明降級" },
+        { "n": "GitHub Cloud", "l": "公開預覽", "d": "Enterprise Cloud 含數據駐留，預覽期免費" },
+        { "n": "逐筆", "l": "例外申請", "d": "管理員可放行或封鎖特定包" }
+      ],
+      "note": "此前防火牆只覆蓋 npm，Python 側從前套不上企業策略。",
+      "verdict": "補的是同一條 supply chain 上空著的一段。"
+    },
+    {
+      "type": "specs",
+      "kicker": "POLICY · 能攔什麼",
+      "headline": ["安裝之前", "先擋一遍"],
+      "accentLine": 1,
+      "sub": "不合格的包直接擋回，管理員保留最終放行權。",
+      "cells": [
+        { "k": "惡意", "t": "已知公告包", "d": "有已知惡意公告的直接攔" },
+        { "k": "漏洞", "t": "級別達標", "d": "漏洞嚴重級別到指定線即擋" },
+        { "k": "新包", "t": "最小上架天數", "d": "上架沒多久的包先卡住" },
+        { "k": "證明", "t": "降級也擋", "d": "attestation 被降級的包不放行" }
+      ],
+      "note": "管理員可在企業設定放行或封鎖特定包、審核例外申請。",
+      "verdict": "值不值得接，先看自己依賴走不走企業端點。"
+    }
+  ]
+}

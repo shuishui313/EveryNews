@@ -1,0 +1,42 @@
+{
+  "brand": "@gsspai",
+  "source": "DeepSeek API Docs · 12-14",
+  "date": "2026.12.15",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "AGENT MODEL · 代理模型",
+      "headline": ["不漲價", "換並行工具"],
+      "accentLine": 1,
+      "sub": "DeepSeek 把 V4.1 Flash 更新到 1214 版，網頁、App 與 API 同步切換。",
+      "hero": {
+        "num": "61.1",
+        "unit": "Terminal-Bench 4.1 · 上代 39.2",
+        "lines": [
+          "OSWorld V2.1 離線 82 題從 74.9 升到 83.3",
+          "SWE-sweep 13.1，THU-ResearchMath 65.7",
+          "接口名 deepseek-flash 不變，定價不變"
+        ]
+      },
+      "chips": [
+        "英偉達與昇騰 950DT 聯合訓練",
+        "開源權重上架 Hugging Face",
+        "新增 Computer Use"
+      ],
+      "note": "編碼分數用 Claude Code 骨架跑出，OSWorld 取離線子集，均為官方自報。"
+    },
+    {
+      "type": "shot",
+      "image": "img/12-15-deepseek-hf-01.png",
+      "kicker": "PARETO · 耗時與分數",
+      "headline": ["同一張圖裡", "又快又高"],
+      "accentLine": 1,
+      "cap": "Pass@1 (%) vs E2E task wall-clock time (h)",
+      "caption": "官方對照圖把 1214 與 1017 擺在一起，左上是更快且分數更高，星形為新版。",
+      "credit": "huggingface.co",
+      "wide": true,
+      "sub": "靠並行工具調用減少等待輪次，總輸出長度相近而耗時縮短。",
+      "verdict": "價簽沒變，省下的是等待。"
+    }
+  ]
+}

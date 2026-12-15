@@ -1,0 +1,33 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-14",
+  "date": "2026.12.15",
+  "noImageReason": "查過 GitHub 這條 npm changelog 頁面，grab.sh 回 0 張候選；頁面只有文字與導覽圖示，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "SUPPLY CHAIN · 發布憑證",
+      "headline": ["長期令牌", "被判了死刑"],
+      "accentLine": 1,
+      "lines": [
+        "可略過雙重驗證的 npm 令牌",
+        "2027 年 [[二月二十八日]] 自動過期",
+        "CI 直接推包的老流程要改"
+      ],
+      "by": "GitHub npm · 12-14 公告"
+    },
+    {
+      "type": "timeline",
+      "kicker": "MIGRATION · 遷移窗口",
+      "headline": ["兩條路", "趁窗口還在"],
+      "accentLine": 1,
+      "events": [
+        { "date": "現在", "t": "可信發布", "d": "CI 用自身身份換短期權限，直接推包" },
+        { "date": "現在", "t": "分階段發布", "d": "用新令牌，每次發版仍要維護者雙驗證點頭" },
+        { "date": "保留", "t": "雙驗證直發", "d": "帶雙重驗證的直接發布不受影響" },
+        { "date": "2027-02-28", "t": "到期", "d": "可繞過雙驗證的細粒度令牌失效", "gap": true }
+      ],
+      "verdict": "先改那些靠一張長期令牌、平時沒人碰的發布腳本。"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "brand": "@gsspai",
+  "source": "OpenAI · 12-14",
+  "date": "2026.12.15",
+  "noImageReason": "查過 OpenAI met Skydive 官方頁，grab.sh 回 0 張候選；headless Chrome 打開落在 Just a moment 驗證頁，正文圖未能渲染，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "DESKTOP AGENT · 桌面代理",
+      "headline": ["十七倍更快", "先從 Mac 開始"],
+      "accentLine": 1,
+      "sub": "OpenAI 把即時影片流取代反覆截圖，語音直接成音訊 token 進模型。",
+      "num": "17×",
+      "numLabel": "默認檔回應加速，最快檔 26×",
+      "chips": [
+        "macOS 版 ChatGPT 桌面端",
+        "OSWorld 2.1 每任務約 2 分鐘",
+        "舊版 computer use 要 11 分鐘"
+      ],
+      "note": "底座是 GPT-6.1 Terra，不是新模型；速度為官方自測。"
+    },
+    {
+      "type": "columns",
+      "kicker": "SPEED & LIMITS · 速度與代價",
+      "headline": ["跑得更快的", "讓出去的"],
+      "accentLine": 1,
+      "sub": "不另收費，但要動用原本的訂閱額度。",
+      "cols2": [
+        {
+          "k": "拿到",
+          "items": [
+            "默認檔回應快 17 倍，最快檔快 26 倍",
+            " Pro 500 默認檔每週約 25 小時",
+            "螢幕畫面與麥克風音訊不保存",
+            "說話或打字都能指揮"
+          ]
+        },
+        {
+          "k": "讓出",
+          "items": [
+            "最快檔每週只剩 2.7 小時",
+            "直接扣 ChatGPT 與 Codex 共享額度",
+            "仍需等應用與網頁回應",
+            "欧洲經濟區、英國、瑞士 Pro 用戶與 Windows 稍後"
+          ]
+        }
+      ],
+      "note": "安全檢查標記時才保留文字記錄，發訊息與刪除檔案前會暫停要求確認。",
+      "verdict": "速度買得到，账单和隐私条款得一起讀。"
+    }
+  ]
+}

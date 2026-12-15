@@ -1,0 +1,37 @@
+{
+  "brand": "@gsspai",
+  "source": "Google Blog · 12-14",
+  "date": "2026.12.15",
+  "noImageReason": "查過 Google 官方 Gemini agent 博文，grab.sh 回 0 張候選；正文為嵌入影片與圖示，沒有可引用的靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "PROACTIVE AGENT · 主動代理",
+      "headline": ["能替你花錢", "先要一鍵確認"],
+      "accentLine": 1,
+      "sub": "新版 Gemini agent 把快問、計劃和背景跑腿放進同一條連續對話。",
+      "hero": { "num": "1000", "unit": "美元單項購物預算上限" },
+      "chips": [
+        "美加澳韓四國免費",
+        "任務最長 14 天",
+        "70 多種語言的 Gemini Live"
+      ],
+      "note": "購物預算為美國用戶口径，發訊息與付款仍要語音或一鍵確認。"
+    },
+    {
+      "type": "list",
+      "kicker": "AUTHORIZATION · 授權邊界",
+      "headline": ["agent 能做的", "仍握在你手裡"],
+      "accentLine": 1,
+      "sub": "後台網頁操作跑在硬件隔離的虛擬機裡。",
+      "items": [
+        { "k": "晨間簡報", "v": "點出日程衝突、待付款項和要回的郵件" },
+        { "k": "登錄不露密碼", "v": "經允許用 Password Manager 登錄" },
+        { "k": "代打電話", "v": "比價、查庫存、約時間，通話需授權" },
+        { "k": "付款確認", "v": "Google Pay 結帳要語音或一鍵確認" }
+      ],
+      "note": "官方未給使用率或錯誤率，英國與欧洲經濟區這批功能暫不開放。",
+      "verdict": "免費的代價，是先把授權邊界看清楚。"
+    }
+  ]
+}
