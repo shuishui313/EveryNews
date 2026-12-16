@@ -1,0 +1,39 @@
+{
+  "brand": "@gsspai",
+  "source": "Anthropic 官方 X @claudeai · 12-14",
+  "date": "2026.12.16",
+  "noImageReason": "查過 @claudeai 官方三條貼文，只有小組件成品截圖與示範，沒有可引用的數據資訊圖，且 X 貼文属 L4 原話而非靜態資料頁，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "DESKTOP AGENT · 桌面代理",
+      "headline": ["描述你要的", "Claude 造出來"],
+      "accentLine": 1,
+      "lines": [
+        "一句話說想看什麼，就生成桌面小組件",
+        "下次開會筆記、pickleball 比計分板",
+        "可讀取已連接的 app，持續更新"
+      ],
+      "by": "Anthropic 官方 X · 12-14"
+    },
+    {
+      "type": "columns",
+      "kicker": "AVAILABILITY · 誰能用上",
+      "headline": ["在各家桌面上", "能看也能寫"],
+      "accentLine": 1,
+      "sub": "小組件在 iOS 與 Android 上皆為 beta。",
+      "cols2": [
+        {
+          "k": "共用",
+          "items": ["Pro、Max、Ultra 方案", "更新 Claude app 後直接要求", "描述需求即生成並自動更新"]
+        },
+        {
+          "k": "Android 多一步",
+          "items": ["可在小組件裡捲動", "也能直接輸入", "範例 採買清單按貨架分類"]
+        }
+      ],
+      "note": "系統門檻 iOS 26.4+、Android 12+；官方未給使用率或錯誤率。",
+      "verdict": "agent 的產出第一次從對話框搬到桌面。"
+    }
+  ]
+}

@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-15 08:36　·　批次 2026-12-15　·　everynews-editorial V3
+最后更新　2026-12-16 08:46　·　批次 2026-12-16　·　everynews-editorial V3
 
-- 产物　公开页 `20261215.html` 有（70 KB） · 外置 WebP 配图 `cards/20261215/` 12 张（共 626 KB）
-- 快讯　① 十七倍速度之外，OpenAI 讓 Skydive 先從 Mac 開始　② 不漲價換長程代理，DeepSeek 把並行工具調用塞進 Flash　③ 能替你花錢的 Gemini，把授權釘在確認與隔離上　④ 讓 Claude 自己挑模型，企業省了培訓卻要多算一筆帳　⑤ 繞過雙驗證的發布令牌被判死刑，npm 給了遷移期限　⑥ 包防火牆從 npm 扩到 PyPI，管理員能擋的是這幾類包
-- 讲解　2 篇（講① 把倉庫重寫小四成半，nanolize 靠的是把改寫和驗證拆開　講② 把一個請求編譯成會自檢的程序，IBM 讓失敗只修壞掉那一段）
-- 闸门　`python3 工具/review.py 2026-12-15 --check`　已过
+- 产物　公开页 `20261216.html` 有（70 KB） · 外置 WebP 配图 `cards/20261216/` 12 张（共 609 KB）
+- 快讯　① 一次輸入問上百題，Gemini Decision 2 把輸出改成概率　② 先規划好歌譜再落音，Lyria 4 改的是返工方式　③ 開源決策模型兩個模式，Nemotron 3.5 Decision 把顯存壓到六 GB　④ 描述你要的 Claude 就造出來，桌面小組件走出對話框　⑤ 不用配環境也能跑起來看，Copilot 把 computer use 搬進雲端　⑥ 前沿企業把差距拉到八倍，OpenAI 連口徑改動一起擺出來
+- 讲解　2 篇（講① 四萬三千個 agent 之後，Anthropic 給團隊規模算了一條曲線　講② 失敗的答案也能拿來搜，FLEx 不訓練就把 logit 差外推）
+- 闸门　`python3 工具/review.py 2026-12-16 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-16 · 当日出稿经验
+
+1. 周三窗口一手更新充足，出满六条快讯。六条主源（Google Gemini Decision 2 与 Lyria 4、OpenAI 企业用量、NVIDIA build 页、Anthropic 官方 X、GitHub changelog）grab.sh 全数回 0 张或只有装饰主视觉，没有可引用的静态资讯图，逐条写了 noImageReason，全批走纯卡片，出稿时加 `ALLOW_CARD_ONLY=1` 授权。讲解取自 Anthropic 内部 agent 规模报告与 arXiv 2612.21487 的 FLEx 论文。
+2. 初稿起手①②都是「谷歌」、⑤⑥都是「十五」，check-post 报前两字撞车，改成音乐模型起手与云端 session 起手；③超到 310 字、④282 字，砍掉冗余底座描述与重复「小组件」压到 276 与 275。lint 报④四个分句共用「小组件」、⑥四个分句共用「百分之」，讲①三段共用「个 agent」、讲②四段共用「个百分点」，换词与数字改阿拉伯写法后红线归零，快讯 234 至 276 字，讲解 742 与 688 汉字。
+3. 渲染时 Lyria 的 steps 页误用 `items` 字段，render.mjs 要 `steps` 数组带 n/t/d，补上后六套 12 张全部渲染成功。版式用 11 种不同页型，首图 cover-split、cover-min、bigfact、statement、cover、overlap 互不撞款。推送网页时一并提交 `20261216.html`、`cards/20261216/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-15 · 当日出稿经验
 

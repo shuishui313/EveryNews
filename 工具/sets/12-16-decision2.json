@@ -1,0 +1,32 @@
+{
+  "brand": "@gsspai",
+  "source": "Google Blog · 12-15",
+  "date": "2026.12.16",
+  "noImageReason": "查過 Google Gemini Decision 2 官方博文，grab.sh 只回一张蓝底主视觉 key art，属装饰头图无数据，正文的 100 份合约审计是嵌入影片，没有可引用的静态信息图，走纯卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "DECISION MODEL · 決策模型",
+      "headline": ["79 分並列第一", "輸出卻是概率"],
+      "accentLine": 1,
+      "sub": "Gemini Decision 2 一步回传每个选项的概率，不逐字生成文本。",
+      "hero": { "num": "79", "unit": "AA 決策指數 · 上月 +13 分" },
+      "chips": ["文字、图像、音频、影片、PDF 通吃", "256K 上下文", "上線一月逾三百億次決策"],
+      "note": "分數為 Artificial Analysis 決策指數，並列第一；API 上線一個月已累計超過三百億次決策。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "BILLING · 計價口徑",
+      "headline": ["一份輸入算一次", "輸出不收錢"],
+      "accentLine": 1,
+      "sub": "同一份输入可以问上百道是非题、选择题和打分题。",
+      "cells": [
+        { "n": "0.10", "l": "美元 / 百萬輸入", "d": "輸出 token 收 0 元，沒有思考 token 帳單" },
+        { "n": "120-170", "l": "毫秒端到端延遲", "d": "比 Gemini Decision 1 更快" },
+        { "n": "100", "l": "份合約 / 1 秒", "d": "官方演示掃描後標出 97 份已簽、3 份未簽" }
+      ],
+      "note": "共享输入每次请求只计费一次，与实际问了几道题无关。",
+      "verdict": "省的是把自写分类器换掉之后的分类账。"
+    }
+  ]
+}

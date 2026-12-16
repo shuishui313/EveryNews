@@ -1,0 +1,38 @@
+{
+  "brand": "@gsspai",
+  "source": "OpenAI · Enterprise AI in 2027 · 12-15",
+  "date": "2026.12.16",
+  "noImageReason": "查過 OpenAI 兩篇企業用量的官方頁，grab.sh 回 0 張候選；正文的差距曲線與占比圖是嵌入式圖表元件，沒有可引用的靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "ADOPTION GAP · 用量差距",
+      "headline": ["前沿企業", "把差距拉到八倍"],
+      "accentLine": 1,
+      "ghost": "8.1×",
+      "num": "8.1",
+      "numLabel": "倍 · 前沿對中位企業用量差",
+      "sub": "每個活躍用戶的輸出 token，前沿企業是前十%，中位企業是中間十%。",
+      "rows": [
+        { "k": "五月", "v": "差距 4.9 倍" },
+        { "k": "十一月", "v": "差距 8.1 倍，半年擴大近三分之二" },
+        { "k": "口徑", "v": "本月已改計算方法，官方自註" }
+      ],
+      "verdict": "差距拉大，用量不等於能力。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "AGENTIC SHARE · 代理占比",
+      "headline": ["輸出 token 裡", "代理已佔七成六"],
+      "accentLine": 1,
+      "sub": "代理類產品包括 Codex、ChatGPT Work 與 Dots。",
+      "cells": [
+        { "n": "76%", "l": "企業輸出 token 佔比", "d": "去年此時僅 3%，且全來自 Codex" },
+        { "n": "2 週", "l": "Asana 遷移用時", "d": "四個 Codex 代理並行，替代原估五年的測試系統" },
+        { "n": "75%", "l": "BNY 法審時間降幅", "d": "每年逾三千份供應商合約，代理逐條比對政策" }
+      ],
+      "note": "企業可登錄 Sign in with ChatGPT 對照自身與前沿企業的基準。",
+      "verdict": "這是 OpenAI 自報與客戶案例，不是第三方評測。"
+    }
+  ]
+}

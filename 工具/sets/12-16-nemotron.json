@@ -1,0 +1,39 @@
+{
+  "brand": "@gsspai",
+  "source": "NVIDIA · build.nvidia.com · 12-15",
+  "date": "2026.12.16",
+  "noImageReason": "查過 NVIDIA build.nvidia.com 的 Nemotron 3.5 Decision 模型頁與 The New Stack 報道，grab.sh 回 0 張候選；唯一一張微調對照圖是第三方轉載，非一手源靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "OPEN DECISION MODEL · 開源決策模型",
+      "headline": ["開源 85 億", "決策模型落地"],
+      "accentLine": 1,
+      "num": "8.5B",
+      "numLabel": "稠密參數 · 128K 上下文",
+      "rows": [
+        { "k": "單次請求", "v": "最多 512 題、每題 256 個選項" },
+        { "k": "許可", "v": "OpenMDW 1.1，權重資料程式全開" },
+        { "k": "底座", "v": "從 Mistral Ministral 3 而來" }
+      ],
+      "note": "BF16 版約需 17GB，NVFP4 版後續放出。"
+    },
+    {
+      "type": "versus",
+      "kicker": "TWO MODES · 雙模式取捨",
+      "headline": ["快模式讀一次", "準模式逐題讀"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "fast 快模式", "price": "讀一次上下文，答多題", "width": 82, "tone": "fill" },
+        { "label": "accurate 準模式", "price": "每題各讀一次，更準", "width": 62 }
+      ],
+      "rows": [
+        { "k": "NVFP4 顯存", "v": "約 4 至 6GB，可本地跑" },
+        { "k": "训练数据", "v": "逾一千九百萬條，多為合成與開源" },
+        { "k": "定位", "v": "路由、安全篩查、工具選擇" }
+      ],
+      "note": "决策模型已占 OpenRouter 九月中到十月末 21% 的请求量。",
+      "verdict": "要的是 tens of milliseconds 的分流，不是逐字推理。"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "brand": "@gsspai",
+  "source": "Google DeepMind Blog · 12-15",
+  "date": "2026.12.16",
+  "noImageReason": "查過 Google Lyria 4 官方博文，grab.sh 回 0 張候選；正文的歌譜示意、局部改寫、詞幹替換都是嵌入影片，沒有可引用的靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "MUSIC MODEL · 音樂模型",
+      "headline": ["先寫好歌譜", "再落第一個音"],
+      "sub": "Lyria 4 生成前先把歌曲拆成帶時間戳的段落大綱。",
+      "num": "5",
+      "numLabel": "分鐘 · 單曲最長時長",
+      "chips": ["45 秒起，最長 5 分鐘", "48kHz 輸出", "-intro 到 outro 逐段可改"],
+      "note": "大綱標明每段 BPM、配器、風格與歌詞，改哪一段都不動其餘。"
+    },
+    {
+      "type": "steps",
+      "kicker": "EDITING · 協同改寫",
+      "headline": ["不滿意一處", "就只改那一處"],
+      "accentLine": 1,
+      "sub": "把生成从抽卡重来，改成对着结构逐段返工。",
+      "steps": [
+        { "n": "1", "t": "自帶錄音起手", "d": "上傳鼓點、吉他 riff 或哼唱，逐層疊上新聲部" },
+        { "n": "2", "t": "局部重寫", "d": "改某段歌詞或樂器，其餘保持不動" },
+        { "n": "3", "t": "整首換風格", "d": "genre swap 與歌詞翻譯，跨語言可切" }
+      ],
+      "note": "每首生成或编辑的曲子都带 SynthID 音频水印，可在 Gemini app 验证。",
+      "verdict": "密集混音里的极短微调、复杂拍号仍是官方列出的短板。"
+    }
+  ]
+}

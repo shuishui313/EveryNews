@@ -1,0 +1,40 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-15",
+  "date": "2026.12.16",
+  "noImageReason": "查過 GitHub 這條 computer use changelog，grab.sh 回 0 張候選；頁面只有文字與導航，示範影片非靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "CLOUD SANDBOX · 雲端沙箱",
+      "headline": ["不用配環境", "也能跑起來看"],
+      "accentLine": 1,
+      "sub": "Copilot 在雲端直接跑、測、除錯應用，不必先在本機架好。",
+      "hero": {
+        "num": "4",
+        "unit": "個入口都能用",
+        "lines": [
+          "Copilot app、VS Code",
+          "github.com、GitHub Mobile",
+          "computer use 操作桌面程式與內建瀏覽器"
+        ]
+      },
+      "chips": ["不需本機配置", "截圖錄影可回放"],
+      "note": "覆蓋所有支援雲端 session 的 Copilot 入口。"
+    },
+    {
+      "type": "list",
+      "kicker": "WHAT YOU GET · 留下什麼",
+      "headline": ["跑給你看", "還能回放"],
+      "accentLine": 1,
+      "sub": "省下的是本機配置，留下的是可查證的操作過程。",
+      "items": [
+        { "k": "跑測除錯", "v": "在雲端沙箱裡操作桌面程式" },
+        { "k": "內建瀏覽器", "v": "用沙箱中預裝的瀏覽器驗證畫面" },
+        { "k": "截圖錄影", "v": "分享操作過程，看改動長什麼樣、怎麼動" }
+      ],
+      "note": "覆蓋所有支援雲端 session 的 Copilot 入口。",
+      "verdict": "要的是跑起來的證據，不是本地環境的一致。"
+    }
+  ]
+}
