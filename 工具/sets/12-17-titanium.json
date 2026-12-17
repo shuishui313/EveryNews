@@ -1,0 +1,34 @@
+{
+  "brand": "@gsspai",
+  "source": "Google DeepMind Blog · 12-16",
+  "date": "2026.12.17",
+  "noImageReason": "查過 Gemini Titanium 官方博文，頁面只剩字體標誌與導航圖標，Chrome 找洞與 Wiz 打通都是文字叙述，沒有可引用的靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "CYBER DEFENSE · 網絡防護",
+      "headline": ["找到五倍漏洞", "先過一道審核"],
+      "accentLine": 1,
+      "sub": "Gemini Titanium 只給通過額外審核的夥伴，走 Fairwind Beacon 這道更嚴的口子。",
+      "hero": { "num": "5×", "unit": "已驗證漏洞 · 同檔模型對照" },
+      "chips": ["140 個未知漏洞", "補丁質量九成七", "每百萬輸入六美元"],
+      "note": "Chrome 安全團隊用 CodeMender 在 Chromium 多進程代碼上測試，分數與案例全為官方自報。"
+    },
+    {
+      "type": "bigfact",
+      "kicker": "BENCHMARKS · 基準口徑",
+      "headline": ["漏洞多五倍", "補丁九成七"],
+      "accentLine": 1,
+      "sub": "從找洞、修補到防注入，谷歌把能核的數字一次擺出。",
+      "num": "97%",
+      "unit": "補丁質量勝出對照",
+      "numLabel": "Chrome 已驗證漏洞為同檔模型五倍",
+      "rows": [
+        { "k": "未知漏洞", "v": "140", "d": "此前沒人發現" },
+        { "k": "SecOps 準確率", "v": "85.2%", "d": "真實告警，快二點三倍" },
+        { "k": "提示注入", "v": "0.3%", "d": "上一代二點三，十五次嘗試" }
+      ],
+      "note": "定價每百萬輸入六美元、輸出三十美元。所有分數無第三方複現。"
+    }
+  ]
+}

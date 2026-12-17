@@ -1,0 +1,30 @@
+{
+  "brand": "@gsspai",
+  "source": "Google Blog · 12-15",
+  "date": "2026.12.17",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "AI & ECONOMY · 用量的帳",
+      "headline": ["一成二活動", "撐起近四分之三"],
+      "accentLine": 1,
+      "sub": "谷歌用六千萬次交互畫 AI 使用地圖，最反直覺的兩處都在差距上。",
+      "num": "26×",
+      "numLabel": "國別採用率頭尾差",
+      "chips": ["限定上網者後縮到七倍", "對話深度只差一點三倍", "覆蓋一百五十一國"],
+      "note": "資料是七月版的四倍，含一千五百多個次級地區。"
+    },
+    {
+      "type": "shot",
+      "image": "img/12-17-atlas2-01.webp",
+      "kicker": "WORK ACTIVITIES · 工作活動",
+      "headline": ["少數活動", "覆蓋多數職業"],
+      "accentLine": 1,
+      "cap": "AI is used in most jobs, but for a fraction of the work",
+      "caption": "兩千多種工作活動裡，二百五十種約一成二，估工作相關 AI 用量的 73%。",
+      "credit": "blog.google",
+      "sub": "這組活動出現在近八成職業中，寫文件、做視覺素材與分析數據都在其中。",
+      "verdict": "只來自谷歌自家產品交互，沒覆蓋沒網人群。"
+    }
+  ]
+}

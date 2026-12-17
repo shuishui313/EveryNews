@@ -1,0 +1,42 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-16",
+  "date": "2026.12.17",
+  "noImageReason": "查過 Copilot 的 MCP Apps 更新記錄頁，只有文字說明與外站連結，沒有可引用的靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "COPILOT · 交互工具",
+      "headline": ["圖表表單", "直接進對話"],
+      "accentLine": 1,
+      "ghost": "MCP",
+      "num": "MCP",
+      "numLabel": "APPS · 交互式應用",
+      "sub": "連接的伺服器回傳 MCP 應用後，不用跳出會話就能操作。",
+      "rows": [
+        { "k": "能做什麼", "v": "翻延遲圖表、查儀表盤或填表單" },
+        { "k": "側欄", "v": "視圖可挪到旁邊邊聊邊看" },
+        { "k": "官方例子", "v": "Datadog 延遲曲線、Excalidraw 架構圖" }
+      ],
+      "verdict": "公開預覽，沒給結束時間。"
+    },
+    {
+      "type": "columns",
+      "kicker": "PREVIEW · 能用與不變",
+      "headline": ["這次新增", "這次沒動"],
+      "accentLine": 1,
+      "sub": "交互視圖放進 Copilot，原有工具呼叫方式保持不變。",
+      "cols2": [
+        {
+          "k": "新增",
+          "items": ["伺服器可回傳交互式應用", "對話裡看圖表與填表單", "側欄保持視圖可見"]
+        },
+        {
+          "k": "不變",
+          "items": ["無交互視圖的工具照舊跑", "不提供應用的伺服器行為不變", "能否用取決於對方伺服器"]
+        }
+      ],
+      "verdict": "這次沒給公開預覽的結束時間。"
+    }
+  ]
+}

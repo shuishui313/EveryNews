@@ -1,0 +1,34 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-16",
+  "date": "2026.12.17",
+  "noImageReason": "查過 GitHub CLI 短期令牌更新記錄頁，只有文字與程式碼片段，沒有可引用的靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "AUTH · 登錄憑證",
+      "headline": ["長期令牌", "不再是默認"],
+      "accentLine": 1,
+      "lines": [
+        "2.108 起 gh auth login 默認短期令牌",
+        "工具自動刷新，泄漏窗口變短",
+        "舊腳本拷走的令牌刷新不到"
+      ],
+      "by": "GitHub Changelog · 12-16"
+    },
+    {
+      "type": "steps",
+      "kicker": "MIGRATION · 遷移動作",
+      "headline": ["退出再登", "改這三處"],
+      "accentLine": 1,
+      "sub": "已有登錄狀態不會自動變，官方給了明確的遷移路徑。",
+      "steps": [
+        { "n": "1", "t": "退出重登", "d": "gh auth logout 後再 gh auth login，--expiring 不必帶" },
+        { "n": "2", "t": "Git 走 HTTPS", "d": "gh auth setup-git 設為憑據助手，Git 升到 2.46 以上" },
+        { "n": "3", "t": "腳本現取", "d": "用時 gh auth token，別把令牌拷走緩存" }
+      ],
+      "note": "github.com、ghe.com 與 GHES 3.23 以上支援，更早版本退回不過期令牌。",
+      "verdict": "想留長期令牌，用 --no-expiring 或關掉 expiring_credentials。"
+    }
+  ]
+}

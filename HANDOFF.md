@@ -5,12 +5,12 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-16 08:46　·　批次 2026-12-16　·　everynews-editorial V3
+最后更新　2026-12-17 08:40　·　批次 2026-12-17　·　everynews-editorial V3
 
-- 产物　公开页 `20261216.html` 有（70 KB） · 外置 WebP 配图 `cards/20261216/` 12 张（共 609 KB）
-- 快讯　① 一次輸入問上百題，Gemini Decision 2 把輸出改成概率　② 先規划好歌譜再落音，Lyria 4 改的是返工方式　③ 開源決策模型兩個模式，Nemotron 3.5 Decision 把顯存壓到六 GB　④ 描述你要的 Claude 就造出來，桌面小組件走出對話框　⑤ 不用配環境也能跑起來看，Copilot 把 computer use 搬進雲端　⑥ 前沿企業把差距拉到八倍，OpenAI 連口徑改動一起擺出來
-- 讲解　2 篇（講① 四萬三千個 agent 之後，Anthropic 給團隊規模算了一條曲線　講② 失敗的答案也能拿來搜，FLEx 不訓練就把 logit 差外推）
-- 闸门　`python3 工具/review.py 2026-12-16 --check`　已过
+- 产物　公开页 `20261217.html` 有（73 KB） · 外置 WebP 配图 `cards/20261217/` 12 张（共 653 KB）
+- 快讯　① 找到五倍漏洞先过一道审核闸，Gemini Titanium 只给获批伙伴用　② 智能体要碰真实设备先划安全线，模型硬件标准延伸到传感器　③ GitHub 把命令行登录换成短期令牌，旧脚本得改一处取法　④ 改一个镜头不必整条重做，Google Flow 把分镜旁白塞进一段对话　⑤ 一成二活动撑起近四分之三用量，谷歌把联网门槛摆到台前　⑥ 图表和表单直接进对话，GitHub 把 MCP 应用搬进 Copilot
+- 讲解　2 篇（講① 一个漏洞排多紧急，OpenAI 把模型留在了运行时　講② 科学家每周省下八小时，谷歌和 MIT 追踪了这笔时间的去处）
+- 闸门　`python3 工具/review.py 2026-12-17 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
