@@ -1,0 +1,32 @@
+{
+  "brand": "@gsspai",
+  "source": "Unitree · HF Blog · 12-17",
+  "date": "2026.12.18",
+  "noImageReason": "查過宇树 UnifoLM-WBT-Dataset V3.0 的 Hugging Face 博文，grab.sh 回 0 張候選；正文是數據規格表與欄位說明，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "ROBOTICS DATA · 機器人數據",
+      "headline": ["三百多小時", "全身操作數據"],
+      "accentLine": 1,
+      "sub": "宇树把 G1 上採的真機軌跡開源，補行走與抓取同時發生的空白。",
+      "num": "25,760",
+      "numLabel": "段軌跡 · 覆蓋 213 個任務",
+      "chips": ["八類場景", "兩百多個可交互物體", "LeRobot v3.0"],
+      "note": "官方只給採集規模與格式，未給訓出的模型分數。"
+    },
+    {
+      "type": "specs",
+      "kicker": "SENSOR SETUP · 採集規格",
+      "headline": ["四路相機", "逐幀動作參考"],
+      "accentLine": 0,
+      "sub": "每幀除了機體狀態，還帶操作者的骨架關節姿態。",
+      "cells": [
+        { "k": "相機", "t": "4 路同步", "d": "頭部雙目加左右手腕，各 480×640" },
+        { "k": "狀態", "t": "29 關節", "d": "漂浮基座位姿加雙手逐指狀態" },
+        { "k": "動作", "t": "24 關節", "d": "SMPL 骨架軸角，末端三種配置" }
+      ],
+      "verdict": "按任務建倉，可在 Hub 上流式讀取。"
+    }
+  ]
+}

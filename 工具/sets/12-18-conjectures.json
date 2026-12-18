@@ -1,0 +1,34 @@
+{
+  "brand": "@gsspai",
+  "source": "Anthropic · 12-17",
+  "date": "2026.12.18",
+  "noImageReason": "查過 Anthropic Claude Conjectures 官方頁，grab.sh 回 0 張候選；正文是目錄說明與文字舉例，示意插圖屬裝飾，沒有可引用的靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "SCIENCE · 科學發現",
+      "headline": ["數萬條猜想", "擺成開放目錄"],
+      "accentLine": 1,
+      "sub": "Anthropic 把 Claude 翻出的生物學線索公開，還拿出一億美元請人驗證。",
+      "hero": { "num": "1 億", "unit": "美元資助 · 最高額" },
+      "chips": ["數以萬計候選猜想", "挑最有希望的一批公開", "均未經實驗"],
+      "note": "猜想先由其他代理質疑、查文獻復現，最後交科學家複核。"
+    },
+    {
+      "type": "bigfact",
+      "kicker": "METHOD · 做法拆解",
+      "headline": ["一次讀六萬", "四千個字母"],
+      "accentLine": 1,
+      "sub": "genome gazing 直接從原始序列猜蛋白質結構，配套比對算法當天開源。",
+      "num": "64K",
+      "unit": "單次可讀 DNA 字母",
+      "numLabel": "配套工具 VIA-align 開源，精度追平慢工具",
+      "rows": [
+        { "k": "候選規模", "v": "數萬條", "d": "公開最有希望的一批" },
+        { "k": "資助", "v": "1 億美元", "d": "供實驗室驗證猜想" },
+        { "k": "邊界", "v": "未實驗", "d": "部分會被證偽或已知" }
+      ],
+      "note": "例子包括改用新鹼基的病毒、按八個字母讀的遺傳密碼。"
+    }
+  ]
+}

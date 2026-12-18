@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-17 08:40　·　批次 2026-12-17　·　everynews-editorial V3
+最后更新　2026-12-18 08:52　·　批次 2026-12-18　·　everynews-editorial V3
 
-- 产物　公开页 `20261217.html` 有（73 KB） · 外置 WebP 配图 `cards/20261217/` 12 张（共 653 KB）
-- 快讯　① 找到五倍漏洞先过一道审核闸，Gemini Titanium 只给获批伙伴用　② 智能体要碰真实设备先划安全线，模型硬件标准延伸到传感器　③ GitHub 把命令行登录换成短期令牌，旧脚本得改一处取法　④ 改一个镜头不必整条重做，Google Flow 把分镜旁白塞进一段对话　⑤ 一成二活动撑起近四分之三用量，谷歌把联网门槛摆到台前　⑥ 图表和表单直接进对话，GitHub 把 MCP 应用搬进 Copilot
-- 讲解　2 篇（講① 一个漏洞排多紧急，OpenAI 把模型留在了运行时　講② 科学家每周省下八小时，谷歌和 MIT 追踪了这笔时间的去处）
-- 闸门　`python3 工具/review.py 2026-12-17 --check`　已过
+- 产物　公开页 `20261218.html` 有（74 KB） · 外置 WebP 配图 `cards/20261218/` 12 张（共 608 KB）
+- 快讯　① 数万条猜想摆成开放目录，Anthropic 拿出一亿美元请人验证　② 病历影像和单细胞塞进同一空间，谷歌给医疗检索一套离线模型　③ 分词库快了五十倍，tokenizers 1.0 却还留着几处缺口　④ 一次路由判断拖慢整段对话，IBM 让小适配器接手　⑤ 机器人缺全身操作数据，宇树开源三百多小时真机轨迹　⑥ 苹果开发者不用再装测试版，Copilot 进 Xcode 正式可用
+- 讲解　2 篇（講① 一只代理跑到一半要不要换模型，NVIDIA 把它做成一道选择题　講② 四个小模型学会互相说话，就顶得上十六个）
+- 闸门　`python3 工具/review.py 2026-12-18 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-18 · 当日出稿经验
+
+1. 周五窗口一手更新充足，出满六条快讯。六条主源（Anthropic Conjectures、Google EmbeddingGemma Biomedicine、HF tokenizers v1、IBM Granite Switch、Unitree 数据集、GitHub Copilot in Xcode）grab.sh 仅医疗嵌入模型页有一张主视觉，核过是产品标题加示意影像拼贴、无数据与架构信息，判为装饰图不进 shot，其餘全数回 0 或推荐位缩略图，逐条写了 noImageReason，全批走纯卡片，出稿加 `ALLOW_CARD_ONLY=1`。讲解取自当日 NVIDIA Switchyard 微调博文与 Hugging Face SmolSwarm 自蒸馏博文。
+2. 初稿快讯④293、⑤288 超出 280，砍冗余分别压到 247 与 280；lint 报④三分句共用「适配器」，改成「三者」后归零。兩篇讲解初稿各约 1090 汉字，压到 948 与 950。check-voice 报兩篇讲解共用「读完能拿走从造数据到」十字长串，改写講②起手拆掉。四道闸门最终全绿。
+3. 渲染时 embeddinggemma 的 cover 页缺 `hero.lines` 字段致 render.mjs 抛错，补上三行后六套 12 张全部渲染成功。版式 9 种页型，首图 cover-split、cover、bigfact、mosaic、cover-min、statement 互不撞款。推送网页时一并提交 `20261218.html`、`cards/20261218/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-16 · 当日出稿经验
 

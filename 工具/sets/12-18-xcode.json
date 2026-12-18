@@ -1,0 +1,33 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-16",
+  "date": "2026.12.18",
+  "noImageReason": "查過 GitHub Copilot 進 Xcode 的 changelog 頁，grab.sh 只抓到一張頁首宣傳圖且在推薦位，沒有可引用的正文資訊圖，這條本身也缺數字，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "XCODE · IDE 整合",
+      "headline": ["不用再裝測試版", "Copilot 正式進 Xcode"],
+      "accentLine": 1,
+      "lines": [
+        "升級到 Xcode 27.3 即可",
+        "所有 Copilot 套餐都支援",
+        "设置裡 Intelligence 一項配置"
+      ],
+      "by": "GitHub Changelog · 12-16"
+    },
+    {
+      "type": "list",
+      "kicker": "SCOPE · 可用範圍",
+      "headline": ["來了什麼", "還沒給什麼"],
+      "sub": "這條更新只寫入口與能力，對照數字一個都沒給。",
+      "items": [
+        { "k": "能力", "v": "寫代碼、瀏覽代碼庫、跨文件改動" },
+        { "k": "路徑", "v": "代理式編碼整合進內置助手" },
+        { "k": "保留", "v": "獨立 Copilot for Xcode 擴充仍在" },
+        { "k": "沒給", "v": "速度、採納率與程式碼品質對照" }
+      ],
+      "verdict": "實際手感還要自己跑一段才知道。"
+    }
+  ]
+}

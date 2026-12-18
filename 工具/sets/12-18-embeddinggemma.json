@@ -1,0 +1,36 @@
+{
+  "brand": "@gsspai",
+  "source": "Google Blog · 12-17",
+  "date": "2026.12.18",
+  "noImageReason": "查過 EmbeddingGemma for Biomedicine 官方博文，grab.sh 抓回一張 1216×684 主視覺，但內容只有產品標題與示意影像拼貼，沒有基準分數或架構資料，屬裝飾圖，不進 shot 頁，走純卡片。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "HEALTH AI · 醫療檢索",
+      "headline": ["病歷影像與單細胞", "塞進同一空間"],
+      "accentLine": 0,
+      "sub": " EmbeddingGemma for Biomedicine 開源，醫院在本地做檢索與分類，資料不出防火牆。",
+      "hero": {
+        "num": "32/33",
+        "unit": "項生物醫學基準領先",
+        "lines": ["文字 2.7 億參數", "圖文 4.4 億參數", "LiteRT 端側低於 200 MB"]
+      },
+      "chips": ["768 維向量", "上下文 8192 token", "LiteRT 端側低於 200 MB"],
+      "note": "基於 Gemma 4，把醫療影像、臨床文本與單細胞表現映射進同一空間。"
+    },
+    {
+      "type": "specs",
+      "kicker": "SIZE & RAG · 分檔與檢索",
+      "headline": ["三檔參數", "配 MedGemma 用"],
+      "accentLine": 1,
+      "sub": "模組化交付，可只載入需要的編碼器，皆投進 768 維空間。",
+      "cells": [
+        { "k": "純文字", "t": "2.7 億", "d": "約 550 MB 權重" },
+        { "k": "圖文", "t": "4.4 億", "d": "約 880 MB 權重" },
+        { "k": "統一檢查點", "t": "7.4 億", "d": "另留 3 億音訊編碼器" }
+      ],
+      "note": "只用檢索前五條記錄達 95.0%，接近給全部記錄的 97.4% 上界。",
+      "verdict": "走 HAI-DEF 條款，演示頁註明只作示意。"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "brand": "@gsspai",
+  "source": "Hugging Face Blog · 12-16",
+  "date": "2026.12.18",
+  "noImageReason": "查過 tokenizers v1.0.0 發布頁，grab.sh 列出的圖表都是推薦位縮略圖、正文內 0 張；加速與一致性都是文字與表格，走純卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "TOKENIZERS V1 · 分詞庫",
+      "headline": ["編碼最高快", "五十倍"],
+      "accentLine": 1,
+      "sub": "Hugging Face 把分詞庫升到 1.0，舊版 token id 在九成九九九的編碼裡一致。",
+      "num": "50×",
+      "unit": "相對 0.23 的最高加速",
+      "numLabel": "一致性用 3611 個分詞器逐位比對",
+      "rows": [
+        { "k": "對比規模", "v": "五億多次編碼", "d": "四百多萬篇 FineWeb 文檔" },
+        { "k": "SIMD 預切分", "v": "64 字節一批", "d": "零運行時依賴" },
+        { "k": "Llama 3 記憶體", "v": "9.8 MiB", "d": "從 27.1 MiB 降下來" }
+      ],
+      "note": "詞表改完美哈希，熱路徑做到零堆分配。"
+    },
+    {
+      "type": "list",
+      "kicker": "MIGRATION · 升級缺口",
+      "headline": ["能升級了", "但還缺幾塊"],
+      "sub": "加速寫在前面，遷移要留意的洞寫在後面。",
+      "items": [
+        { "k": "訓練 API", "v": "這版尚未開放" },
+        { "k": "windowing", "v": "與 token 字節偏移都未移植" },
+        { "k": "transformers", "v": "暫時仍用 0.23" },
+        { "k": "升級指令", "v": "pip install -U tokenizers" }
+      ],
+      "verdict": "依賴訓練或偏移的專案，先別急著換。"
+    }
+  ]
+}
