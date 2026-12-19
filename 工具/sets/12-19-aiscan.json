@@ -1,0 +1,36 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-18",
+  "date": "2026.12.19",
+  "noImageReason": "查過 AI Scan 密碼學告警公告頁，grab.sh 抓回一張文章主圖是產品標題推薦位截圖，沒有告警樣例或資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "CRYPTO SCAN · 密碼掃描",
+      "headline": ["搜到算法名", "不代表它在保護連接"],
+      "accentLine": 1,
+      "sub": "GitHub 給 AI Scan 加兩類告警，替後量子遷移先把位置排出來。",
+      "cells": [
+        { "n": "弱加密", "t": "第一類", "d": "可能要換掉或改配置", "main": true },
+        { "n": "經典加密", "t": "第二類", "d": "今天不算弱，遷移時值得回頭核" },
+        { "n": "兩類", "t": "公開預覽", "d": "對已開 AI Scan 的倉庫默認開啟" }
+      ],
+      "verdict": "每條告警指到具體代碼，說明為何被標出。"
+    },
+    {
+      "type": "table",
+      "kicker": "SCOPE · 可用範圍",
+      "headline": ["誰能用", "花什麼代價"],
+      "accentLine": 0,
+      "sub": "AI Scan 的兩類密碼告警有明確的倉庫範圍與計費口徑。",
+      "head": ["項目", "範圍"],
+      "rows": [
+        { "a": "倉庫", "b": "公開倉庫與有 Code Security 的私有庫", "c": "含內部組織倉庫" },
+        { "a": "不含", "b": "Enterprise Server", "c": "GitHub.com 公開預覽" },
+        { "a": "授權", "b": "不需 Copilot 授權", "c": "但要 AI 額度與 Actions 分鐘" },
+        { "a": "邊界", "b": "是起點", "c": "既非完整清單也非合規評估" }
+      ],
+      "note": "官方把話說在前頭，別把告警當合規結論。"
+    }
+  ]
+}

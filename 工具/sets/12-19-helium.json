@@ -1,0 +1,30 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-18",
+  "date": "2026.12.19",
+  "noImageReason": "查過 Gemini Helium in Copilot 公告頁，grab.sh 抓回一張文章主圖是 Copilot 輸入框推薦位截圖，沒有數據或口徑資訊，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "MODEL AVAILABILITY · 模型上線",
+      "lines": [
+        "谷歌的 Gemini Helium",
+        "進了 Copilot，[[帳要按用量算]]"
+      ],
+      "by": "代理式編碼 · 一連串工具調用跑完多步任務"
+    },
+    {
+      "type": "specs",
+      "kicker": "BILLING & ACCESS · 計費與入口",
+      "headline": ["年訂閱不含它", "入口卻鋪得很廣"],
+      "accentLine": 1,
+      "sub": "想用得先切到用量計費，推送是分批的，暫時看不到不必急。",
+      "cells": [
+        { "k": "計費", "t": "用量帳", "d": "仍用 premium requests 的年訂閱不含此模型" },
+        { "k": "套餐", "t": "Pro 到 Ent", "d": "Pro、Pro+、Max、Business、Enterprise" },
+        { "k": "入口", "t": "逾十處", "d": "VS Code 到 Xcode、Eclipse、Copilot SDK" }
+      ],
+      "verdict": "公告只給可用範圍，延遲、採納率與基準分數一個都沒給。"
+    }
+  ]
+}

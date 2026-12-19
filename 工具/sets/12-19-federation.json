@@ -1,0 +1,35 @@
+{
+  "brand": "@gsspai",
+  "source": "GitHub Changelog · 12-18",
+  "date": "2026.12.19",
+  "noImageReason": "查過 GitHub Apps workload federation 公告頁，grab.sh 抓回兩張都是推薦位縮略圖，正文為文字與配置步驟，沒有可引用的資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "CREDENTIALS · 憑證",
+      "headline": ["拿令牌換令牌", "私鑰不必再存"],
+      "accentLine": 1,
+      "sub": "GitHub Apps 為 Actions 加入 workload federation，工作流用自己的 OIDC 令牌換短期訪問令牌。",
+      "hero": {
+        "num": "0",
+        "unit": "把長期私鑰存進機密庫",
+        "lines": ["公開預覽 · 首個發行方是 Actions", "只支持同組織的私有 App", "令牌動作需升到 3.5.0 以上"]
+      },
+      "chips": ["OIDC 令牌運行時交換", "id-token write 權限", "換完記得刪舊機密"],
+      "note": "私鑰從此不必進 Actions secrets，也不用再定期輪換。"
+    },
+    {
+      "type": "specs",
+      "kicker": "SETUP · 配置取捨",
+      "headline": ["一條策略", "只認一個工作流"],
+      "accentLine": 1,
+      "sub": "上限卡得很死，要信任更多工作流或分支，就得多建幾條策略。",
+      "cells": [
+        { "k": "策略", "t": "最多 10 條", "d": "每個 App 的上限" },
+        { "k": "範圍", "t": "一庫一文件一分支", "d": "一條策略只信任一個工作流文件" },
+        { "k": "門檻", "t": "3.5.0+", "d": "給 client-id、去掉 private-key" }
+      ],
+      "verdict": "更多發行方與更靈活的策略配置還在後續版本。"
+    }
+  ]
+}

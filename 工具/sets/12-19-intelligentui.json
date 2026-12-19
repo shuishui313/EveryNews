@@ -1,0 +1,40 @@
+{
+  "brand": "@gsspai",
+  "source": "OpenAI · 12-18",
+  "date": "2026.12.19",
+  "noImageReason": "查過 How we built Intelligent UI 官方頁，grab.sh 回 0 張候選；正文的界面示例全是交互演示與影片，沒有可引用的靜態資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "RESPONSE SYSTEM · 回答系統",
+      "headline": ["答案不再只是字", "模型自己畫界面"],
+      "accentLine": 1,
+      "sub": "Intelligent UI 讓 ChatGPT 按答案即時拼出圖表、比較表和能拖能點的控件。",
+      "num": "低個位數",
+      "unit": "% · 上線時增量 CPU 成本",
+      "numLabel": "早期壓測讓服務端 CPU 翻倍，靠 Codex 並行剖析壓回來",
+      "rows": [
+        { "k": "寫法", "v": "Markdown+JSX", "d": "用模型熟悉的語法" },
+        { "k": "三件套", "v": "編譯器+runtime+渲染器", "d": "客戶端在隔離沙箱執行" },
+        { "k": "安全", "v": "蜜罐紅隊", "d": "用 Daybreak 堵住資料外發" }
+      ],
+      "note": "HTML 仍留作複雜應用的逃生口。"
+    },
+    {
+      "type": "overlap",
+      "kicker": "ENGINEERING COST · 工程代價",
+      "headline": ["流到一半", "控件就能點"],
+      "accentLine": 1,
+      "ghost": "2×",
+      "num": "翻倍",
+      "numLabel": "早期壓測的服務端 CPU 增量",
+      "sub": "三件套進了每個請求的關鍵路徑，自動補齊標籤讓答案邊流邊能用。",
+      "rows": [
+        { "k": "優化前", "v": "CPU 翻倍以上", "d": "每種工作負載都中招" },
+        { "k": "優化後", "v": "低個位數增量", "d": "Codex 並行剖析數十處微調" },
+        { "k": "新攻擊面", "v": "沙箱+紅隊", "d": "能執行模型代碼就要防外發" }
+      ],
+      "verdict": "執行模型生成的代碼帶來新攻擊面。"
+    }
+  ]
+}
