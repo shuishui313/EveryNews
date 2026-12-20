@@ -1,0 +1,37 @@
+{
+  "brand": "@gsspai",
+  "source": "Mistral Blog · 12-17",
+  "date": "2026.12.20",
+  "noImageReason": "查過 Mistral 5 官方發布頁，正文是模型介紹、定價與跑分文字表，grab.sh 未抓到正文內資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "PRICING · 定價與規模",
+      "headline": ["小而能打", "帳算到每百萬 token"],
+      "sub": "Nano 與 Flash 兩款預覽模型，主打每一克權重換來的智能。",
+      "cells": [
+        { "n": "0.21", "l": "美元 / 百萬輸入", "d": "Flash 輸入 0.21、輸出 0.60，Nano 再砍一半" },
+        { "n": "95B", "l": "Nano 總參數", "d": "每 token 激活 7B，官方說單張 Hopper 可跑" },
+        { "n": "40.4", "l": "Flash 智能指數", "d": "Artificial Analysis v5.0.2 得分" }
+      ],
+      "note": "兩款都還是預覽，改過的 MIT 許可對大公司與託管方收費。"
+    },
+    {
+      "type": "versus",
+      "kicker": "BENCHMARK · 自家考卷",
+      "headline": ["旗艦的活", "小模型接手"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "Flash 422B", "price": "激活 24B，智能指數 40.4", "width": 82, "tone": "fill" },
+        { "label": "Nano 95B", "price": "激活 7B，單卡可跑", "width": 55 }
+      ],
+      "rows": [
+        { "k": "PR 解題率", "v": "Devstral 2 的 6% 到 Large 4 的六成，再到 Flash 的七成七" },
+        { "k": "盲測勝率", "v": "對 Kimi K3.1 六成八、對 DeepSeek-Flash-4.1 六成四" },
+        { "k": "口徑", "v": "跑分與對照多為公司自述與內部評測" }
+      ],
+      "note": "合作方為 NVIDIA 與 Nemotron Coalition，代號 NemoChonks。",
+      "verdict": "價格寫得全，但兩款都仍是預覽版。"
+    }
+  ]
+}

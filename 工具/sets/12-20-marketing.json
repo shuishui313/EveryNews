@@ -1,0 +1,34 @@
+{
+  "brand": "@gsspai",
+  "source": "OpenAI · 12-18",
+  "date": "2026.12.20",
+  "noImageReason": "查過 OpenAI 的 ChatGPT for Marketing 發布頁，正文是插件清單與客戶引述文字，grab.sh 未抓到正文內資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "BRAND CONTEXT · 品牌上下文",
+      "headline": ["品牌資料", "接進對話"],
+      "accentLine": 1,
+      "sub": "插件把散在各處的品牌指南、模板與調性，在出方案時自動取用。",
+      "cells": [
+        { "n": "Runway / Suno", "t": "視頻配樂", "d": "先拉起素材，再談文案", "main": true },
+        { "n": "Canva / Figma", "t": "視覺出圖", "d": "照品牌系統落地" },
+        { "n": "HubSpot / Salesforce", "t": "郵件發布", "d": "活動直接進 CRM" }
+      ],
+      "verdict": "Taboola 說一場活動從一兩小時壓到十分鐘以內，數字出自客戶自述。"
+    },
+    {
+      "type": "list",
+      "kicker": "PLUGINS · 外接清單",
+      "headline": ["一長串外接", "掛在同一處"],
+      "sub": "先在 Marketing Space 建好品牌身份，插件按上下文自動取對應資料。",
+      "items": [
+        { "k": "品牌底座", "v": "指南、模板、設計系統、調研與過往活動的位置" },
+        { "k": "調研", "v": "Ahrefs、SurveyMonkey、Exa、Tinyfish" },
+        { "k": "發布", "v": "ActiveCampaign、Salesforce Marketing Cloud、HubSpot、Postiz" },
+        { "k": "覆盤", "v": "Supermetrics 看哪些渠道帶回人" }
+      ],
+      "verdict": "可用性隨套餐、地區與工作區設定變化，示例為示意。"
+    }
+  ]
+}

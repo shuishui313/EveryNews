@@ -1,0 +1,37 @@
+{
+  "brand": "@gsspai",
+  "source": "Vercel · X / 官方博客 · 12-18",
+  "date": "2026.12.20",
+  "noImageReason": "查過 rauchg 的 X 帖與 Vercel 官方博客，帖文只有數字文字，博客是邊界說明，grab.sh 未抓到正文內資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "SIX WEEKS · 六週成績單",
+      "headline": ["六週", "修掉十一萬漏洞"],
+      "accentLine": 1,
+      "ghost": "11萬",
+      "num": "11萬",
+      "numLabel": "代理修掉的漏洞",
+      "sub": "rauchg 在 X 上曬出 Vercel Security Review 上線六週的數字。",
+      "rows": [
+        { "k": "嚴重或高危", "v": "兩萬七千個" },
+        { "k": "掃描範圍", "v": "只分析源碼，不做運行時與滲透測試" },
+        { "k": "口徑", "v": "公司自述，無第三方複核" }
+      ],
+      "verdict": "不是安全審計，嚴重級別為模型估計。"
+    },
+    {
+      "type": "steps",
+      "kicker": "HOW IT WORKS · 審查流程",
+      "headline": ["推上倉庫就掃", "合併仍要人點頭"],
+      "sub": "審查掛在 Vercel Agent 下，變更一進 GitHub 倉庫就開始跑。",
+      "steps": [
+        { "n": "1", "t": "推到倉庫", "d": "代碼進關聯的 GitHub 倉庫即掃變更" },
+        { "n": "2", "t": "找出問題", "d": "缺失的權限校驗、泄露的密鑰等" },
+        { "n": "3", "t": "代理提 PR", "d": "點 Fix with Vercel Agent，合併仍要人批准" }
+      ],
+      "note": "按 Vercel Agent 計價，底層推理不加價，另收每百萬 token 零點二五美元。",
+      "verdict": "嚴重級別為 AI 估計，非固定規則打分。"
+    }
+  ]
+}

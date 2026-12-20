@@ -1,0 +1,38 @@
+{
+  "brand": "@gsspai",
+  "source": "Anthropic GitHub · 12-17",
+  "date": "2026.12.20",
+  "noImageReason": "查過 Anthropic 的 Rattle GitHub 倉庫，頁面只有原始碼、README 與 Lean 證明檔，grab.sh 抓回零張候選，沒有驗證流程圖或截圖可用，走純卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "FORMAL VERIFICATION · 形式驗證",
+      "headline": ["驗證做到", "機器碼字節"],
+      "accentLine": 1,
+      "sub": "Anthropic 放出類 Rust 的 Rattle，把契約一路證明到處理器真正執行的字節。",
+      "num": "23萬+",
+      "unit": "條定理",
+      "numLabel": "AnTT 移植並檢查 Lean Mathlib",
+      "rows": [
+        { "k": "debug 構建", "v": "比 Rust 快十倍" },
+        { "k": "增量到二進制", "v": "低於一百毫秒" },
+        { "k": "zlib 解壓", "v": "約 libdeflate 一點五倍" }
+      ],
+      "note": "研究預覽，不維護、不接受貢獻、未做安全審計，只支援 x86-64 Linux。"
+    },
+    {
+      "type": "table",
+      "kicker": "THREE PIECES · 三件工具",
+      "headline": ["語言、證明、模型", "湊成一條鏈"],
+      "sub": "三組件各有分工，信任邊界就落在接縫上。",
+      "head": ["項目", "角色", "備註"],
+      "rows": [
+        { "a": "rattle", "b": "語言與編譯器", "c": "契約變成證明義務" },
+        { "a": "AnTT", "b": "依賴類型論與證明助手", "c": "移植並檢查過 Mathlib" },
+        { "a": "x86-model", "b": "Lean 寫的處理器模型", "c": "與真實硬件匹配是測試非證明" },
+        { "a": "前端", "b": "源碼到 MIR", "c": "信任鏈，不覆蓋側信道與資源耗盡", "hot": true }
+      ],
+      "note": "廣義黎曼猜想證明轉成一點四 GB 證明項並過檢查，尚未同行評審。"
+    }
+  ]
+}

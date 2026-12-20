@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-19 08:32　·　批次 2026-12-19　·　everynews-editorial V3
+最后更新　2026-12-20 08:43　·　批次 2026-12-20　·　everynews-editorial V3
 
-- 产物　公开页 `20261219.html` 有（74 KB） · 外置 WebP 配图 `cards/20261219/` 12 张（共 638 KB）
-- 快讯　① 語音模型學會邊聽邊說邊看，OpenAI 把全雙工搬到視頻　② 工作流拿令牌換令牌，GitHub 讓 Actions 不必再存 App 私鑰　③ 提示詞換種語言，阿拉伯語轉寫詞錯率降了十一個點　④ 谷歌 Gemini Helium 進了 Copilot，帳要按用量算　⑤ ChatGPT 的答案開始自己畫界面，OpenAI 講了這套系統怎麼搭　⑥ 搜到算法名不等於知道它在保護連接，GitHub 給 AI Scan 加兩類密碼告警
-- 讲解　2 篇（講① 代理替你做了研究決策，你還看得懂嗎，OpenAI 拿自己人量了一次　講② 一個小適配器管住三檔思考，Qwen4 這份配方把 token 砍了兩成）
-- 闸门　`python3 工具/review.py 2026-12-19 --check`　已过
+- 产物　公开页 `20261220.html` 有（63 KB） · 外置 WebP 配图 `cards/20261220/` 8 张（共 437 KB）
+- 快讯　① 給 AI 寫的代碼配上證明，Anthropic 把驗證做到機器碼　② 小模型也能打旗艦，Mistral 5 把賬算到每百萬 token　③ 營銷同學明天多一整套外接，OpenAI 把品牌資料接進 ChatGPT　④ 六週修掉十一萬個漏洞，Vercel 曬出安全審查成績單
+- 讲解　2 篇（講① 同一批軌跡，換個外殼分數就漲，Hugging Face 拆了這套 harness　講② 一張七萬行的表怎麼塞進語言模型，NVIDIA 換了條路）
+- 闸门　`python3 工具/review.py 2026-12-20 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-20 · 当日出稿经验
+
+1. 周日窗口偏薄，出四条快讯不硬凑六条，两条讲解取自近三日未进上期的一手博文。四条主源（Anthropic Rattle GitHub、Mistral 5 官方博客、OpenAI ChatGPT for Marketing、Vercel rauchg 的 X 帖加官方博客）与两篇讲解（Hugging Face Oppi、NVIDIA Kumo-Labs TLP）grab.sh 全数回 0 张正文内资讯图，逐条写了 noImageReason，全批纯卡片，出稿加 `ALLOW_CARD_ONLY=1`。Gemini Helium 撞上期 Copilot 入口、Anthropic safeguards 涉政策、NVIDIA Switchyard 已进 12-18 讲解，均按去重与选稿范围剔除。
+2. 初稿快讯③284 字越界，砍「和一堆工具」「工作區的」等冗词压到 277；快讯①②都以「十七」起手，②改「拉上 NVIDIA」避开撞车；講②效果段「表格模型」在四个分句重复触发三项同构，改 TFM、LLM 与「領先前者／後者」后归零。全文原本简繁混杂，装 opencc 转繁体后统一為、裡、著三处异体字，再拆三处含四个「的」的长定语，节奏提醒只剩快讯句长变异系数 0.28 这一条非阻断建议。四道闸门全绿。
+3. 渲染八张卡用八种页型，首图 bigfact、kpi、mosaic、overlap 互不撞款。公開頁 `20261220.html`（Issue No.041，63 KB）与 `cards/20261220/` 八张 WebP（437 KB）一并提交，台账写入四条，主页与刊物架刷新。推送网页时一并提交 `20261220.html`、`cards/20261220/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-18 · 当日出稿经验
 
