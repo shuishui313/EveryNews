@@ -1,0 +1,38 @@
+{
+  "brand": "@gsspai",
+  "source": "Bun Blog · 12-18",
+  "date": "2026.12.21",
+  "noImageReason": "查過 Bun 1.5 官方發布頁，正文是基準表與交互示例，grab.sh 抓回零張候選，沒有可靜態引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "AOT COMPILER · 提前編譯",
+      "headline": ["命令行工具省下的", "是啟動與駐留"],
+      "sub": "Claude Code 在 v2.1.339 從 JIT 切到 bun compile，對照上一版最忙的那天。",
+      "cells": [
+        { "n": "40%", "l": "內存降幅", "d": "Linux 254 MiB、Windows 239 MiB、macOS 135 MiB" },
+        { "n": "40%", "l": "單核 CPU 降幅", "d": "兩次 API 呼叫之間的平均值" },
+        { "n": "20%", "l": "啟動提速", "d": "可執行文件同時小兩成二" }
+      ],
+      "note": "樣本只收不足十九小時的交互會話，數字由 Bun 自己發布。"
+    },
+    {
+      "type": "versus",
+      "kicker": "WARM-UP COST · 預熱代價",
+      "headline": ["首響快三倍半", "長跑反而慢"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "AOT 22 ms", "price": "Express 首個響應", "width": 28, "tone": "fill" },
+        { "label": "JIT 78 ms", "price": "同一框架即時編譯", "width": 78 }
+      ],
+      "rows": [
+        { "k": "內存", "v": "AOT 53 MiB，JIT 88 MiB，Node.js 26 為 98 MiB" },
+        { "k": "預熱後", "v": "Express 慢一一%，Fastify 慢兩成" },
+        { "k": "裁剪", "v": "--trim 把 hello world 從 69.5 MB 降到 19.4 MB" },
+        { "k": "限制", "v": "eval 與無類型代碼在預熱後的 JIT 上可能更快" }
+      ],
+      "note": "Linux x64 基準，Bun 自家數據，沒有第三方複現。",
+      "verdict": "頻繁啟動的短進程受益最大，長駐服務要自己量。"
+    }
+  ]
+}

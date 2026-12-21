@@ -1,0 +1,32 @@
+{
+  "brand": "@gsspai",
+  "source": "Vercel Knowledge Base · 12-20",
+  "date": "2026.12.21",
+  "noImageReason": "查過 Vercel 的 CVE-2026-143945 公告頁，正文是全文字說明與操作清單，grab.sh 抓回零張候選，走純卡片。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "SECURITY BULLETIN · 安全公告",
+      "headline": ["托管那一段已補", "自建那一段還在手上"],
+      "sub": "Node.js 26.15.1 修掉 JSON.parse 的關鍵漏洞，攻擊者送畸形 JSON 可崩潰進程。",
+      "rows": [
+        { "k": "托管 Functions", "v": "全區域已升 26.15.1", "d": "不必重新部署", "on": true },
+        { "k": "自管 Node 26", "v": "升級並重啟每個進程", "d": "含外部後端、CI 與本機" },
+        { "k": "舊 Sandbox", "v": "從新鏡像重建", "d": "快照也要重存" },
+        { "k": "構建環境", "v": "仍在準備中", "d": "官方未給完成時間" }
+      ],
+      "note": "22.x、24.x 與 Bun 不受影響；Node.js 27 alpha 也有對應的新版本。"
+    },
+    {
+      "type": "list",
+      "kicker": "REQUIRED ACTION · 殘留動作",
+      "headline": ["三件事仍要自己做"],
+      "items": [
+        { "k": "容器鏡像", "v": "用已修補的 Node.js 基底重建，再部署一次" },
+        { "k": "舊會話", "v": "所有 Node.js 進程都要重啟，不只是新啟動的" },
+        { "k": "暴露面", "v": "只要解析攻擊者控制的 JSON 就受影響，含框架代解析請求體" }
+      ],
+      "verdict": "托管平台自動升級，不等於自己的運行時也補上了。"
+    }
+  ]
+}
