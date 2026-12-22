@@ -1,0 +1,36 @@
+{
+  "brand": "@gsspai",
+  "source": "arXiv 2612.31275 · 12-21",
+  "date": "2026.12.22",
+  "noImageReason": "查過 arXiv 2612.31275 摘要頁，正文是文字摘要與論文連結，grab.sh 抓回零張候選，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "SPECULATIVE DECODING · 推測解碼",
+      "headline": ["一維求根", "攤分概率配額"],
+      "lines": [
+        "多候選草稿逐個判定",
+        "QuotaAccept 把概率當配額",
+        "多收 [[6.2% 至 13.8%]]"
+      ],
+      "by": "arXiv 2612.31275 · 12-17 提交，12-21 入新單"
+    },
+    {
+      "type": "diagram",
+      "kicker": "VERIFIER · 順序驗證",
+      "headline": ["留出後續份額", "保住目標分佈"],
+      "sub": "順序驗證器必須逐個檢查候選，還要讓最終分佈與目標模型逐位一致。",
+      "nodes": [
+        { "box": "目標概率", "lab": "當成總配額", "tone": "fill" },
+        { "box": "一維求根", "lab": "算預留份額", "tone": "dim" },
+        { "box": "順序檢查", "lab": "逐個驗收", "tone": "fill" }
+      ],
+      "arrows": [
+        { "label": "只解一維" },
+        { "label": "保分佈", "dash": true }
+      ],
+      "note": "論文證明在嚴格保持目標分佈的順序驗證器裡接受概率最高，程式碼已開源。",
+      "verdict": "未給端到端延遲或線上吞吐，收益取決於是否已跑多候選草稿。"
+    }
+  ]
+}

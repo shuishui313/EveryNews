@@ -1,0 +1,41 @@
+{
+  "brand": "@gsspai",
+  "source": "OpenAI Daybreak · 12-21",
+  "date": "2026.12.22",
+  "noImageReason": "查過 GPT-6.2 Cyber 官方頁，正文是基準對照、案例敘述與合作引言，grab.sh 抓回零張候選，沒有可靜態引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "CYBER MODEL · 攻防模型",
+      "headline": ["遠端目標滿分", "通用模型為零"],
+      "accentLine": 0,
+      "sub": "GPT-6.2 Cyber 二十一日進 Daybreak 紅隊，經 Amazon Bedrock 向部分客戶開放。",
+      "num": "82.7%",
+      "unit": "ACE",
+      "numLabel": "ExploitBench Plus · Chrome 渲染器任意代碼執行",
+      "rows": [
+        { "k": "Gemini Titanium", "v": "63.5%", "d": "同一 ExploitBench Plus 題集" },
+        { "k": "RemoteExploitBench", "v": "100%", "d": "GPT-6.3 Astra 同檔為 0%" },
+        { "k": "Binary ExploitBench", "v": ">90%", "d": "可分析並直接修補二進位檔" }
+      ],
+      "note": "分數與案例均由 OpenAI 自測自述，未見第三方複現。"
+    },
+    {
+      "type": "versus",
+      "kicker": "DISCLOSURE LINE · 披露邊界",
+      "headline": ["漏洞細節脫敏", "補丁還在協調"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "模型可做的", "price": "找漏洞鏈、補韌體、自建仿真器", "width": 86, "tone": "fill" },
+        { "label": "對外可查的", "price": "已脫敏案例，等廠商協調披露", "width": 38 }
+      ],
+      "rows": [
+        { "k": "准入", "v": "Daybreak 需申請，紅隊客戶先拿 GPT-6.2 Cyber" },
+        { "k": "案例", "v": "路由器韌體、企業防火牆、訪客 Wi-Fi 提權" },
+        { "k": "防護", "v": "收緊帳號安全與濫用監控，擋高風險活動" }
+      ],
+      "note": "OpenAI 稱 Greg Brockman 用它直接修補了路由器韌體；補丁正走協調披露流程。",
+      "verdict": "能拿到的是受控紅隊權限，拿不到的是完整漏洞與補丁時間表。"
+    }
+  ]
+}

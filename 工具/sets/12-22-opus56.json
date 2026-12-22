@@ -1,0 +1,38 @@
+{
+  "brand": "@gsspai",
+  "source": "Anthropic News · 12-21",
+  "date": "2026.12.22",
+  "noImageReason": "查過 Anthropic 的 Opus 5.6 與 Sonnet 5.6 發布頁，正文是基準表與文字說明，grab.sh 抓回零張候選，沒有可靜態引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "MODEL RELEASE · 模型換代",
+      "headline": ["同價換代", "思考卻關不掉"],
+      "sub": "Opus 5.6 與 Sonnet 5.6 定價與上代持平，Sonnet 5.6 成了免費方案默認模型。",
+      "num": "4 / 20",
+      "numLabel": "Opus 5.6 美元 / 百萬輸入與輸出",
+      "chips": [
+        "兩款思考默認常開",
+        "關掉思考的請求會報錯",
+        "四類高風險請求導向舊模型"
+      ],
+      "note": "12 月 21 日上線，AWS、Google Cloud 與 Microsoft Foundry 同步可用。"
+    },
+    {
+      "type": "table",
+      "kicker": "BENCHMARK & GUARDRAIL · 跑分與安全欄",
+      "headline": ["編碼分數往上走", "安全欄先收緊"],
+      "accentLine": 1,
+      "sub": "Opus 5.6 對照 Opus 5.5，均取各自最高努力檔。",
+      "head": ["項目", "Opus 5.6", "口徑"],
+      "rows": [
+        { "a": "FrontierCode 2.0 Main", "b": "57.6%", "c": "上代 47.3%" },
+        { "a": "AutomationBench 1.5", "b": "63.0%", "c": "上代 27.0%" },
+        { "a": "BenchCAD 2.1", "b": "91.4%", "c": "上代 65.3%" },
+        { "a": "安全重定向", "b": "四類", "c": "生物、網安、預訓練、密碼學", "hot": true }
+      ],
+      "note": "Opus 5.6 為加固保護推遲一般發布，官方承認初期偏嚴、可能誤傷正當工作。",
+      "verdict": "升級前先改關思考的請求，並為被重定向的任務留一條退路。"
+    }
+  ]
+}

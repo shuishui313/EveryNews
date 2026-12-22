@@ -1,0 +1,35 @@
+{
+  "brand": "@gsspai",
+  "source": "OpenAI Voyager · 12-21",
+  "date": "2026.12.22",
+  "noImageReason": "查過 OpenAI Voyager 發布頁，正文是合作引言、影片與圖表區塊，grab.sh 抓回零張候選，沒有可靜態引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "FRONTIER ACCESS · 前沿准入",
+      "headline": ["先給少數夥伴", "再談通用開放"],
+      "accentLine": 0,
+      "sub": "OpenAI 把尚未通用的 GPT-Ada 放進 Voyager 計畫，AMD、Shopify 與 Epic 在名單上。",
+      "hero": { "num": "5.0×", "unit": "RISC-V 核心估算吞吐" },
+      "chips": [
+        "64 位亂序核心九成設計達標",
+        "GDPx 芯片設計 37.1 對 15.6",
+        "單名工程師兩天寫出 JS 引擎"
+      ],
+      "note": "吞吐為仿真乘估計最高時鐘所得，GPT-Ada 未公布定價與一般可用日期。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "COMPUTE LEDGER · 算力賬",
+      "headline": ["內核重寫", "硬體帳壓到兩成八"],
+      "sub": "Codex 代理團隊重寫 Kimi K3.1-Pro 內核，OpenAI 與 SemiAnalysis 給出估算。",
+      "cells": [
+        { "n": "100M", "l": "美元硬體帳", "d": "原採購成本，同一流量口径" },
+        { "n": "28M", "l": "美元估算", "d": "視目標生成速度而定" },
+        { "n": "37.1", "l": "GDPx 芯片設計", "d": "Claude Fable 5.2 為 15.6" }
+      ],
+      "note": "GPU 型號為 GB300 NVL72 與 MI355X，數字出自受控測試與合作方口徑。",
+      "verdict": "省下的是硬體採購估算，換來的是仍須排隊申請的早期權限。"
+    }
+  ]
+}

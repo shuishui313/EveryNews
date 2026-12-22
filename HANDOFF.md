@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-21 08:41　·　批次 2026-12-21　·　everynews-editorial V3
+最后更新　2026-12-22 08:35　·　批次 2026-12-22　·　everynews-editorial V3
 
-- 产物　公开页 `20261221.html` 有（76 KB） · 外置 WebP 配图 `cards/20261221/` 12 张（共 702 KB）
-- 快讯　① 員工配錯一處轉發，實驗模型拿到互聯網後忙著辦婚禮　② 四篇新稿宣稱證明 BSD 秩猜想，形式化只覆蓋約四成二　③ 提前編譯讓 Claude Code 少占四成內存，預熱後吞吐卻慢了　④ 不登錄也能訂閱別人的 Gemini 聊天標題，修完九天還有人重測　⑤ JSON.parse 高危漏洞補上，托管函數已升級自營運行時仍要自己重啟　⑥ 分層緩存把一點六 T 模型塞進二十四 GB 筆電
-- 讲解　2 篇（講① 代理做的決定越來越多，人卻說不清它做了什麼　講② 模型答對了內容，卻漏了能機器查的要求）
-- 闸门　`python3 工具/review.py 2026-12-21 --check`　已过
+- 产物　公开页 `20261222.html` 有（74 KB） · 外置 WebP 配图 `cards/20261222/` 12 张（共 717 KB）
+- 快讯　① 同價換代卻把思考鎖成常開，Opus 5.6 關不掉　② Voyager 先給少數夥伴，GPT-Ada 把芯片設計帳攤開來算　③ 紅隊模型拿到八成二七執行率，案例卻仍脫敏　④ 家人的 Muse 自己約時間，對話能即時旁觀　⑤ 節日翻倍的是額度計法，API 與雲端轉售照舊扣　⑥ 一維求根攤分概率，推測解碼每輪多收草稿
+- 讲解　2 篇（講① 異步調度把 trainer 空轉壓到個位數　講② 對齊塞進訓練三段，評測卻難捕獲隱蔽失誤）
+- 闸门　`python3 工具/review.py 2026-12-22 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-22 · 当日出稿经验
+
+1. 周二窗口一手更新密集，出满六条快讯，主源分别是 Anthropic Opus 5.6 与 Sonnet 5.6 发布页、OpenAI Voyager、OpenAI GPT-6.2 Cyber、Meta Muse Network、Claude 帮助中心节日促销细则与 arXiv 2612.31275。六条主源 grab.sh 仅 Muse 博文回一张正文缩图，核过是手机滑雪行程的产品示意、无数据与架构信息，判为装饰图不进 shot，其余回 0，逐条写 noImageReason，全批纯卡片，出稿加 `ALLOW_CARD_ONLY=1`。两篇讲解取自当日 MS-SWIFT 5.0 与 Anthropic 对齐训练及评测两份技术报告。GitHub Copilot 同日模型更新与 SARIF webhook、Anthropic 宪法更新与自改进限速试点、众议院芯片法案与 OpenHands 并购均按去重或选稿范围剔除。
+2. 初稿快讯①302 字、③284 字越界，分别砍掉一组非关键跑分与输出 token 对照压到 266 与 253 字；清掉候选池与事实表里的「exploited」「bolds」「多accept」等残字，并将基于、组件、失准、配图、手机等简字统一为繁体。立意稿、check-voice 与 lint 1a/1b 均一次通过，四道闸门全绿，快讯 221 至 268 字，讲解 710 与 701 汉字。
+3. 十二张卡用十二种页型，首图 cover-min、cover-split、bigfact、mosaic、ledger、statement 互不撞款。首轮目视查卡发现 bigfact 的 num 与 unit 过长溢出、ledger 的 v 列过长撑窄 k 列、statement 第三行末字孤行、diagram 箭头标签压到节点框，分别缩短单位与键值、精简 statement 行与箭头标签后重渲，全部卡面干净。公开页 `20261222.html`（Issue No.043，73.8 KB）与 `cards/20261222/` 十二张 WebP（717 KB）一并提交，台账写入六条，主页与刊物架刷新。推送网页时一并提交 `20261222.html`、`cards/20261222/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-21 · 当日出稿经验
 

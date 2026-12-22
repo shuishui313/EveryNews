@@ -1,0 +1,49 @@
+{
+  "brand": "@gsspai",
+  "source": "Claude Help Center · 12-21",
+  "date": "2026.12.22",
+  "noImageReason": "查過 Claude 幫助中心節日促銷頁，正文是資格與條款文字，grab.sh 抓回零張候選，沒有可靜態引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "USAGE PROMO · 額度計法",
+      "headline": ["翻倍的是額度", "覆蓋範圍有邊界"],
+      "accentLine": 1,
+      "sub": "12 月 21 日上午 11 時至次年 1 月 3 日下午 4 時（PT），用量折半計入限額。",
+      "rows": [
+        { "k": "五小時", "v": "減半", "d": "每週限額同計，原有進度條不清零" },
+        { "k": "手動重置", "v": "一次", "d": "須在 12 月 24 日深夜前用掉" },
+        { "k": "來賓證", "v": "1 / 2", "d": "Max 一張、Ultra 兩張，限網頁付款" }
+      ],
+      "note": "12 月 21 日上午 10 時前建立的帳號或組織才合乎資格，來賓證排除歐英等地。"
+    },
+    {
+      "type": "columns",
+      "kicker": "SCOPE · 適用與不適用",
+      "headline": ["哪些渠道算", "哪些照舊扣"],
+      "sub": "促銷只改 Claude 自家套餐的限額消耗速度，不改 API 與雲端轉售計費。",
+      "cols2": [
+        {
+          "k": "折半計入",
+          "items": [
+            "Pro、Max、Ultra、Team 與按席位企業版",
+            "Claude 網頁、桌面、手機與 Claude Code",
+            "Max、Ultra 與高級席位上的 Fable 用量",
+            "App Store 與 Google Play 訂戶"
+          ]
+        },
+        {
+          "k": "不在範圍",
+          "items": [
+            "API、用量額度與其他額度",
+            "Amazon Bedrock、Google Cloud 與 Microsoft Foundry",
+            "Free 方案、按用量企業版與 HIPAA 組織",
+            "政府及公立學校企業方案"
+          ]
+        }
+      ],
+      "note": "開了用量額度者可能不自動提供重置，仍可在設定裡手動使用。",
+      "verdict": "把代理流量轉到雲端轉售入口，節日翻倍就沾不上邊。"
+    }
+  ]
+}
