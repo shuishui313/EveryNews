@@ -1,0 +1,38 @@
+{
+  "brand": "@gsspai",
+  "source": "arXiv 2612.33656 · 12-20",
+  "date": "2026.12.23",
+  "noImageReason": "查過 arXiv 2612.33656 摘要頁，僅有文字與論文連結，grab.sh 抓回零張候選，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "BENCHMARK AUDIT · 基準稽核",
+      "headline": ["可用實作", "被標成負例"],
+      "accentLine": 1,
+      "ghost": "92.6",
+      "num": "92.6%",
+      "numLabel": "最高漏標比例，六個程式檢索基準抽樣",
+      "sub": "11,861 組配對裡，GPT-5.4 判為相關卻不在原正例標註中。",
+      "rows": [
+        { "k": "比例區間", "v": "58.9% 至 92.6%" },
+        { "k": "後果", "v": "跨模型排名隨標註口徑浮動" },
+        { "k": "修法", "v": "單一裁判按固定提示詞重標前十條" }
+      ],
+      "verdict": "裁判本身也是模型，換標準分數仍會挪動。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "UNIFIED PROTOCOL · 統一協定",
+      "headline": ["重標之後", "小模型反超"],
+      "accentLine": 1,
+      "sub": "MegaCode 由較小 LLM 監督的重排器清出。",
+      "cells": [
+        { "n": "1.93 億", "l": "MegaCode 正例", "d": "約為既有策展語料一個數量級" },
+        { "n": "0.5B", "l": "微調嵌入模型", "d": "平均 MRR@10 高過受測最大 8B 開源模型" },
+        { "n": "+4.6", "l": "7B 版領先", "d": "比最強基線多 4.6 分" }
+      ],
+      "note": "入選 NeurIPS 2026 Evaluations and Datasets Track。",
+      "verdict": "比較排名之前，先核對正例標註口徑。"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "brand": "@gsspai",
+  "source": "arXiv 2612.34628 · 12-21",
+  "date": "2026.12.23",
+  "noImageReason": "查過 arXiv 2612.34628 摘要頁，僅有文字與論文連結，grab.sh 抓回零張候選，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "SELF-MANAGING TEAMS · 自管理團隊",
+      "headline": ["編排權下放", "全體自己換隊形"],
+      "accentLine": 1,
+      "sub": "SMAT 讓每個代理平等決定進出與共享脈絡。",
+      "hero": { "num": "8.9", "unit": "分" },
+      "chips": ["ProgramBench 勝 32 代理固定隊伍", "成本低 43%", "三個代理基準總體領先"]
+    },
+    {
+      "type": "diagram",
+      "kicker": "COLLECTIVE ORGANIZING · 集體編排",
+      "headline": ["從加入到退出", "沒有單一指揮官"],
+      "accentLine": 1,
+      "sub": "每個成員都能改寫隊形與共享脈絡。",
+      "nodes": [
+        { "box": "全體成員", "lab": "平等持有編排權" },
+        { "box": "自選進出", "lab": "加入、暫停、退出", "tone": "dim" },
+        { "box": "共享脈絡", "lab": "整理全隊可見資訊", "tone": "fill" }
+      ],
+      "arrows": [{ "label": "隨進度重組" }, { "label": "改寫脈絡" }],
+      "verdict": "三小時造出 SMT 求解器，最多 147 個活躍代理，壓過五個賽道冠軍。"
+    }
+  ]
+}

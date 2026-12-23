@@ -1,0 +1,41 @@
+{
+  "brand": "@gsspai",
+  "source": "Vals AI Research · 12-21",
+  "date": "2026.12.23",
+  "noImageReason": "查過 Vals AI 的 A Language Model Built by Hand 報告頁，全文為文字與分數清單，grab.sh 抓回零張候選，沒有可靜態引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "HAND-BUILT WEIGHTS · 手工權重",
+      "headline": ["兩百個代理", "不跑梯度造模型"],
+      "accentLine": 1,
+      "num": "1.54",
+      "unit": " b/B",
+      "numLabel": "enwik8 最後 5 MB，低於 PPMd 的 1.85",
+      "rows": [
+        { "k": "耗時", "v": "73 小時，153,363 則留言" },
+        { "k": "結構", "v": "1,024 層、463 通道，96.4% 權重為零" },
+        { "k": "禁令", "v": "不跑梯度、不數詞頻、不複製權重" }
+      ],
+      "note": "成品 Loch Ericht，固定字節級解碼器 Transformer，含零共 1 億參數。"
+    },
+    {
+      "type": "columns",
+      "kicker": "PROBE RESULTS · 加測結果",
+      "headline": ["專精算術與維基", "語言能力仍偏窄"],
+      "accentLine": 1,
+      "sub": "作者事後另出新題與對照文本，避開公開題污染。",
+      "cols2": [
+        {
+          "k": "做得好",
+          "items": ["120 位數內加法 100/100", "300 道邏輯題全對", "新出 40 道應用題對 32 道"]
+        },
+        {
+          "k": "做不好",
+          "items": ["GSM8K 28.4%、HumanEval 約 39%", "隨機字節需 25 bits/byte", "換德文或程式碼明顯變差"]
+        }
+      ],
+      "note": "Jaff 明說這套做法做不了聊天模型。"
+    }
+  ]
+}

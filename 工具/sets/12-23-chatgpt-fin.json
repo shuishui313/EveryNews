@@ -1,0 +1,37 @@
+{
+  "brand": "@gsspai",
+  "source": "OpenAI News · 12-22",
+  "date": "2026.12.23",
+  "noImageReason": "查過 OpenAI 的 ChatGPT for Financial Services 更新頁，正文圖表為前端動態載入，grab.sh 抓回零張候選，沒有可靜態引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "FINANCIAL REASONING · 金融推理",
+      "headline": ["五十六道投行題", "多拿四點一個百分點"],
+      "accentLine": 1,
+      "sub": "GPT-6.3 Astra 對照 Claude Fable 5.2，OpenAI 自測口徑。",
+      "cells": [
+        { "n": "50.9%", "t": "GPT-6.3 Astra", "d": "平均得分，單題成本約低七成", "main": true },
+        { "n": "46.8%", "t": "Claude Fable 5.2", "d": "同一批內部投行題" },
+        { "n": "五檔", "t": "外部基準", "d": "兩項外部基準均高於舊索引" }
+      ],
+      "verdict": "外部基準只給全檔提升，未列絕對分數。"
+    },
+    {
+      "type": "table",
+      "kicker": "WORKFLOW ADD-ONS · 工作流外接",
+      "headline": ["補資料與工具", "口徑仍要自己核"],
+      "accentLine": 1,
+      "sub": "更新即日面向金融機構開放，須經業務申請。",
+      "head": ["新增", "內容", "用處"],
+      "rows": [
+        { "a": "Company Screeners", "b": "營收增速與營業利益率", "c": "篩公司並附出處" },
+        { "a": "LSEG I/B/E/S", "b": "一致預期", "c": "對帳財報與市場預期" },
+        { "a": "Grata", "b": "私司資料", "c": "比對潛在收購標的" },
+        { "a": "電話稿跳轉", "b": "逐字稿對錄音", "c": "覆核管理層原話", "hot": true }
+      ],
+      "note": "Datasite 連線經 MCP 保留原有權限，預設不用企業資料訓練。",
+      "verdict": "分數與成本比出自 OpenAI 內部評測。"
+    }
+  ]
+}

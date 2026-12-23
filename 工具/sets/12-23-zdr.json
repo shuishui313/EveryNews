@@ -1,0 +1,37 @@
+{
+  "brand": "@gsspai",
+  "source": "OpenRouter Blog · 12-21",
+  "date": "2026.12.23",
+  "noImageReason": "查過 OpenRouter 的 Verified ZDR 博文，grab.sh 抓回一張 1344×768 正文盾牌對勾插畫，核過是無數據與架構資訊的裝飾 banner，不進 shot，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "VERIFIED ZDR · 可核留存",
+      "headline": ["從承諾", "升到每季稽核"],
+      "accentLine": 1,
+      "sub": "開關一開，請求只送到通過獨立稽核的供應商。",
+      "num": "127",
+      "numLabel": "首日覆蓋模型數",
+      "chips": [
+        "Modal 首家經季度稽核通過",
+        "Vertex、Bedrock、OpenAI 憑 Stripe 評估",
+        "完整稽核報告同步送給 OpenRouter"
+      ],
+      "note": "另跑持續金絲雀與指紋測試，核的是路由流量留存路徑。"
+    },
+    {
+      "type": "list",
+      "kicker": "RETENTION TIERS · 留存分級",
+      "headline": ["四級開關", "自行決定放寬"],
+      "accentLine": 1,
+      "sub": "Verified ZDR 與 Safety Retention 是兩項獨立設定。",
+      "items": [
+        { "k": "Provisional", "v": "新或未驗證，預設不送" },
+        { "k": "Safety Retention", "v": "可為防濫用保留，須用戶放行" },
+        { "k": "Standard ZDR", "v": "自述加持續金絲雀測試" },
+        { "k": "Verified ZDR", "v": "再加每季獨立稽核" }
+      ],
+      "verdict": "管理員可在設定裡鎖定只走 Verified 端點。"
+    }
+  ]
+}

@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-22 08:35　·　批次 2026-12-22　·　everynews-editorial V3
+最后更新　2026-12-23 08:34　·　批次 2026-12-23　·　everynews-editorial V3
 
-- 产物　公开页 `20261222.html` 有（74 KB） · 外置 WebP 配图 `cards/20261222/` 12 张（共 717 KB）
-- 快讯　① 同價換代卻把思考鎖成常開，Opus 5.6 關不掉　② Voyager 先給少數夥伴，GPT-Ada 把芯片設計帳攤開來算　③ 紅隊模型拿到八成二七執行率，案例卻仍脫敏　④ 家人的 Muse 自己約時間，對話能即時旁觀　⑤ 節日翻倍的是額度計法，API 與雲端轉售照舊扣　⑥ 一維求根攤分概率，推測解碼每輪多收草稿
-- 讲解　2 篇（講① 異步調度把 trainer 空轉壓到個位數　講② 對齊塞進訓練三段，評測卻難捕獲隱蔽失誤）
-- 闸门　`python3 工具/review.py 2026-12-22 --check`　已过
+- 产物　公开页 `20261223.html` 有（77 KB） · 外置 WebP 配图 `cards/20261223/` 12 张（共 625 KB）
+- 快讯　① 外部稽查把監控漏報擺上檯面，METR 給 Anthropic 內部代理打分　② 金融工作流多了一整套資料與工具，OpenAI 曬出內部投行對照　③ 兩百個代理手工寫出一億參數模型，七十三小時不跑一次梯度　④ 編排權交給全體成員，SMAT 省四成三成本多拿近九分　⑤ 程式檢索基準把正解標成負例，抽查發現最多九成二漏標　⑥ 零資料留存從承諾升到稽核，OpenRouter 首日覆蓋一百二十七模型
+- 讲解　2 篇（講① 安全案例變成研究閘，Control Room 怎樣按下暫停　講② 開放權重連後訓練棧與代理外殼一起交出來）
+- 闸门　`python3 工具/review.py 2026-12-23 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-23 · 当日出稿经验
+
+1. 周三窗口一手更新集中在研究安全、金融产品与代理系统，出满六条快讯，主源分别是 METR 对 Anthropic 代理监控的嵌入评估、OpenAI ChatGPT for Financial Services、Vals AI 手工模型报告、arXiv 2612.34628 的 SMAT、arXiv 2612.33656 的 Hidden Positives 与 OpenRouter Verified ZDR。八条主源 grab.sh 仅 OpenRouter 博文回一张 1344×768 盾牌插画，核过是无数据与架构信息的装饰 banner，不进 shot；其余回 0，逐条写 noImageReason，全批纯卡片，出稿加 `ALLOW_CARD_ONLY=1`。两篇讲解取自 OpenAI 安全案例实操更新与 Prime Intellect 的 INTELLECT-4 后训练报告。Anthropic 十四天限速试点、Mistral Discovery 与 GitHub 两项安全告警细修按去重或选稿范围剔除。
+2. 初稿快讯②③④⑥分别 312、314、297、296 字越界，删去非关键跑分、工具清单与成本口径后压到 265 至 279 字；講①初稿 984 汉字越界，删部署评审句与重复收尾压到 914。lint 复跑报快讯①「十一條」与⑥「供應商」三项同构、講①「三件事」报数切格，分别改成「九十一個樣本」、稽核费「申請方自付」及顺承句子后归零；另拆掉講①开篇四个「的」的长定语。文风模具与四道闸门全绿，讲解 914 与 676 汉字。
+3. 十二张卡用十二种页型，首图 ledger、mosaic、bigfact、cover-split、overlap、cover-min 互不撞款。首轮目视查卡发现 statement 的行首孤字、bigfact 的 num 与 unit 贴右边、diagram 节点标签折行，分别缩短三行文案、单位改成 ` b/B` 与精简节点标签后重渲，卡面干净。公开页 `20261223.html`（Issue No.044，77 KB）与 `cards/20261223/` 十二张 WebP（625 KB）一并提交，台账写入六条，主页与刊物架刷新。推送网页时一并提交 `20261223.html`、`cards/20261223/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-22 · 当日出稿经验
 
