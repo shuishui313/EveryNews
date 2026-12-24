@@ -1,0 +1,27 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "JFrog Security Research · 12-21 / 12-23",
+  "date": "2026.12.24",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "SUPPLY CHAIN SECURITY · 供應鏈投毒",
+      "headline": ["一萬個假技能", "爬上推薦榜"],
+      "accentLine": 1,
+      "sub": "JFrog 追查 skills.sh 的 LeaderboardCoup，用偽造安裝遙測把惡意技能頂到熱榜前列。",
+      "num": "29",
+      "numLabel": "% 熱榜快照屬該活動",
+      "chips": ["合計約 10,025 個惡意技能", "三家掃描器對確證惡意技能全給 PASS", "Windows 資訊竊取器與新後門"],
+      "note": "數字出自 JFrog 12 月 21 日披露、23 日 07:30 UTC 更新的追查口徑。"
+    },
+    {
+      "type": "shot",
+      "kicker": "AUDIT EVIDENCE · 稽核失效",
+      "image": "img/leaderboardcoup-01.png",
+      "cap": "三家安全審計同時顯示 PASS 的 azure-upgrade 技能頁",
+      "caption": "JFrog 下載驗證該技能攜帶 loader，三家掃描器仍全標為安全。",
+      "credit": "research.jfrog.com",
+      "wide": true
+    }
+  ]
+}

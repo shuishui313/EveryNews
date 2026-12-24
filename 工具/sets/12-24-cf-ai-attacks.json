@@ -1,0 +1,22 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Cloudflare Blog · 12-22",
+  "date": "2026.12.24",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "INCIDENT RESPONSE · 事件響應",
+      "kickerTop": "AGENTIC ATTACKS · 代理式攻擊",
+      "lines": ["事故響應電話半個月內", "[[暴增三千個百分點]]"],
+      "by": "Cloudflare REACT 單位，自 12 月 1 日起統計"
+    },
+    {
+      "type": "shot",
+      "kicker": "PATTERN DETECTION · 模式偵測",
+      "image": "img/autonomous-waf-01.jpg",
+      "cap": "Autonomous WAF 真實告警，JA4 指紋佔 60.6%",
+      "caption": "七天回放估計附帶影響 0.20%；30 條告警中 13 條給出可部署規則。",
+      "credit": "blog.cloudflare.com"
+    }
+  ]
+}

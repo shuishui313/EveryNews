@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.37744 · 12-22",
+  "date": "2026.12.24",
+  "noImageReason": "查過 arXiv 2612.37744 摘要頁，只有文字、作者與程式碼連結，grab.sh 抓回零張候選，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "MEMORY BUDGETS · 顯存分檔",
+      "headline": ["一份權重", "切出多檔顯存"],
+      "accentLine": 1,
+      "sub": "Nested-MoE 把單一預訓練 MoE 改成嚴格嵌套的子模型家族。",
+      "rows": [
+        { "k": "Qwen3.5-35B-A3B", "v": "97.1%", "d": "半容量保留教師準確率，BF16 少 45.9%", "on": true },
+        { "k": "DeepSeek-V4.1-Flash", "v": "98.4%", "d": "半容量少 134.5 GiB，約 28.8%", "on": false }
+      ],
+      "note": "跨七個多模態 MoE 骨幹與九項基準，勝過靜態專家剪枝與寬度切片超網。"
+    },
+    {
+      "type": "diagram",
+      "kicker": "TWO-STAGE ADAPTATION · 兩階段適配",
+      "headline": ["先排專家", "再驗蒸餾"],
+      "accentLine": 1,
+      "sub": "無需為每檔顯存重訓一份檢查點。",
+      "nodes": [
+        { "box": "專家重排", "lab": "帶符號交互" },
+        { "box": "成對蒸餾", "lab": "共用教師回答" },
+        { "box": "校驗器閘", "lab": "過關才擋梯度", "tone": "fill" }
+      ],
+      "arrows": [{ "label": "定嵌套邊界" }, { "label": "保住推理閉環" }],
+      "verdict": "程式碼與模型已公開，45 頁論文附 32 張表。"
+    }
+  ]
+}

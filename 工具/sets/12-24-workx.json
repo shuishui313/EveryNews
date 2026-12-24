@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.36899 · 12-22",
+  "date": "2026.12.24",
+  "noImageReason": "查過 arXiv 2612.36899 摘要頁，只有文字與作者連結，grab.sh 抓回零張候選，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "COST & QUALITY · 成本與分數",
+      "headline": ["雲端帳單", "省了三成八"],
+      "accentLine": 1,
+      "sub": "九段模擬多輪對話，混合推理對比純雲端。",
+      "cells": [
+        { "n": "38.05%", "t": "API 費用降幅", "d": "估算帳單減少，雲端 token 少 42.61%", "main": true },
+        { "n": "86.44", "t": "混合推理綜合分", "d": "純雲端為 95.53" },
+        { "n": "2.83×", "t": "LFM3-1.7B 解碼", "d": "MiniCPM-V-4.7-35B-A3B 為 3.40×" }
+      ],
+      "verdict": "省錢有代價，綜合分少了約九分，適用邊界要先量自己的任務難度。"
+    },
+    {
+      "type": "diagram",
+      "kicker": "HYBRID INFERENCE · 端雲協同",
+      "headline": ["本地先跑", "難題再上雲"],
+      "accentLine": 1,
+      "sub": "WorkX 每輪按推理複雜度與工具使用選模型。",
+      "nodes": [
+        { "box": "端側模型", "lab": "常規輪次" },
+        { "box": "雲端模型", "lab": "複雜任務", "tone": "dim" },
+        { "box": "共享歷史", "lab": "各自工作脈絡", "tone": "fill" }
+      ],
+      "arrows": [{ "label": "按輪切換" }, { "label": "增量更新" }],
+      "verdict": "混合精度量化、推測解碼、分層狀態快取與熱控一起壓住端側開銷。"
+    }
+  ]
+}

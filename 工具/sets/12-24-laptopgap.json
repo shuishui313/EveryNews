@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Epoch AI · 12-23",
+  "date": "2026.12.24",
+  "slides": [
+    {
+      "type": "photo-cover",
+      "kicker": "OPEN WEIGHTS LAG · 端側落差",
+      "image": "img/laptopgap-01.png",
+      "overlay": { "left": "7 個月", "right": "GPQA-Diamond" },
+      "headline": ["落後十一個月", "端側追得上"],
+      "accentLine": 1,
+      "sub": "Epoch AI 按 ECI 追 2024 年以來 48GB 筆電跑得動的開放權重模型。",
+      "facts": [
+        "小於 40B 模型平均落後前沿 11.2 個月",
+        "Muse Glimmer 1.5 30B 拿下 ECI 156.3",
+        "研究以 48GB MacBook Pro 實測前三名"
+      ],
+      "note": "圖為 Epoch AI 的 GPQA-Diamond 趨勢對照，消費級 GPU 開放模型落後前沿約 7 個月。"
+    },
+    {
+      "type": "range-bar",
+      "kicker": "GAP BY TASK · 分任務落差",
+      "headline": ["同是端側", "落差差很遠"],
+      "accentLine": 1,
+      "sub": "總體曲線掩蓋了各項基準之間的分化。",
+      "bars": [
+        { "label": "總體 ECI 平均落後", "value": "11.2 個月", "from": 0, "to": 31, "ticks": ["0", "12", "24", "36 個月"] },
+        { "label": "編碼與 STEM 落後", "value": "5–7 個月", "from": 14, "to": 19, "muted": true },
+        { "label": "離線事實記憶落後", "value": "28 個月", "from": 0, "to": 78 }
+      ],
+      "verdict": "按 ECI 外推，追平 Claude Fable 5 的端側模型約在 2027 年中，九成區間為 5 至 11 月。"
+    }
+  ]
+}

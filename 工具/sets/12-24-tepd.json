@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Cloudflare Blog · 12-23",
+  "date": "2026.12.24",
+  "slides": [
+    {
+      "type": "cover-img-top",
+      "kicker": "SERVING ARCHITECTURE · 服務架構",
+      "image": "img/tepd-01.jpg",
+      "headline": ["分詞視覺先拆開", "再進前綴解碼"],
+      "accentLine": 1,
+      "sub": "Cloudflare 把分詞與視覺編碼拆成獨立服務，先落地 V4.1-Flash-1214。",
+      "chips": ["每個 CPU 副本三 vCPU", "四張單卡 H200 編碼副本", "快取路由免去會話黏著"],
+      "note": "圖為官方 TEPD 流程圖，分詞器、圖像處理器與視覺編碼器各自可擴縮。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "PRODUCTION RESULTS · 生產實測",
+      "headline": ["延遲砍半", "Token 多吞兩成四"],
+      "accentLine": 1,
+      "sub": "Workers AI 生產流量切換到 TEPD 後的對照。",
+      "cells": [
+        { "n": "51.9%", "l": "p95 TTFT 降幅", "d": "10.31 秒降到 4.96 秒" },
+        { "n": "24.2%", "l": "每秒 prompt token", "d": "同期多處理的輸入量" },
+        { "n": "4.2×", "l": "32 並發吞吐", "d": "每活躍 GPU 為 3.1 倍" }
+      ],
+      "note": "兩個窗口間流量結構與機隊規模有變動，p95 與吞吐為 Cloudflare 生產口徑。"
+    }
+  ]
+}

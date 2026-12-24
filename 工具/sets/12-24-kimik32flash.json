@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Kimi API Platform · 12-23",
+  "date": "2026.12.24",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "PRICING & ACCESS · 定價與入口",
+      "headline": ["首款 Flash", "價簽壓到三毛"],
+      "accentLine": 1,
+      "sub": "Kimi K3.2 Flash 全百萬上下文統一價，緩存輸入再砍九成八。",
+      "num": "0.30",
+      "unit": "美元",
+      "numLabel": "每百萬輸入，輸出 1.20 美元，緩存輸入 0.006 美元",
+      "rows": [
+        { "k": "上下文", "v": "1M token" },
+        { "k": "輸入模態", "v": "文字、圖像、影片" },
+        { "k": "推理努力", "v": "五檔，默認 max" }
+      ],
+      "note": "官方文件寫明尚未在 Kimi API 平台上線，需連絡業務開通。"
+    },
+    {
+      "type": "cover-img-side",
+      "kicker": "BENCHMARK TABLE · 評測對照",
+      "image": "img/kimik32flash-01.webp",
+      "headline": ["代理編碼", "多項領先"],
+      "accentLine": 1,
+      "sub": "官方基準表列出五款模型在 max 推理檔下的成績。",
+      "hero": { "num": "76.2", "unit": "APEX-Agents" }
+    }
+  ]
+}
