@@ -1,0 +1,31 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "GitHub Changelog · 12-24",
+  "date": "2026.12.25",
+  "noImageReason": "查過 GitHub 十二月二十四日 JetBrains Copilot 更新頁，grab.sh 列出四張介面圖皆在正文外、屬推薦或附錄截圖，正文沒有可引用的資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "JETBRAINS COPILOT · 排程與提問",
+      "headline": ["cron 定時排任務", "MCP 提問進對話"],
+      "accentLine": 1,
+      "sub": "GitHub 二十四日更新 JetBrains 版 Copilot，排程與停止執行仍在預覽。",
+      "hero": { "num": "cron", "unit": "Automations 定時觸發 · 預覽" },
+      "chips": ["可從執行詳情停掉正在跑的任務", "MCP elicitation 以聊天表單回覆", "Assisted approvals 轉為正式可用"]
+    },
+    {
+      "type": "list",
+      "kicker": "WHAT CHANGED · 本版動了什麼",
+      "headline": ["行內改動可接續", "沙箱開關有連帶"],
+      "accentLine": 1,
+      "items": [
+        { "k": "Continue in Chat", "v": "行內對話未接受的改動一併帶進 Copilot Chat" },
+        { "k": "遠端工作階段", "v": "連線兩端皆可開啟，Allow creating new sessions 默認開" },
+        { "k": "工具審批", "v": "Comment 拒絕並給回饋，Copy Command 複製檢查" },
+        { "k": "內網直連", "v": "網路設定新增 No proxy for 主機清單" },
+        { "k": "企業託管", "v": "啟用沙箱會停用本地 harness" }
+      ],
+      "verdict": "公告未給 cron 精度、elicitation 逾時或採用率，落地前得自己量。"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Anthropic Research · David Jordan · 12-23",
+  "date": "2026.12.25",
+  "noImageReason": "查過 Anthropic 金色數學庫客座文，grab.sh 抓回一張正文主圖，核過是歷史數學手稿加藍色幾何色塊的裝飾拼貼，無數據或架構資訊，不進 shot，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "GOLDEN LIBRARY · 形式化數學庫",
+      "headline": ["七千七百萬行", "定義忠實性仍要核"],
+      "accentLine": 1,
+      "sub": "David Jordan 與 Anthropic 工程師放出覆蓋量子拓撲的 Lean 庫與九個工具。",
+      "cells": [
+        { "n": "3,916", "t": "十一庫疑似嚴重差異", "d": "對抗審計標出，2,037 處屬 critical，尚未人工確認", "main": true },
+        { "n": "24,957", "t": "個定義", "d": "另有 421 項頂峰成果、356,248 個 Lean 檔案" },
+        { "n": "1%", "t": "抽樣問題比例", "d": "六庫 13,605 條隨機抽查，各庫 0.2% 至 1.6%" }
+      ],
+      "verdict": "Lean 核心能機械檢查證明，擋不住定義被改鬆、假設被加強或結論被減弱。"
+    },
+    {
+      "type": "diagram",
+      "kicker": "AUDIT PIPELINE · 審計工具鏈",
+      "headline": ["一人寫陳述", "另一人持保留題"],
+      "accentLine": 1,
+      "sub": "cataloger、author、referee、auditor 各自只拿得到該看的資料。",
+      "nodes": [
+        { "box": "cataloger", "lab": "拆條款與保留測試" },
+        { "box": "author", "lab": "陳述一啟動即鎖定" },
+        { "box": "referee", "lab": "植入錯誤驗忠實性", "tone": "fill" }
+      ],
+      "arrows": [{ "label": "不給定義" }, { "label": "只回一個詞" }],
+      "verdict": "author 與 cataloger 隔離，referee 握有保留測試，auditor 再掃全部模組。"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Symbolic Software · 12-23",
+  "date": "2026.12.25",
+  "noImageReason": "查過 Symbolic Software 對 Anthropic 222 份密碼學筆記的覆核文，grab.sh 抓回零張候選，全篇為文字與公式，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "VERIFICATION GAP · 驗證落差",
+      "headline": ["Lean 已證明", "離工程安全還差什麼"],
+      "accentLine": 1,
+      "sub": "Symbolic Software 逐份讀過 Anthropic 放出的 222 份 Claude 密碼學筆記，挑出十個最差案例。",
+      "num": "2^165",
+      "numLabel": "Note 000007 量子歸約域乘法次數，慢於直接破解 ML-DSA-44 的 2^112",
+      "chips": ["88 份標準仍估 80 至 170 項遺漏", "M2 硬體實測命中 25% 至 26%", "253 GB 換 7% 門差輸給普通 RAM"],
+      "note": "十個最差案例不能代表全體，作者承認部分純數學筆記檢查乾淨。"
+    },
+    {
+      "type": "table",
+      "kicker": "FOUR CHECKS · 四道核查",
+      "headline": ["看代價與定義", "再看硬體模型"],
+      "accentLine": 1,
+      "sub": "把標題承諾與自報數字放回同一份倉庫對帳。",
+      "head": ["筆記", "自報文件裡的落差"],
+      "rows": [
+        { "a": "000007", "b": "ML-DSA 二進位證明", "c": "歸約 2^165 慢於破解 2^112，MSIS 範數界放寬 17%", "hot": true },
+        { "a": "000014", "b": "88 份標準逐條形式化", "c": "補出 1,711 項，估仍缺 80 至 170 項，故意漏檢 49%" },
+        { "a": "000003", "b": "機器碼常數時間", "c": "M2 GoFetch 命中 25%–26%，對照 0.2%–0.9%" },
+        { "a": "000088", "b": "具體規模無條件協商", "c": "253 GB 換 7% 門差，普通 RAM 以 2^34 次抹平" }
+      ],
+      "verdict": "形式化證明只保證結論從定義與假設推出，威脅模型仍要設計層面判斷。"
+    }
+  ]
+}

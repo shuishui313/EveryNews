@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "OpenAI Sound System Card · Codex #70477",
+  "date": "2026.12.25",
+  "noImageReason": "查過 OpenAI Sound System Card 與 openai/codex issue 70477，前者無正文資訊圖，後者為純文字 issue；grab.sh 抓回零張候選，走純卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "SOUND LAUNCH · 音效上線",
+      "headline": ["分段混出聲景", "MIDI 卻被關掉"],
+      "accentLine": 1,
+      "sub": "OpenAI 二十三日把文字生成音訊模型放進 ChatGPT 與 Codex 付費檔。",
+      "num": "96.3",
+      "unit": "% 起",
+      "numLabel": "輸入與輸出雙分類器最低合併攔截率",
+      "rows": [
+        { "k": "自傷", "v": "96.3%", "d": "性內容為 96.6%" },
+        { "k": "溯源", "v": "SynthID", "d": "每段音訊嵌入不可見浮水印" },
+        { "k": "入口", "v": "網頁與桌面", "d": "Go 及以上付費方案，暫無 API" }
+      ],
+      "note": "模型只生成全新音訊，不支援編輯既有錄音，語音需明確腳本。"
+    },
+    {
+      "type": "columns",
+      "kicker": "WORKFLOW BACKLASH · 工作流反流",
+      "headline": ["關掉外掛也沒用", "四十二條覆現"],
+      "accentLine": 1,
+      "sub": "openai/codex issue 70477 在音效上線不到一天累到 42 則留言、91 個反應。",
+      "cols2": [
+        { "k": "新增能力", "items": ["音效、環境音、器樂與臺詞語音", "按時間點分層混成立體聲", "搭配 GPT-6.3 Astra 對齊畫面"] },
+        { "k": "被擠掉的活", "items": ["原創 MIDI 與樂譜直接譜曲", "XM、MOD 追蹤器音序", "在設定停用 Sound 後仍被拒絕"] }
+      ],
+      "verdict": "issue 至今沒有 OpenAI 人員回覆，有留言稱 API 端仍寫得出 MIDI。"
+    }
+  ]
+}

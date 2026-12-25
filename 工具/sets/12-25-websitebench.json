@@ -1,0 +1,40 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.39766 · 12-23",
+  "date": "2026.12.25",
+  "noImageReason": "查過 arXiv 2612.39766 摘要頁，只有文字、作者與專案連結，grab.sh 抓回零張候選，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "FULL-STACK REBUILD · 全棧重建",
+      "headline": ["頁面長得像", "交互跟不上"],
+      "accentLine": 1,
+      "ghost": "21.8",
+      "num": "21.8",
+      "numLabel": "% 交互工作流通過率，最強模型 Claude Opus 5.5",
+      "sub": "WebsiteBench 用 70 個全棧網站與 46,916 條隱藏測試考代理。",
+      "rows": [
+        { "k": "探索上限", "v": "最多 16 小時，拿不到原始碼" },
+        { "k": "視覺門檻", "v": "每個檢查點 SSIM 需達 0.99" },
+        { "k": "復現落差", "v": "探索過的有狀態工作流 89.7% 沒復現" }
+      ],
+      "verdict": "八款前沿模型總通過率落在 7.3% 至 26.1%，能生成頁面和能跑通交互是兩回事。"
+    },
+    {
+      "type": "versus",
+      "kicker": "TWO PASSING LINES · 兩條及格線",
+      "headline": ["單頁過了七成", "流程只剩兩成"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "71.2% 單頁回應", "price": "Claude Opus 5.5 頁面測試", "width": 71, "tone": "fill" },
+        { "label": "21.8% 交互工作流", "price": "同一模型多步與狀態保留", "width": 22 }
+      ],
+      "rows": [
+        { "k": "干預對照", "v": "18 站給 Grok 4.6 人類探索軌跡，均分 2.8% 升至 9.8%" },
+        { "k": "主要失敗", "v": "探索不足、觀察到卻沒實作、時間尚餘就收手" },
+        { "k": "跑分門檻", "v": "需 Docker、Harbor 與 Linux 6.7 以上內核" }
+      ],
+      "note": "程式碼與資料已公開，參考網站內容僅供非商業研究。"
+    }
+  ]
+}

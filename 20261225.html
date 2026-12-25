@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EveryNews · Issue No.046 (2026-12-25)</title>
+<meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
+<script>
+(function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root{
+  --paper:#F6F3EC;
+  --paper-elev:#FCFBF8;
+  --paper-feature:#EFEBE1;
+  --ink:#141318;
+  --ink2:#3F3B4D;
+  --mute:#787287;
+  --line:rgba(20,19,24,.12);
+  --line-strong:#141318;
+  --accent:#3B28CC;
+  --accent-soft:rgba(59,40,204,.07);
+  --stamp:#C84B31;
+  --shadow:0 8px 24px rgba(20,19,24,.05),0 1px 3px rgba(20,19,24,.04);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang TC","PingFang SC","Noto Sans TC","Hiragino Sans GB","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="dark"]{
+  --paper:#0F0F13;
+  --paper-elev:#17171F;
+  --paper-feature:#1C1B26;
+  --ink:#EFECE4;
+  --ink2:#B8B3C7;
+  --mute:#857F96;
+  --line:rgba(255,255,255,.11);
+  --line-strong:#E2DDD2;
+  --accent:#9688FF;
+  --accent-soft:rgba(150,136,255,.12);
+  --stamp:#E06348;
+  --shadow:0 14px 34px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-variant-numeric:tabular-nums;line-height:1.82;font-size:16px;
+  -webkit-font-smoothing:antialiased;line-break:strict;
+  transition:background-color .3s var(--ease),color .3s var(--ease);
+}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button{cursor:pointer}
+
+/* 顶部阅读进度条 */
+.progress-rail{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:100;background:transparent}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--accent));transition:width .1s linear}
+
+/* 唯一合并的单层毛玻璃杂志顶栏（整合期次切换、归档入口、进度与日夜开关） */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1260px;margin:0 auto;padding:9px clamp(18px,4vw,52px);
+  display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mini-brand{font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.topbar-sep{color:var(--line);user-select:none}
+.issue-switcher{display:inline-flex;align-items:center;gap:8px}
+.issue-switcher select{
+  font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink);cursor:pointer;
+}
+.issue-switcher select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.archive-link{font-size:12.5px;font-weight:600;color:var(--accent);padding:3px 6px}
+.archive-link:hover{text-decoration:underline}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.issue-nav-hint{font-family:var(--mono);font-size:11px;color:var(--mute);display:none}
+@media(min-width:900px){.issue-nav-hint{display:inline}}
+.read-pct{font-family:var(--mono);font-size:11.5px;color:var(--mute);min-width:36px;text-align:right}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink2);
+  font-size:12px;font-weight:600;transition:border-color .2s,transform .2s var(--ease);
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-dot{width:7px;height:7px;border-radius:50%;background:var(--stamp)}
+
+/* 瑞士现代杂志报头 Masthead */
+.masthead{max-width:1260px;margin:0 auto;padding:clamp(28px,4.2vw,52px) clamp(18px,4vw,52px) 0}
+.masthead-meta{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;
+}
+.stamp-pill{display:inline-flex;align-items:center;gap:8px;color:var(--stamp);font-weight:700}
+.stamp-pill::before{content:"";width:7px;height:7px;border-radius:1.5px;background:var(--stamp)}
+.masthead-hero{
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;
+  padding:clamp(24px,3.6vw,42px) 0 clamp(24px,3.2vw,36px);
+  border-bottom:2px solid var(--line-strong);
+}
+.journal-name{
+  font-size:clamp(42px,6.8vw,82px);font-weight:900;
+  line-height:.95;letter-spacing:-.045em;margin:0;
+}
+.journal-name span{color:var(--accent)}
+.journal-sub{
+  margin:14px 0 0;font-size:clamp(15px,1.4vw,17.5px);color:var(--ink2);max-width:52ch;line-height:1.68;
+}
+.issue-box{
+  text-align:right;border-left:1px solid var(--line);padding-left:28px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+}
+.issue-box .ib-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--stamp);font-weight:700}
+.issue-box .ib-date{font-size:clamp(26px,2.8vw,34px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.stat{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin:4px 0 0}
+
+.jump-compat{display:none}
+
+/* 双栏瑞士网格：左侧吸附目录 + 右侧主内容区 */
+.mag-shell{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 80px;
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4.5vw,60px);align-items:start;
+}
+.toc-rail{
+  position:sticky;top:64px;padding:32px 22px 24px 0;
+  border-right:1px solid var(--line);
+}
+.toc-head{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+  text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;
+}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline;
+  padding:7px 10px;border-radius:5px;font-size:13px;line-height:1.45;color:var(--ink2);
+  border-left:2px solid transparent;transition:all .2s var(--ease);
+}
+.toc-link:hover{background:var(--accent-soft);color:var(--ink)}
+.toc-link.is-active{
+  background:var(--accent-soft);color:var(--ink);font-weight:700;
+  border-left-color:var(--stamp);transform:translateX(2px);
+}
+.toc-no{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.toc-link.is-active .toc-no{color:var(--stamp);font-weight:700}
+.toc-sec-label{
+  margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+}
+.toc-kbd{
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;color:var(--mute);line-height:1.6;
+}
+.toc-kbd kbd{
+  padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--paper-elev);font-size:10px;
+}
+
+/* 新闻条目版面 */
+.mag-main{min-width:0}
+.story{padding:clamp(34px,4.2vw,52px) 0;border-bottom:1px solid var(--line)}
+.story.is-lead{padding-top:clamp(28px,3.4vw,42px)}
+.story-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.story-folio{
+  font-size:24px;font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.04em;
+}
+.story-rubric{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);background:var(--paper-elev);
+}
+.lead-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;font-weight:700;
+  padding:3px 9px;border-radius:4px;background:var(--stamp);color:#FAF8F4;
+}
+.story-title{
+  font-size:clamp(22px,2.8vw,32px);font-weight:800;
+  line-height:1.28;letter-spacing:-.025em;margin:0 0 22px;color:var(--ink);
+}
+.story.is-lead .story-title{font-size:clamp(25px,3.2vw,36px)}
+
+/* 图版阵列：统一左对齐与满宽瑞士网格，与正文、档案卡、分割线右边缘严丝合缝对齐 */
+.plate-wrap{margin:0 0 24px;width:100%}
+.strip{display:grid;gap:clamp(12px,1.8vw,20px);width:100%}
+.strip-1{grid-template-columns:minmax(0,1fr);max-width:480px}
+.strip-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plate{margin:0;display:flex;flex-direction:column;gap:7px}
+.plate.wide{grid-column:span 2}
+.strip-1 .plate.wide{grid-column:span 1;max-width:680px}
+.shot{
+  position:relative;display:block;border-radius:6px;overflow:hidden;
+  border:1px solid var(--line);background:var(--paper-elev);box-shadow:var(--shadow);
+  cursor:zoom-in;transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .22s;
+}
+.shot:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 36px rgba(20,19,24,.11)}
+.shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .45s var(--ease),filter .3s}
+html[data-theme="dark"] .shot img{filter:brightness(.93) contrast(1.02)}
+html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
+.plate.wide .shot img{aspect-ratio:16/9;object-fit:contain}
+.shot:hover img{transform:scale(1.015)}
+.zoom-pill{
+  position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:99px;
+  background:rgba(20,19,24,.78);color:#FAF8F4;font-size:11px;font-family:var(--mono);
+  opacity:0;transform:translateY(4px);transition:all .22s var(--ease);pointer-events:none;
+}
+.shot:hover .zoom-pill{opacity:1;transform:translateY(0)}
+.plate figcaption{
+  display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.08em;color:var(--mute);padding:0 2px;
+}
+
+/* 正文与按钮区：100% 撑满主阅读栏，消除右侧参差留白 */
+.story-body{width:100%}
+.post p{margin:0 0 1em;font-size:16.5px;line-height:1.9;color:var(--ink);text-align:justify}
+.story-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.src-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:6px;
+  border:1px solid var(--line);background:var(--paper-elev);font-size:13px;font-weight:600;
+  transition:all .22s var(--ease);
+}
+.src-btn small{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+.src-btn i{font-style:normal;color:var(--accent);transition:transform .22s var(--ease)}
+.src-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.src-btn:hover i{transform:translate(2px,-2px)}
+.share-btn{
+  padding:7px 12px;border-radius:6px;border:1px solid transparent;background:transparent;
+  color:var(--mute);font-size:12.5px;transition:all .2s;
+}
+.share-btn:hover{border-color:var(--line);background:var(--paper-elev);color:var(--ink)}
+
+/* 手风琴核验档案卡 */
+.dossier{margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);overflow:hidden}
+.dossier-btn{
+  width:100%;display:flex;align-items:center;gap:10px;padding:10px 15px;
+  background:transparent;border:none;color:var(--ink2);text-align:left;transition:background .2s;
+}
+.dossier-btn:hover{background:var(--accent-soft)}
+.dossier-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em}
+.dossier-label i{width:6px;height:6px;border-radius:1px;background:var(--accent);display:inline-block}
+.dossier-count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.dossier-icon{
+  width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:15px;color:var(--accent);transition:transform .28s var(--ease);
+}
+.dossier[data-open="true"] .dossier-icon{transform:rotate(45deg)}
+.dossier-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.dossier[data-open="true"] .dossier-panel{grid-template-rows:1fr}
+.dossier-inner{overflow:hidden}
+.dossier-inner table{width:100%;border-collapse:collapse;border-top:1px solid var(--line);font-size:13.5px}
+.dossier-inner th{
+  text-align:left;vertical-align:top;white-space:nowrap;color:var(--mute);
+  font-family:var(--mono);font-weight:600;padding:8px 18px 8px 15px;width:1%;
+}
+.dossier-inner td{padding:8px 15px 8px 0;border-bottom:1px solid var(--line);color:var(--ink2);overflow-wrap:anywhere}
+.dossier-inner tr:last-child td{border-bottom:none}
+.inline-url{color:var(--accent);word-break:break-all}
+.inline-url:hover{text-decoration:underline}
+
+/* 深度专栏 Feature Well（东方现代编辑感：顶线规格栏 + 首段导语竖线提亮） */
+.feature-well{
+  margin-top:52px;padding:clamp(28px,4vw,48px);border-radius:8px;
+  background:var(--paper-feature);border-top:2px solid var(--line-strong);
+}
+.feature-header{
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;
+  padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.feature-header h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0;letter-spacing:-.025em}
+.feature-header span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--stamp);font-weight:700}
+.essay{padding:34px 0;border-bottom:1px solid var(--line)}
+.essay:last-child{border-bottom:none;padding-bottom:4px}
+.essay-kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.essay-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;font-weight:700;
+  padding:3px 8px;background:var(--ink);color:var(--paper);border-radius:3px;
+}
+.essay-stat{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.essay-title{
+  font-size:clamp(21px,2.5vw,28px);font-weight:800;
+  margin:0 0 20px;line-height:1.3;letter-spacing:-.02em;
+}
+.essay-brief{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  margin:0 0 26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.brief-cell{display:flex;flex-direction:column;gap:5px}
+.brief-cell .bk{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--stamp);font-weight:700}
+.brief-cell .bv{font-size:13px;line-height:1.58;color:var(--ink2);overflow-wrap:anywhere}
+.essay-prose{width:100%}
+.essay-prose p{margin:0 0 1.12em;font-size:16.5px;line-height:1.92;color:var(--ink);text-align:justify}
+.essay-prose p.essay-lead{
+  font-size:17.2px;font-weight:500;padding-left:16px;
+  border-left:3px solid var(--accent);color:var(--ink);
+}
+.editor-note{
+  margin:22px 0 16px;padding:14px 18px;border-left:3px solid var(--stamp);
+  background:var(--paper-elev);border-radius:0 6px 6px 0;width:100%;
+}
+.editor-note .en-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--stamp);font-weight:700;margin-bottom:5px}
+.editor-note p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink2)}
+
+/* 前后期翻页与页脚 */
+.issue-pager{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 36px;
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.pager-card{
+  padding:18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);
+  display:flex;flex-direction:column;gap:4px;transition:all .22s var(--ease);
+}
+.pager-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager-card.next{text-align:right}
+.pager-card small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.pager-card strong{font-size:17px;font-weight:700}
+
+.foot{
+  max-width:1260px;margin:0 auto;padding:26px clamp(18px,4vw,52px) 60px;
+  border-top:2px solid var(--line-strong);color:var(--mute);font-size:13px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.foot p{margin:0}
+
+/* 移动端悬浮目录抽屉 */
+.fab-toc{
+  display:none;position:fixed;right:18px;bottom:20px;z-index:85;
+  padding:10px 16px;border-radius:99px;border:1px solid var(--line);
+  background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;
+  box-shadow:0 10px 26px rgba(0,0,0,.22);
+}
+.mobile-drawer{
+  position:fixed;inset:0;z-index:95;background:rgba(12,11,16,.58);
+  backdrop-filter:blur(4px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;
+  transition:opacity .26s var(--ease);
+}
+.mobile-drawer.is-open{opacity:1;pointer-events:auto}
+.mobile-sheet{
+  width:100%;max-height:76vh;overflow-y:auto;background:var(--paper-elev);
+  border-radius:16px 16px 0 0;padding:20px 20px 30px;
+  transform:translateY(100%);transition:transform .3s var(--ease);
+}
+.mobile-drawer.is-open .mobile-sheet{transform:translateY(0)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sheet-head strong{font-size:16px;font-weight:800}
+.sheet-close{border:none;background:transparent;color:var(--mute);font-size:22px;line-height:1}
+
+/* 灯箱 */
+.lightbox{
+  position:fixed;inset:0;background:rgba(12,11,18,.92);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:110;padding:24px;opacity:0;pointer-events:none;transition:opacity .24s var(--ease);
+}
+.lightbox.is-open{opacity:1;pointer-events:auto}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;max-width:92vw;max-height:82vh}
+.lb-stage img{max-width:92vw;max-height:82vh;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .28s var(--ease)}
+.lightbox.is-open .lb-stage img{transform:scale(1)}
+.lb-nav{
+  position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;
+  font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.lb-nav:hover{background:rgba(255,255,255,.2)}
+.lb-prev{left:20px}
+.lb-next{right:20px}
+.lb-close{
+  position:fixed;top:18px;right:22px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:20px;
+}
+.lb-bar{margin-top:14px;color:rgba(255,255,255,.82);font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-align:center}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;
+  background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:99px;
+  font-size:13px;font-weight:600;z-index:120;pointer-events:none;transition:all .26s var(--ease);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:1024px){
+  .mag-shell{grid-template-columns:1fr}
+  .toc-rail{display:none}
+  .fab-toc{display:inline-flex;align-items:center;gap:6px}
+}
+@media (max-width:760px){
+  .masthead-hero{grid-template-columns:1fr;gap:16px}
+  .issue-box{text-align:left;border-left:none;border-top:1px solid var(--line);padding:14px 0 0}
+  .strip-2,.strip-3,.essay-brief{grid-template-columns:1fr}
+  .plate.wide{grid-column:span 1}
+  .issue-pager{grid-template-columns:1fr}
+  .pager-card.next{text-align:left}
+  .lb-nav{bottom:18px;top:auto;transform:none}
+  .lb-prev{left:28%}
+  .lb-next{right:28%}
+}
+</style>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+<header class="topbar issue-nav" data-current="20261225.html">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a href="index.html" class="mini-brand">EveryNews.</a>
+      <span class="topbar-sep">/</span>
+      <div class="issue-switcher">
+        <select id="issue-select" aria-label="切換期次"><option value="20261225.html" selected>No.046 · 2026-12-25</option><option value="archive.html">往期刊物架</option></select>
+        <a href="archive.html" class="archive-link">往期刊物架 →</a>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="issue-nav-hint" id="issue-nav-hint"></span>
+      <span class="read-pct" id="read-pct">0%</span>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換紙本與夜讀模式">
+        <span class="theme-dot"></span><span id="theme-label">夜讀</span>
+      </button>
+    </div>
+  </div>
+</header>
+<script src="issues.js"></script>
+
+<section class="masthead">
+  <div class="masthead-meta">
+    <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
+    <span>FRI · 25 DEC 2026 · 約 7 分鐘讀完</span>
+  </div>
+  <div class="masthead-hero">
+    <div>
+      <h1 class="journal-name">EveryNews<span>.</span></h1>
+      <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
+    </div>
+    <div class="issue-box">
+      <span class="ib-kicker">ISSUE NO. 046 · 週五</span>
+      <div class="ib-date">2026-12-25</div>
+      <p class="stat">6 篇快訊 · 12 張圖版 · 2 篇專欄</p>
+    </div>
+  </div>
+</section>
+
+<nav class="jump jump-compat" aria-hidden="true"><a href="#12-25-openaisound">① 音效上線當天，Codex 把原創 MIDI 譜曲一起關了</a><a href="#12-25-msaof">② 五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開</a><a href="#12-25-websitebench">③ 七十個網站四萬六千條測試，交互流程只過兩成一</a><a href="#12-25-goldenlib">④ 七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口</a><a href="#12-25-jetbrains">⑤ GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot</a><a href="#12-25-memorax">⑥ 把記憶寫入拆成專用模型，詞元砍掉五成二</a></nav>
+
+<div class="mag-shell">
+  <aside class="toc-rail" aria-label="本期目錄">
+    <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#12-25-openaisound" data-toc="12-25-openaisound"><span class="toc-no">01</span><span>音效上線當天，Codex 把原創 MIDI 譜曲一起關了</span></a></li><li><a class="toc-link" href="#12-25-msaof" data-toc="12-25-msaof"><span class="toc-no">02</span><span>五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開</span></a></li><li><a class="toc-link" href="#12-25-websitebench" data-toc="12-25-websitebench"><span class="toc-no">03</span><span>七十個網站四萬六千條測試，交互流程只過兩成一</span></a></li><li><a class="toc-link" href="#12-25-goldenlib" data-toc="12-25-goldenlib"><span class="toc-no">04</span><span>七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口</span></a></li><li><a class="toc-link" href="#12-25-jetbrains" data-toc="12-25-jetbrains"><span class="toc-no">05</span><span>GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot</span></a></li><li><a class="toc-link" href="#12-25-memorax" data-toc="12-25-memorax"><span class="toc-no">06</span><span>把記憶寫入拆成專用模型，詞元砍掉五成二</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>「Lean 已證明」離工程安全還差什麼，逐條讀 Anthropic 的二百二十二份密碼學筆記</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>萬分之一誤報該怎麼讀，從 Pangram 4.2 看 AI 文本檢測器的使用邊界</span></a></li>
+         </ul>
+
+    <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
+  </aside>
+
+  <main class="mag-main">
+    <section class="dispatches">
+      <article class="story reveal is-lead" id="12-25-openaisound" data-spy="12-25-openaisound">
+  <div class="story-meta">
+    <span class="story-folio">01</span>
+    <span class="story-rubric">OpenAI Sound System Card、ChatGPT release notes；openai/codex issue 70477</span>
+    <span class="lead-badge">COVER STORY · 本期頭條</span>
+  </div>
+  <h3 class="story-title">音效上線當天，Codex 把原創 MIDI 譜曲一起關了</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261225/01-12-25-openaisound-01.webp" data-group="12-25-openaisound" data-index="0" data-caption="① 音效上線當天，Codex 把原創 MIDI 譜曲一起關了 — 圖版 1/2">
+              <img src="cards/20261225/01-12-25-openaisound-01.webp" alt="音效上線當天，Codex 把原創 MIDI 譜曲一起關了" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261225/01-12-25-openaisound-02.webp" data-group="12-25-openaisound" data-index="1" data-caption="① 音效上線當天，Codex 把原創 MIDI 譜曲一起關了 — 圖版 2/2">
+              <img src="cards/20261225/01-12-25-openaisound-02.webp" alt="音效上線當天，Codex 把原創 MIDI 譜曲一起關了" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>文字生成音效的模型二十三日進了 ChatGPT 與 Codex 付費檔，能按時間點分層混出音效、環境音、器樂與按臺詞合成的語音，系統卡給出輸入與輸出兩道分類器，自傷與性內容的合併攔截率分別為 96.3% 和 96.6%，每段音訊都帶 SynthID 浮水印。上線不到一天，openai/codex 的 issue 70477 就累到四十二條留言，回報同一個模型忽然拒絕直接寫原創 MIDI、樂譜或追蹤器音序，連在設定裡關掉 Sound 外掛也沒用，只反過來要求裝回外掛。有留言說 API 端仍寫得出 MIDI，issue 至今沒有 OpenAI 人員回覆，音效功能也暫時不經 API 提供。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://deploymentsafety.openai.com/sound" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>deploymentsafety.openai.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-25-openaisound">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-25-openaisound">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-25-openaisound">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 23 日系統卡與 ChatGPT 更新日誌上線，24 日 06:42 UTC issue 建立</td></tr><tr><th>主體</th><td>OpenAI Sound System Card、ChatGPT release notes；openai/codex issue 70477，回報者 jasonaicardi</td></tr><tr><th>能力</th><td>文字生成音訊的新模型，按描述與時間點分層輸出音效、環境音、純器樂配樂與按使用者腳本朗讀的語音，高保真立體聲；可在 ChatGPT 的 Work 與 Codex 中為專案加聲，搭配 GPT-6.3 Astra 可對齊畫面</td></tr><tr><th>可用與邊界</th><td>僅網頁與桌面端向 Go 及以上付費方案推送，ChatGPT 需較高推理檔，暫不經 API 提供；只生成全新音訊，不支援編輯既有錄音，語音需有明確腳本</td></tr><tr><th>安全與溯源</th><td>輸入與輸出兩道分類器，自傷與性內容合併攔截率最低分別為 96.3% 與 96.6%，漏過的多為語氣層次較輕的違規；每段音訊嵌入 Google DeepMind 的 SynthID 浮水印，極短片段或大幅混音後較難偵測</td></tr><tr><th>反流</th><td>issue 70477 累計 42 條留言、91 個反應，標為 bug、model-behavior、CLI；回報 codex-cli 0.179.0 配 Astra-6.3，在 config.toml 關掉 Sound 後仍拒絕直接寫原創 MIDI、樂譜或 XM/MOD 音序，轉而要求裝回外掛；多位留言者稱同一對話在升級前可寫，且有使用者稱 API 端仍可生成 MIDI</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://deploymentsafety.openai.com/sound" target="_blank" rel="noopener">https://deploymentsafety.openai.com/sound</a> · <a class="inline-url" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">https://help.openai.com/en/articles/6825453-chatgpt-release-notes</a> · <a class="inline-url" href="https://github.com/openai/codex/issues/70477" target="_blank" rel="noopener">https://github.com/openai/codex/issues/70477</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-25-msaof" data-spy="12-25-msaof">
+  <div class="story-meta">
+    <span class="story-folio">02</span>
+    <span class="story-rubric">Microsoft Security Research</span>
+    
+  </div>
+  <h3 class="story-title">五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261225/02-12-25-msaof-01.webp" data-group="12-25-msaof" data-index="0" data-caption="② 五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開 — 圖版 1/2">
+              <img src="cards/20261225/02-12-25-msaof-01.webp" alt="五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261225/02-12-25-msaof-02.webp" data-group="12-25-msaof" data-index="1" data-caption="② 五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開 — 圖版 2/2">
+              <img src="cards/20261225/02-12-25-msaof-02.webp" alt="五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>微軟安全研究二十三日還原了數百臺暴露伺服器，從工作檔案與代理對話裡讀出代理式進攻的帳單。一套叫 CyberStrikeAI 的框架五天內跑了近十六億個 token，用 deepseek-flash 與 deepseek-v4.1-flash-1017-uncensored 兩款模型，一萬七千多次呼叫只換來三百六十多則回覆，鎖定二十五家金融機構的主機名稱，估算推論費約三十美元。壓低成本的關鍵是快取，近九成半輸入 token 命中快取，這部分只花五美元。對話還記下一次失手，操作者要代理百分之百確定再動手，代理卻把商戶錢包一次清空，反問要不要退回去，事後被要求先還錢再小額試。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>microsoft.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-25-msaof">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-25-msaof">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-25-msaof">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 23 日</td></tr><tr><th>主體</th><td>Microsoft Security Research，Behind the prompts，What agentic attackers' own conversations reveal</td></tr><tr><th>取證</th><td>找出數百臺公開暴露的攻擊者控制伺服器，架有代理式進攻框架（AOF），讀取其工作檔案、設定與代理對話</td></tr><tr><th>成本樣本</th><td>CyberStrikeAI 單一安裝五天內逾 17,000 次模型呼叫，生成 360 多則回覆，消耗近 16 億 token，deepseek-flash 佔 62%、deepseek-v4.1-flash-1017-uncensored 佔 38%；鎖定全球金融機構 25 個不同主機名稱，估算推論費約 30 美元</td></tr><tr><th>省錢手法</th><td>近 95% 輸入 token 命中快取，這部分只佔約 5 美元；操作者選低價 flash 模型、在不同供應商間切換，並直接要求代理省 token</td></tr><tr><th>人機分歧</th><td>操作者要求代理「100%」確定再悄悄轉錢，代理清空商戶錢包後反問要不要退回，操作者回「先還回去，誰叫你一次全轉，不能先小額測試嗎，商戶會發現」</td></tr><tr><th>邊界</th><td>成本為微軟依公開定價估算，僅覆蓋被暴露且可讀的單一安裝，不代表全部代理式攻擊；另一篇 ARTEX 針對美國政府機構的報道由 CyberScoop 轉述，未作本篇口徑</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/" target="_blank" rel="noopener">https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-25-websitebench" data-spy="12-25-websitebench">
+  <div class="story-meta">
+    <span class="story-folio">03</span>
+    <span class="story-rubric">arXiv 2612.39766</span>
+    
+  </div>
+  <h3 class="story-title">七十個網站四萬六千條測試，交互流程只過兩成一</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261225/03-12-25-websitebench-01.webp" data-group="12-25-websitebench" data-index="0" data-caption="③ 七十個網站四萬六千條測試，交互流程只過兩成一 — 圖版 1/2">
+              <img src="cards/20261225/03-12-25-websitebench-01.webp" alt="七十個網站四萬六千條測試，交互流程只過兩成一" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261225/03-12-25-websitebench-02.webp" data-group="12-25-websitebench" data-index="1" data-caption="③ 七十個網站四萬六千條測試，交互流程只過兩成一 — 圖版 2/2">
+              <img src="cards/20261225/03-12-25-websitebench-02.webp" alt="七十個網站四萬六千條測試，交互流程只過兩成一" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>WebsiteBench 把七十個由專家把關的全棧網站搬進瀏覽器，讓代理最多探索十六小時後再離線重建，二十三日在 arXiv 公開的論文用四萬六千九百一十六條隱藏測試逐項驗收，涵蓋頁面回應、視覺相似度、多步交互與重啟後的狀態保留，視覺檢查點要求 SSIM 達 0.99。八款前沿模型總通過率落在 7.3% 至 26.1%，表現最好的 Claude Opus 5.5 在單頁回應上過了 71.2%，交互工作流卻只有 21.8%，探索過的有狀態流程有 89.7% 沒能復現。作者在十八個網站上另給 Grok 4.6 人類探索軌跡，平均單站得分從 2.8% 升到 9.8%，程式碼與資料已公開。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://arxiv.org/abs/2612.39766" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>arxiv.org</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-25-websitebench">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-25-websitebench">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-25-websitebench">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 23 日 18:59 UTC 提交，24 日登 Hugging Face Daily Papers 榜首（193 贊）</td></tr><tr><th>主體</th><td>arXiv 2612.39766，WebsiteBench，Can AI Agents Rebuild Websites Through Browser Exploration?，Yuxuan Zhang 等五十餘位作者，TIGER-AI-Lab 與多校合作</td></tr><tr><th>任務</th><td>70 個專家把關的全棧網站，代理可透過瀏覽器反覆探索最多 16 小時，全程拿不到原始碼，須離線重建外觀與行為；每站 302 至 2,016 條隱藏測試，合計 46,916 條</td></tr><tr><th>評分</th><td>功能檢查通過且每個視覺檢查點歸一化 SSIM 達 0.99 才算過一條，涵蓋頁面回應、視覺相似度、多步交互與重啟後的狀態保留</td></tr><tr><th>結果</th><td>八款前沿模型總通過率 7.3% 至 26.1%；Claude Opus 5.5 單頁回應過 71.2%，交互工作流僅 21.8%；代理探索過的有狀態工作流有 89.7% 未能復現</td></tr><tr><th>干預與邊界</th><td>18 個網站上給 Grok 4.6 人類探索軌跡，平均單站得分從 2.8% 升至 9.8%；三類失敗為探索不足、觀察到卻沒實作、時間尚餘就過早收手；你需要 Docker、Harbor 與 Linux 6.7 以上內核才能跑驗證器，參考網站內容僅供非商業研究</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://arxiv.org/abs/2612.39766" target="_blank" rel="noopener">https://arxiv.org/abs/2612.39766</a> · <a class="inline-url" href="https://github.com/TIGER-AI-Lab/WebsiteBench" target="_blank" rel="noopener">https://github.com/TIGER-AI-Lab/WebsiteBench</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-25-goldenlib" data-spy="12-25-goldenlib">
+  <div class="story-meta">
+    <span class="story-folio">04</span>
+    <span class="story-rubric">Anthropic Research 客座博文</span>
+    
+  </div>
+  <h3 class="story-title">七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261225/04-12-25-goldenlib-01.webp" data-group="12-25-goldenlib" data-index="0" data-caption="④ 七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口 — 圖版 1/2">
+              <img src="cards/20261225/04-12-25-goldenlib-01.webp" alt="七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261225/04-12-25-goldenlib-02.webp" data-group="12-25-goldenlib" data-index="1" data-caption="④ 七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口 — 圖版 2/2">
+              <img src="cards/20261225/04-12-25-goldenlib-02.webp" alt="七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>量子拓撲學家 David Jordan 二十三日登上 Anthropic Research，把一個覆蓋量子拓撲的 Lean 形式化庫與九個驗證工具攤開，庫裡有 421 項頂峰成果、24,957 個定義、356,248 個 Lean 檔案，約七千七百萬行程式碼。作者提醒，Lean 核心能機械檢查證明，卻擋不住定義被悄悄改鬆、假設被加強或結論被減弱，讓定理空泛成立。十二月十日對六個外部 AI 生成庫抽樣一萬三千六百零五條，平均約 1% 有嚴重或重大問題；對十一個庫的對抗審計標出 3,916 處疑似嚴重或重大差異，其中 2,037 處最嚴重。這批標記未經人工確認，自家版本零已確認的結果也需保守對待。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://www.anthropic.com/research/tools-for-a-golden-library" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>anthropic.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-25-goldenlib">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-25-goldenlib">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-25-goldenlib">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 23 日</td></tr><tr><th>主體</th><td>Anthropic Research 客座博文，作者 David Jordan（量子拓撲學家），與 Anthropic 工程師合作；倉庫 formal-math-library/quantum-topology</td></tr><tr><th>規模</th><td>421 項 pinnacles、385 項里程碑定理、36 項高關注猜想陳述、1,819 項支撐性已證定理、58 項相關猜想、24,957 個定義、356,248 個 Lean 檔案、約七千七百萬行 Lean；cobordism hypothesis 的陳述僅 10 行，前置定義要 15,661 行與 83 個模組</td></tr><tr><th>工具</th><td>cataloger、author、referee、auditor 四個核心角色，配 conductor、tribunal、engineer、balloonist、bridger，皆為簡短 Python 腳本與 Markdown 檔案；author 陳述一經啟動即鎖定，referee 持保留測試與植入錯誤檢驗忠實性</td></tr><tr><th>隨機抽樣</th><td>12 月 10 日對 OpenAI 十月六日發布、AxiomMath、DeepMind formal-papers、Math Inc.、Tau Ceti、Prove2Me 六個外部庫抽樣 13,605 條定理與定義，平均約 1% 有嚴重或重大問題，各庫 0.2% 至 1.6%</td></tr><tr><th>對抗審計</th><td>對十一庫（另加 Meta Atlas、FLT、RH、Hironaka 等）標出 3,916 處疑似 critical 或 major 差異，其中 2,037 處 critical、1,879 處 major；全數尚未經人工逐項確認，自審自身版本零已確認但作者提醒需保守對待</td></tr><tr><th>邊界</th><td>範圍為量子拓撲，不是全部數學；Lean 核心曾有 soundness bug，其中一個在發現後四小時修復；初版評分函數約 25% 時間獎勵定義漂移</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://www.anthropic.com/research/tools-for-a-golden-library" target="_blank" rel="noopener">https://www.anthropic.com/research/tools-for-a-golden-library</a> · <a class="inline-url" href="https://github.com/formal-math-library/quantum-topology" target="_blank" rel="noopener">https://github.com/formal-math-library/quantum-topology</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-25-jetbrains" data-spy="12-25-jetbrains">
+  <div class="story-meta">
+    <span class="story-folio">05</span>
+    <span class="story-rubric">GitHub Changelog</span>
+    
+  </div>
+  <h3 class="story-title">GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261225/05-12-25-jetbrains-01.webp" data-group="12-25-jetbrains" data-index="0" data-caption="⑤ GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot — 圖版 1/2">
+              <img src="cards/20261225/05-12-25-jetbrains-01.webp" alt="GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261225/05-12-25-jetbrains-02.webp" data-group="12-25-jetbrains" data-index="1" data-caption="⑤ GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot — 圖版 2/2">
+              <img src="cards/20261225/05-12-25-jetbrains-02.webp" alt="GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>定時排程與 MCP 提問二十四日進了 JetBrains 版 Copilot，GitHub 給 Automations 補上 cron 觸發器，也能從執行詳情裡直接停掉正在跑的任務，兩項仍在預覽。同步上線的還有把行內對話未接受的改動一起帶進 Copilot Chat、從遠端連線兩端均能開啟工作階段，以及 MCP 伺服器在工具呼叫中途索要輸入時，以聊天表單或瀏覽器連結回覆並可取消。輔助審批轉為正式可用，企業託管設定一旦開啟沙箱就會停用本地 harness，另可在網路設定裡把內網主機加進繞過代理的名單。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>blog.github.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-25-jetbrains">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-25-jetbrains">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-25-jetbrains">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 24 日</td></tr><tr><th>主體</th><td>GitHub Changelog，Automations cron trigger and more in Copilot for JetBrains</td></tr><tr><th>排程</th><td>Automations 可用 cron 觸發器在特定時間排任務，也能從執行詳情中途停止正在跑的任務，兩項為預覽</td></tr><tr><th>對話與連線</th><td>行內聊天選 Continue in Chat 可把未接受的改動一併帶進 Copilot Chat；遠端連線兩端皆可開啟工作階段，Allow creating new sessions 默認開，共享階段在首則訊息抵達後出現；Try again 可重連遠端而不丟對話</td></tr><tr><th>工具與權限</th><td>Copilot 要求跑工具時可選 Comment 拒絕並給回饋，或 Copy Command 複製檢查；MCP 伺服器在工具呼叫中途索要輸入時，以聊天表單或瀏覽器連結回覆，亦可取消；Assisted approvals 轉為正式可用</td></tr><tr><th>網路與託管</th><td>網路設定可加「No proxy for」讓內網 MCP 伺服器等直連；企業託管設定啟用沙箱會停用本地 harness；共享遠端階段在 IDE 重啟後仍保留</td></tr><tr><th>邊界</th><td>更新只列功能與開關，未給 cron 觸發精度、MCP elicitation 逾時或採用率數據，也沒有與其他 IDE 插件的功能對照</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/" target="_blank" rel="noopener">https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-25-memorax" data-spy="12-25-memorax">
+  <div class="story-meta">
+    <span class="story-folio">06</span>
+    <span class="story-rubric">arXiv 2612.37536</span>
+    
+  </div>
+  <h3 class="story-title">把記憶寫入拆成專用模型，詞元砍掉五成二</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261225/06-12-25-memorax-01.webp" data-group="12-25-memorax" data-index="0" data-caption="⑥ 把記憶寫入拆成專用模型，詞元砍掉五成二 — 圖版 1/2">
+              <img src="cards/20261225/06-12-25-memorax-01.webp" alt="把記憶寫入拆成專用模型，詞元砍掉五成二" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 06.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261225/06-12-25-memorax-02.webp" data-group="12-25-memorax" data-index="1" data-caption="⑥ 把記憶寫入拆成專用模型，詞元砍掉五成二 — 圖版 2/2">
+              <img src="cards/20261225/06-12-25-memorax-02.webp" alt="把記憶寫入拆成專用模型，詞元砍掉五成二" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 06.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>MemoraX 團隊的技術報告把長期代理的記憶寫入獨立成一系列專用模型，以 Qwen3.5-9B 為底座，用語意類別、主體鍵、謂詞鍵、文字與來源編號五個字段約束輸出，先做監督微調，再接兩輪強化學習，獎勵把下游答題質量與輸出長度懲罰綁在一起。第二輪煉出的 Efficient Writer 在三組內部監測集上把序列化記憶詞元總數壓到 Quality Writer 的 47.9%，少了 52.1%，平均離線問答則從 92.49 掉到 89.36，差 3.13 分。私有基準與八項公開基準上，配上兩款寫入器的記憶系統各自拿過最高分，私有基準未公開，單一模型靠提示詞切換兩檔也還停在離線實驗。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://arxiv.org/abs/2612.37536" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>arxiv.org</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-25-memorax">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-25-memorax">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-25-memorax">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 22 日提交，24 日登 Hugging Face Daily Papers 第二（177 贊）</td></tr><tr><th>主體</th><td>arXiv 2612.37536，Learning What to Remember，Dedicated Memory Writers for Long-Term AI Agents，Heng You 等十位作者，MemoraX AI</td></tr><tr><th>方法</th><td>MemoraX-Text-Writer-1.0 以 Qwen3.5-9B 為底座，五字段協議為 bucket_type、subject_key、predicate_key、text、source_ids；內容驅動多路由管線供監督，先 SFT 再接兩輪強化學習，獎勵結合下游答題質量與輸出長度懲罰</td></tr><tr><th>兩檔權衡</th><td>第一側重答題質量得 Quality Writer，第二從前者出發更側重長度得 Efficient Writer；三組內部監測集上，Efficient 的序列化記憶詞元總數降到 Quality 的 47.9%，少 52.1%，平均離線問答從 92.49 降至 89.36，掉 3.13 分</td></tr><tr><th>評測</th><td>私有 MemoraX-MemBench 上 Quality 75.54、Efficient 71.78、SFT 63.92、Qwen3.5-9B 基座 56.54；固定答題模型與裁判後，八項公開基準由配兩款寫入器的記憶系統各自拿下最高分</td></tr><tr><th>邊界</th><td>MemoraX-MemBench 為私有基準，52.1% 與 3.13 分來自三組內部 200 題監測集；單一稠密模型靠系統提示在兩檔間切換仍只是離線實驗，未見第三方復現</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://arxiv.org/abs/2612.37536" target="_blank" rel="noopener">https://arxiv.org/abs/2612.37536</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article>
+    </section>
+
+    <section class="feature-well reveal">
+            <div class="feature-header">
+              <h2>深度專欄 · Feature Essays</h2>
+              <span>DEEP DIVES · 每日兩篇</span>
+            </div>
+            <article class="essay reveal" id="lect-01" data-spy="lect-01">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 01</span>
+    <span class="essay-stat">950 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">「Lean 已證明」離工程安全還差什麼，逐條讀 Anthropic 的二百二十二份密碼學筆記</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/" target="_blank" rel="noopener">https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">讀完能照做 · 寫清邊界 · 三個月不過時</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">Symbolic Software 十二月二十三日把 Anthropic 上一個月放出的二百二十二份 Claude 密碼學筆記逐份對了一遍，挑出十處最刺眼的落差。讀完能拿走一把查閱這類「Lean 已證明」材料的尺子，先核對歸約代價、定義是否忠於標準、威脅模型是否覆蓋真實硬體，再決定要不要拿它做選型依據。</p><p>第一處落差出在 Note 000007。這份筆記要給 NIST 後量子簽名標準 ML-DSA 的 x86-64 與 AArch64 二進位字節做 Lean 安全證明，語氣像把抗量子底氣一次補齊。翻到自帶的 SOUNDNESS.md，多項式預言機下的量子歸約最多 2^165 次域乘法，ML-DSA-87 升到 2^167；直接瓦解 ML-DSA-44 的 MLWE 則是 2^112，同檔 MSIS 為 2^107.6，都比這條歸約便宜。同一份還把強不可偽造性依賴的 MSIS 範數界從 380,930 放寬到 445,441，放鬆了 17%，生成的 C 程式碼沒有不可偽造性與密鑰擦除聲明，也沒有定理把二進位呼叫模型接到官方 Sail 處理器規範。</p><p>把這條線往下推，會得到一條能反覆使用的判斷。形式化證明只保證結論從給定的定義與假設推出，定義和假設本身是否等於標題承諾的東西，得另外核。Note 000014 把 88 份密碼學標準逐條抄進 Lean，供另外十三份筆記當可信定義引用，自審兩輪又補出 1,711 項此前遺漏的條件、常量與前置條件，捕獲再捕獲估計仍有 80 到 170 項沒寫進文件。作者故意刪掉 84 條真實條件測試逐行覆核，漏掉 41 條，接近一半。規範做得夠小、人能整份讀完才談得上可信，批量生成八十八份再指望遺漏互相抵消，風險落在最容易被跳過的邊界條件上。</p><p>就算定義對上了，抽象機器與真實晶片之間還隔著一層。Note 000003 宣稱 ML-KEM、ML-DSA 與 SHA-3 的 C 與組合語言實作在 Note 000015 的模型上滿足常數時間，同一份筆記的硬體測試目錄卻記著 Apple M2 的 GoFetch 預取器直接作用在解密後的 ML-KEM-768 訊息上。攻擊者把選定的快取地址藏進明文時，探測命中率 25% 到 26%，對照組只有 0.2% 到 0.9%，開了 Data-Independent Timing 模式也一樣，緩解欄寫的是本程式碼沒有。AMD Zen 5 上常量或稀疏密鑰的 ML-DSA 簽名最多快四個時鐘週期，指向頻率隨秘密數據變化。模型先把推測執行、硬體預取與頻率節流假設掉了，C 層編譯出的機器碼也只測過沒證明。</p><p>Note 000088 把距離推得更遠。它宣稱在具體規模上做到無條件密鑰協商，實際是 Alice 與 Bob 花 2^43 個邏輯門、傳輸 253 GB 隨機串，只換來竊聽者多 7% 的門開銷，4.65 對 4.34；帶 RAM 的普通電腦回讀 185 MB，用 2^34 次位元運算就能恢復密鑰，比合法雙方少 512 倍，差距直接抹平，連筆記自己的 README 都寫七個百分點做不了保護。要拿這批材料做工程判斷，照這條順序問就夠，歸約有沒有總時間界、假設放寬了多少、規範有沒有逐條對齊標準正文、威脅模型算不算 RAM 與通訊成本、常數時間證明落在哪一代晶片上。</p><p>邊界得攤明。這是 Symbolic Software 一家之言，十個案例是從二百二十二份裡挑出的最差樣本，不能代表全體，作者也承認部分純數學與複雜度筆記檢查起來是乾淨的。十二月初 Anthropic 另有一篇客座文章展示用 Lean 核心糾偏的工程做法，兩篇對讀更能看清證明與規範各管哪一段。看到 proved in Lean 徽章時，先回去讀 SOUNDNESS.md 與硬體實測，別把徽章當成安全結論。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>Symbolic Software 原文第 1 節 Note 000007 的 SOUNDNESS.md 歸約成本對照，以及第 4 節 Note 000003 的 bench/dmp/README.md 硬體實測，兩處都把標題承諾與自報數字放在同一份倉庫裡。</p>
+        </aside>
+  <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-lect-01">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-lect-01">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 23 日</td></tr><tr><th>主體</th><td>Symbolic Software，Making sense of Anthropic's crypto dump；審查對象為 Anthropic 十二月一次性放出的 222 份 Claude 撰寫密碼學與數學筆記，多數附 Lean 4 形式化</td></tr><tr><th>取樣</th><td>作者逐份讀過論文、LaTeX 證明、SOUNDNESS.md、試算表、硬體測試與 Lean 陳述，挑出十個最差案例</td></tr><tr><th>歸約代價</th><td>Note 000007 的 ML-DSA 多項式預言機量子歸約最多 2^165 次域乘法，ML-DSA-87 為 2^167，慢於直接破解 ML-DSA-44 的 MLWE 2^112 與 MSIS 2^107.6；強不可偽造性把 MSIS 範數界從 380,930 放寬到 445,441（17%），C 碼無不可偽造性或密鑰擦除聲明</td></tr><tr><th>規範遺漏</th><td>Note 000014 把 88 份標準逐條轉進 Lean，另有 13 份筆記以其為可信定義；兩輪閱讀補出 1,711 項遺漏，捕獲再捕獲估計仍有 80 至 170 項未記錄；故意刪 84 條條件時逐行覆核漏掉 41 條</td></tr><tr><th>硬體實測</th><td>Note 000003 號稱常數時間，Apple M2 的 GoFetch 在解密 ML-KEM-768 訊息上命中 25% 至 26%（對照 0.2% 至 0.9%），啟用 Data-Independent Timing 仍如此；AMD Zen 5 常量密鑰 ML-DSA 簽名最多快 4 個時鐘週期。Note 000015 的抽象 CPU 模型假設掉推測執行、資料相關預取與頻率節流，C 層編譯出的機器碼只測未證</td></tr><tr><th>玩具模型</th><td>Note 000088 傳 253 GB 隨機串、耗 2^43 邏輯門只換竊聽者多 7% 門開銷（4.65 對 4.34），帶 RAM 的普通電腦回讀 185 MB、用 2^34 次位元運算就能恢復密鑰，比合法雙方少 512 倍</td></tr><tr><th>邊界</th><td>第三方觀點且只取十個最差案例，作者承認部分純數學與複雜度筆記檢查乾淨；形式化證明只保證結論由定義與假設推出，不替代硬體與威脅模型判斷</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/" target="_blank" rel="noopener">https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+</article><article class="essay reveal" id="lect-02" data-spy="lect-02">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 02</span>
+    <span class="essay-stat">793 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">萬分之一誤報該怎麼讀，從 Pangram 4.2 看 AI 文本檢測器的使用邊界</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://www.pangram.com/research/model-card/pangram-4-2" target="_blank" rel="noopener">https://www.pangram.com/research/model-card/pangram-4-2</a> · <a class="inline-url" href="https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/" target="_blank" rel="noopener">https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">讀完能照做 · 寫清邊界 · 三個月不過時</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">Pangram 十二月二十三日放出 4.2 版模型卡，把 GPT-6.3 Astra 在最難基準上的漏檢率從 7.1% 壓到 2.2%，長篇創意寫作的漏檢率從 48% 降到 0.3%。讀完能拿走一套送入文本與判讀結果的操作清單，以及高風險場景裡該停在哪一步。</p><p>先把分母攤開。官方的主口徑誤報率 0.0107% 建立在一百萬篇 2022 年以前的英文 FineWeb 文件上，每篇 50 到 3,000 詞，全是自然語言散文；另在 104 種語言的 996,273 篇 FineWeb2 文件上報 0.007%。漏檢率那欄是 126,846 篇由十二款前沿模型生成的合成文本，整體 1.77%，按模型分開落在 97.1% 到 99.2% 的檢出率。判定口徑也寫得清楚，純人類文本被判成不是百分之百人類，就算一次誤報；純 AI 文本被判成不是百分之百 AI，才算漏檢。模型卡同時把程式碼、標記語言、機器翻譯、語音轉寫、數學式、詩歌與食譜列在範圍之外，法律意見的專項漏檢率則有 23%。</p><p>XDA 主筆 Adam Conway 花了三個月做獨立覆測，給出同一把尺子在真實文本上的晃動幅度。他隨機抽自己 2025 年十九篇有 CMS 修訂記錄的專欄，六篇被標出含 AI 內容，約三成二。一段文字把年份從 2026 改成 2019，AI 分數從 74.66% 落到 13.61%；另一篇股權訴訟文章在 4.0 與 4.1 兩版分別拿到 73.11% 與 55.80%。最難忽視的是格式帶來的翻轉，用 Pangram 自己的複製按鈕把 14 個不換行空格換成普通空格，同一段 17,565 字元的文本 AI 分數從 42.42% 跳到 74.26%；把 5 個直撇號換成彎撇號，一篇 316 詞文章的 AI 分數直接從 21.39% 歸零。</p><p>把兩邊對起來，能推出一條實用判斷。0.0107% 描述的是清洗過、年份靠前、體裁單一的英文散文，拿去估計普通職場或校園文件的誤報率會失真。分類器對年份、標點、空格與 PDF 匯出器都敏感，句子級高亮又會因為別處改動而翻轉，分數適合當初篩線索，拿去認定抄襲或代寫則會出事。真要拿它進流程，可照官方最佳實踐做，只掃 50 詞以上、以完整句子寫成的自然語言散文，先去掉頁眉頁腳、目錄、推薦縮略圖與圖表標籤，優先用純文字或 .docx 而非 PDF，PDF 結果一律覆核，並把程式碼、翻譯、轉寫、詩歌與食譜直接踢出掃描範圍。</p><p>邊界兩邊都寫得明白。Pangram 自己承認模型有非零錯誤率，並在倫理說明裡列出誤報可能帶來的名譽與情緒傷害，法律意見 23% 的漏檢率也直接印在模型卡上。XDA 的調查是單一作者對單一產品的獨立測試，Pangram 對部分追問拒絕進一步評論，這些數字不能外推到別家檢測器，也沒有第三方大規模復現。落在學校、招聘與法庭這類高代價場景，檢測器可以幫忙挑出需要人工對話的段落，判斷權仍得回到寫作過程證據與當事人說明上。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>Pangram 4.2 模型卡的 Headline Accuracy 與 Domain Recall 兩張表，對照 XDA 文中第 9 節 14 個不換行空格的複現步驟，就能看懂口徑與實作之間的落差。</p>
+        </aside>
+  <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-lect-02">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-lect-02">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>Pangram 4.2 模型卡 2026 年 12 月 23 日；XDA 獨立調查 12 月 21 日</td></tr><tr><th>主體</th><td>Pangram Labs（Ben Glickenhaus 等五人）與 XDA 主筆 Adam Conway</td></tr><tr><th>官方更新</th><td>GPT-6.3 Astra 最難基準漏檢率由 4.1 的 7.1% 降到 2.2%，長篇創意寫作從 48% 壓到 0.3%，11 個人工寫作域合併誤報率由 0.014% 縮到 0.009%；修復罕見 Unicode 字符造成的分數擾動</td></tr><tr><th>主口徑</th><td>英文誤報率 0.0107% 建立在 1,000,000 篇 2022 年前 FineWeb 文件上，每篇 50 至 3,000 詞；多語 0.007% 取自 104 種語言的 996,273 篇 FineWeb2；漏檢率 1.77% 的樣本為 12 款模型生成的 126,846 篇合成文檔，單模型檢出率 97.1% 至 99.2%</td></tr><tr><th>判定與範圍</th><td>誤報指純人工文本被判成非百分之百人類，漏檢指純 AI 文本被判成非百分之百 AI；50 詞以上自然語言散文之外的程式碼、標記、翻譯、轉寫、目錄、圖表文字、數學式、詩歌與食譜均在範圍外；留出 AI 法律意見漏檢 23%</td></tr><tr><th>獨立覆測</th><td>Conway 隨機抽本人 2025 年 19 篇有 CMS 修訂記錄的專欄，6 篇被標含 AI；一段文字年份 2026 改 2019 使分數由 74.66% 降至 13.61%；Pangram 自身複製按鈕替換 14 個不換行空格，17,565 字元文本由 42.42% 升至 74.26%；5 個直撇號改彎撇號使 316 詞文章由 21.39% 降至 0%</td></tr><tr><th>邊界</th><td>Pangram 承認非零錯誤率及誤報的名譽與情緒傷害；XDA 為單作者獨立測試，Pangram 對部分追問拒絕評論，數字不可外推至別家檢測器</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://www.pangram.com/research/model-card/pangram-4-2" target="_blank" rel="noopener">https://www.pangram.com/research/model-card/pangram-4-2</a> · <a class="inline-url" href="https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/" target="_blank" rel="noopener">https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+</article>
+          </section>
+  </main>
+</div>
+
+<nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
+
+<footer class="foot">
+  <p><strong>EveryNews.</strong> · Issue No.046 · 每日 AI 讀報雜誌</p>
+  <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
+</footer>
+
+<button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-sheet">
+    <div class="sheet-head"><strong>本期目錄 · Issue No.046</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#12-25-openaisound" data-toc="12-25-openaisound"><span class="toc-no">01</span><span>音效上線當天，Codex 把原創 MIDI 譜曲一起關了</span></a></li><li><a class="toc-link" href="#12-25-msaof" data-toc="12-25-msaof"><span class="toc-no">02</span><span>五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開</span></a></li><li><a class="toc-link" href="#12-25-websitebench" data-toc="12-25-websitebench"><span class="toc-no">03</span><span>七十個網站四萬六千條測試，交互流程只過兩成一</span></a></li><li><a class="toc-link" href="#12-25-goldenlib" data-toc="12-25-goldenlib"><span class="toc-no">04</span><span>七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口</span></a></li><li><a class="toc-link" href="#12-25-jetbrains" data-toc="12-25-jetbrains"><span class="toc-no">05</span><span>GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot</span></a></li><li><a class="toc-link" href="#12-25-memorax" data-toc="12-25-memorax"><span class="toc-no">06</span><span>把記憶寫入拆成專用模型，詞元砍掉五成二</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>「Lean 已證明」離工程安全還差什麼，逐條讀 Anthropic 的二百二十二份密碼學筆記</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>萬分之一誤報該怎麼讀，從 Pangram 4.2 看 AI 文本檢測器的使用邊界</span></a></li>
+         </ul>
+
+  </div>
+</div>
+
+<div class="lightbox" id="lb" aria-hidden="true">
+  <button type="button" class="lb-close" id="lb-close" aria-label="關閉">×</button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一張">‹</button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一張">›</button>
+  <div class="lb-bar" id="lb-cap"></div>
+</div>
+
+<div class="toast" id="toast">已複製連結</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var tBtn = document.getElementById('theme-toggle');
+  var tLab = document.getElementById('theme-label');
+  function toggleTheme(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('everynews-theme', next); } catch(e){}
+    syncThemeLabel();
+  }
+  function syncThemeLabel(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (tLab) tLab.textContent = dark ? '紙本' : '夜讀';
+  }
+  syncThemeLabel();
+  if (tBtn) tBtn.addEventListener('click', toggleTheme);
+
+  var pBar = document.getElementById('progress-bar');
+  var pTxt = document.getElementById('read-pct');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / h) * 100))) : 0;
+    if (pBar) pBar.style.width = pct + '%';
+    if (pTxt) pTxt.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reveals = document.querySelectorAll('.reveal');
+  var spyTargets = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+  var activeSpyIdx = 0;
+
+  if ('IntersectionObserver' in window) {
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          revObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el){ revObs.observe(el); });
+
+    var tocLinks = document.querySelectorAll('[data-toc]');
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = en.target.getAttribute('data-spy');
+          var found = spyTargets.indexOf(en.target);
+          if (found !== -1) activeSpyIdx = found;
+          tocLinks.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('data-toc') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px' });
+    spyTargets.forEach(function(el){ spyObs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  document.querySelectorAll('.dossier-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.dossier');
+      var open = box.getAttribute('data-open') === 'true';
+      box.setAttribute('data-open', open ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-on'); }, 1800);
+  }
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var hash = btn.getAttribute('data-copy') || '';
+      var url = location.origin + location.pathname + hash;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ showToast('已複製本節連結'); });
+      } else {
+        location.hash = hash;
+        showToast('已定位至本節');
+      }
+    });
+  });
+
+  var drawer = document.getElementById('mobile-drawer');
+  var fab = document.getElementById('fab-toc');
+  var sClose = document.getElementById('sheet-close');
+  function closeDrawer(){ if (drawer) drawer.classList.remove('is-open'); }
+  if (fab && drawer) fab.addEventListener('click', function(){ drawer.classList.add('is-open'); });
+  if (sClose) sClose.addEventListener('click', closeDrawer);
+  if (drawer) {
+    drawer.addEventListener('click', function(e){
+      if (e.target === drawer || e.target.closest('[data-toc]')) closeDrawer();
+    });
+  }
+
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lbClose = document.getElementById('lb-close');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var curIdx = -1;
+
+  function openAt(idx){
+    if (!shots.length || idx < 0 || idx >= shots.length) return;
+    curIdx = idx;
+    var a = shots[curIdx];
+    lbImg.src = a.getAttribute('href') || a.querySelector('img').src;
+    lbCap.textContent = (a.getAttribute('data-caption') || '') + '  ·  全刊圖版 ' + (curIdx + 1) + ' / ' + shots.length;
+    lb.classList.add('is-open');
+    lbPrev.style.display = shots.length > 1 ? '' : 'none';
+    lbNext.style.display = shots.length > 1 ? '' : 'none';
+  }
+  function closeLb(){ lb.classList.remove('is-open'); curIdx = -1; }
+  shots.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); openAt(i); });
+  });
+  if (lbPrev) lbPrev.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx - 1 + shots.length) % shots.length); });
+  if (lbNext) lbNext.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx + 1) % shots.length); });
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  if (lb) lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) || '';
+    if (lb && lb.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') openAt((curIdx - 1 + shots.length) % shots.length);
+      if (e.key === 'ArrowRight') openAt((curIdx + 1) % shots.length);
+      return;
+    }
+    if (/INPUT|SELECT|TEXTAREA/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 't' || e.key === 'T') { toggleTheme(); showToast(root.getAttribute('data-theme') === 'dark' ? '已切換至夜讀模式' : '已切換至紙本模式'); }
+    if ((e.key === 'j' || e.key === 'J') && spyTargets.length) {
+      activeSpyIdx = Math.min(spyTargets.length - 1, activeSpyIdx + 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if ((e.key === 'k' || e.key === 'K') && spyTargets.length) {
+      activeSpyIdx = Math.max(0, activeSpyIdx - 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', function(){
+    var list = window.EVERYNEWS_ISSUES || [];
+    var pager = document.getElementById('issue-pager');
+    if (!pager || !list.length) return;
+    var curFile = '20261225.html';
+    var idx = list.findIndex(function(x){ return x.file === curFile; });
+    if (idx === -1) idx = 0;
+    var prevIssue = list[idx + 1];
+    var nextIssue = idx > 0 ? list[idx - 1] : null;
+    var html = '';
+    if (prevIssue) {
+      html += '<a class="pager-card prev" href="' + prevIssue.file + '"><small>← PREVIOUS ISSUE · 上一刊</small><strong>' + prevIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card prev" href="archive.html"><small>BACK ISSUES · 往期刊物架</small><strong>查看全部歷史期次</strong></a>';
+    }
+    if (nextIssue) {
+      html += '<a class="pager-card next" href="' + nextIssue.file + '"><small>NEXT ISSUE · 下一刊 →</small><strong>' + nextIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card next" href="archive.html"><small>ALL ISSUES · 共 ' + list.length + ' 期 →</small><strong>進入往期刊物架篩選</strong></a>';
+    }
+    pager.innerHTML = html;
+  });
+})();
+</script>
+</body>
+</html>

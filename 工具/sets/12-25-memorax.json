@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.37536 · 12-22",
+  "date": "2026.12.25",
+  "noImageReason": "查過 arXiv 2612.37536 摘要頁，只有文字、作者與專案連結，grab.sh 抓回零張候選，沒有可引用的正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "MEMORY WRITER · 記憶寫入",
+      "kickerTop": "DEDICATED MODEL · 專用模型",
+      "lines": ["記憶寫入拆成模型", "[[詞元砍掉五成二]]"],
+      "by": "MemoraX W1，arXiv 2612.37536，以 Qwen3.5-9B 為底座"
+    },
+    {
+      "type": "before-after",
+      "kicker": "QUALITY VS EFFICIENT · 兩檔權衡",
+      "headline": ["省下半數詞元", "問答掉三點一三分"],
+      "accentLine": 1,
+      "sub": "三組內部 200 題監測集，固定答題模型與裁判。",
+      "segs": [
+        {
+          "label": "Quality Writer",
+          "from": { "box": "SFT 後第一輪強化學習", "tone": "dim" },
+          "arrow": "→",
+          "to": { "box": "離線問答 92.49", "tone": "dim" }
+        },
+        {
+          "label": "Efficient Writer",
+          "from": { "box": "第二輪加重長度懲罰", "tone": "fill" },
+          "arrow": "→",
+          "to": { "box": "詞元少 52.1%，問答 89.36", "tone": "fill" }
+        }
+      ],
+      "verdict": "五字段協議管住結構，MemoraX-MemBench 為私有基準，單模型切檔仍停在離線實驗。"
+    }
+  ]
+}

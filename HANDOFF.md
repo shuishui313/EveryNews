@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-24 08:48　·　批次 2026-12-24　·　everynews-editorial V3
+最后更新　2026-12-25 08:35　·　批次 2026-12-25　·　everynews-editorial V3
 
-- 产物　公开页 `20261224.html` 有（76 KB） · 外置 WebP 配图 `cards/20261224/` 16 张（共 877 KB）
-- 快讯　① 一萬個假技能爬上推薦榜，三家掃描器全給了 PASS　② 分詞與視覺編碼拆出 GPU，Cloudflare 把首字延遲砍掉一半　③ 三十美分買百萬輸入，Kimi 首款 Flash 的 API 還沒開　④ 一份 MoE 切出多檔顯存，半容量保住九成七準確率　⑤ 過了 DRC 不等於扛得住應力，九成五代理版圖輸給人類　⑥ 端側開放模型落後十一個月，編碼與記憶卻差了四倍多
-- 讲解　2 篇（講① 代理式攻擊從預覽頁進門，Cloudflare 把防線挪到流量模式　講② 桌面代理每輪該交給誰跑，WorkX 把共享歷史留在端雲之間）
-- 闸门　`python3 工具/review.py 2026-12-24 --check`　已过
+- 产物　公开页 `20261225.html` 有（79 KB） · 外置 WebP 配图 `cards/20261225/` 16 张（共 989 KB）
+- 快讯　① 音效上線當天，Codex 把原創 MIDI 譜曲一起關了　② 五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開　③ 七十個網站四萬六千條測試，交互流程只過兩成一　④ 七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口　⑤ GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot　⑥ 把記憶寫入拆成專用模型，詞元砍掉五成二
+- 讲解　2 篇（講① 「Lean 已證明」離工程安全還差什麼，逐條讀 Anthropic 的二百二十二份密碼學筆記　講② 萬分之一誤報該怎麼讀，從 Pangram 4.2 看 AI 文本檢測器的使用邊界）
+- 闸门　`python3 工具/review.py 2026-12-25 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-25 · 当日出稿经验
+
+1. 周五窗口出满六条快讯，主源分别是 OpenAI Sound System Card 与 openai/codex issue 70477、Microsoft「Behind the prompts」代理攻击成本、arXiv 2612.39766 的 WebsiteBench、Anthropic David Jordan 的黄金数学库、GitHub JetBrains Copilot 更新与 arXiv 2612.37536 的 MemoraX W1。八套主源 grab.sh 仅 Microsoft 回一张 4 KB 拦截页、黄金数学库回一张历史手稿加几何色块的装饰图，其余回 0 或只有推荐位缩略图，逐条写 noImageReason，全批纯卡片，出稿加 `ALLOW_CARD_ONLY=1`。两篇讲解取自 Symbolic Software 对 Anthropic 222 份密码学笔记的复核与 Pangram 4.2 模型卡对照 XDA 三个月误报调查。
+2. 初稿快讯②④分别 300、304 字越界，讲解① 1031 汉字越界，砍非关键参数后压到 271–279 字与 950 汉字；lint 报三处冒号与四处三项同构，check-post 另报快讯①④⑥都以「二十」起手，逐处改词后红线归零。最终四道闸门全绿，快讯 237–279 字，讲解 950 与 793 汉字。
+3. 十六张卡用十六种页型，首图 bigfact、ledger、overlap、mosaic、cover-split、statement、cover-min、cover 互不撞款。首轮目视查卡发现三处版式字段误用与两处排版问题：`overlap` 的 `rows` 须为 `{k,v}` 对象，写成字串会让三行只剩空横线；`table` 的 `head` 只取前两项分别落左列与右列，第三个表头不会渲染，且中列「ML-DSA 二進位安全證明」折出孤字「明」；`source` 过长会把页脚挤成两行；WebsiteBench 结论条末尾「事。」孤行。分别补齐键值、精简表头与首行、缩短来源、改写结论后重渲，十六张卡全数目视干净。公开页 `20261225.html`（Issue No.046，78.5 KB）与 `cards/20261225/` 十六张 WebP（989 KB）一并提交，台账写入六条，主页与刊物架刷新。推送网页时一并提交 `20261225.html`、`cards/20261225/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-23 · 当日出稿经验
 

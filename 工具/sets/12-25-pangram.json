@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Pangram 4.2 Model Card · XDA · 12-21/23",
+  "date": "2026.12.25",
+  "noImageReason": "查過 Pangram 4.2 模型卡，grab.sh 列出的六張均為正文外推薦位縮略圖，正文只有表格與文字，沒有可引用的資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "AI DETECTION · 文本檢測口徑",
+      "headline": ["萬分之一誤報", "得先讀分母"],
+      "accentLine": 1,
+      "sub": "Pangram 4.2 把 GPT-6.3 Astra 漏檢率從 7.1% 壓到 2.2%，長篇創意寫作從 48% 降到 0.3%。",
+      "hero": { "num": "0.0107%", "unit": "英文主口徑誤報率", "lines": ["100 萬篇 2022 年前 FineWeb 散文", "每篇 50 至 3,000 詞", "法律意見專項漏檢 23%"] },
+      "chips": ["判定口徑為非百分之百人類即算誤報", "程式碼、翻譯、轉寫、詩歌均在範圍外", "XDA 三個月獨立覆測記下格式翻轉"],
+      "note": "模型卡同時列出非零錯誤率與誤報可能造成的名譽及情緒傷害。"
+    },
+    {
+      "type": "stack",
+      "kicker": "FORMAT FRAGILITY · 格式翻轉",
+      "headline": ["換個空格", "分數就跳了三成"],
+      "accentLine": 1,
+      "sub": "XDA 主筆 Adam Conway 以本人有 CMS 修訂記錄的文章做獨立覆測。",
+      "bars": [
+        { "label": "14 個不換行空格換成普通空格", "price": "42.42% → 74.26%", "width": 74 },
+        { "label": "年份 2026 改成 2019", "price": "74.66% → 13.61%", "width": 61 },
+        { "label": "5 個直撇號改彎撇號", "price": "21.39% → 0%", "width": 22, "muted": true }
+      ],
+      "rows": [
+        { "k": "抽樣", "v": "19 篇本人專欄中 6 篇被標含 AI" },
+        { "k": "操作建議", "v": "去頁眉頁腳與圖表標籤，優先用純文字或 .docx" }
+      ],
+      "verdict": "分數適合當初篩線索，高代價場景不能單憑它認定抄襲或代寫。"
+    }
+  ]
+}
