@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "vllm-project/vllm v0.36.0 · 12-25",
+  "date": "2026.12.26",
+  "noImageReason": "查過 GitHub v0.36.0 發布頁，內容是提交摘要與安裝指令表，grab.sh 抓回零張候選，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "INFERENCE STACK · 推理棧",
+      "headline": ["FP8-KV 上 Hopper", "升級先換套件"],
+      "accentLine": 1,
+      "sub": "vLLM 0.36.0 把快取算子與 Rust 前端一起往前推。",
+      "hero": { "num": "1,055", "unit": "commits · 427 位貢獻者" },
+      "chips": ["FlashAttention 4", "NVFP4 KV 快取", "Anthropic /v1/messages"],
+      "note": "默認 wheel 落到 CUDA 13.2，ROCm 10.1 鏡像配 PyTorch 2.14 與 Python 3.14。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "THROUGHPUT · 吞吐增益",
+      "headline": ["算子換掉之後", "端到端跟著動"],
+      "accentLine": 0,
+      "sub": "以下為 v0.36.0 發布說明列出的模型與內核對照。",
+      "cells": [
+        { "n": "+12%", "l": "GLM-5.3-Flash", "d": "Hopper 專用解碼端到端吞吐，官方區間 11.8% 至 12.0%" },
+        { "n": "3.4×", "l": "Humming WNA16", "d": "取代反量化最高增益，區間 1.1 至 3.4 倍" },
+        { "n": "約 3×", "l": "Triton top-k/p", "d": "精確採樣速度提升" }
+      ],
+      "note": "Rust 前端另補分離式 P/D 轉發、beam search 與 gRPC 快取事件串流。",
+      "verdict": "數字出自發布說明，未按單一機型做第三方覆測。"
+    }
+  ]
+}

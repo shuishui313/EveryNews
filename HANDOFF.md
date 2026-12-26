@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-25 08:35　·　批次 2026-12-25　·　everynews-editorial V3
+最后更新　2026-12-26 08:45　·　批次 2026-12-26　·　everynews-editorial V3
 
-- 产物　公开页 `20261225.html` 有（79 KB） · 外置 WebP 配图 `cards/20261225/` 16 张（共 989 KB）
-- 快讯　① 音效上線當天，Codex 把原創 MIDI 譜曲一起關了　② 五天十六億 token、三十美元，攻擊者把代理攻擊成本攤開　③ 七十個網站四萬六千條測試，交互流程只過兩成一　④ 七千七百萬行 Lean 之外，十一庫標出近四千處疑似缺口　⑤ GitHub 把定時觸發與 MCP 提問放進 JetBrains 版 Copilot　⑥ 把記憶寫入拆成專用模型，詞元砍掉五成二
-- 讲解　2 篇（講① 「Lean 已證明」離工程安全還差什麼，逐條讀 Anthropic 的二百二十二份密碼學筆記　講② 萬分之一誤報該怎麼讀，從 Pangram 4.2 看 AI 文本檢測器的使用邊界）
-- 闸门　`python3 工具/review.py 2026-12-25 --check`　已过
+- 产物　公开页 `20261226.html` 有（74 KB） · 外置 WebP 配图 `cards/20261226/` 16 张（共 887 KB）
+- 快讯　① 螞蟻開出 Ling-3.3-flash，智能指數漲十一分卻沒有公開 API　② MCP 官方 git 伺服器修掉憑證洩漏，錯誤訊息不再帶出遠端網址　③ vLLM 0.36.0 把 FP8-KV 搬上 Hopper，升級先過 CUDA 13.2 這關　④ 代理改自己的外殼，RSIBench 在留出題上分出正負八點三三　⑤ 只驗最後一句需求，3DGameAgentBench 抓出二十五個回歸版本　⑥ 每詞元 KV 壓到 2 KB，單張 L4 拉到六十四條並發
+- 讲解　2 篇（講① 代理交接一段話，怎麼把需求悄悄改成了建議　講② 混合模型逐出 KV 就陷入重複循環，ReSink 只改邊界詞元）
+- 闸门　`python3 工具/review.py 2026-12-26 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-26 · 当日出稿经验
+
+1. 圣诞次日窗口一手更新集中在开源模型卡、基建发布与 arXiv 十二月二十五日 Daily Papers，出满六条快讯，主源分别是 inclusionAI Ling-3.3-flash Hugging Face 模型卡、modelcontextprotocol/servers v2.10.0 与 GHSA-wmqp-mjqx-wrvr、vLLM v0.36.0、arXiv 2612.41450 的 RSIBench、arXiv 2612.41291 的 3DGameAgentBench 与 arXiv 2612.40502 的 2KB Token。八套主源 grab.sh 中仅 Ling 模型卡回两张 README 对照图，其中 Intelligence Index 横图为官方数据图且设 `wide: true` 走 16:9 画框，其余逐条写 noImageReason，不需 `ALLOW_CARD_ONLY`。两篇讲解取自 arXiv 2612.40097 的 State in Plain Words 与 arXiv 2612.32186 的 ReSink。
+2. 初稿快讯①②③分别 318、319、327 字越界，砍非关键跑分、提交者与冗词后压到 254 至 271 字；全档 lint 另报七处冒号与快讯③④⑤三项同构，改写自报分数行、替换重复引导词与删去表格标题冒号后归零。四道闸门全绿，快讯 226 至 271 字，讲解 764 与 667 汉字。
+3. 十六张卡用十六种页型，首图 cover-min、statement、cover-split、mosaic、ledger、overlap、bigfact、cover 互不撞款。首轮目视查卡发现 bigfact 的 `unit` 过长把「漂移」挤成孤行、kpi 的连字号数字折行、before-after 的框内文字折出孤字、statement 行尾「文」孤行，逐处缩短单位与框内文案后重渲，十六张卡全数目视干净。公开页 `20261226.html`（Issue No.047，73.9 KB）与 `cards/20261226/` 十六张 WebP（887 KB）一并提交，台账写入六条，主页与刊物架刷新。推送网页时一并提交 `20261226.html`、`cards/20261226/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-25 · 当日出稿经验
 

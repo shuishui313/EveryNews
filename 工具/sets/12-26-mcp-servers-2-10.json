@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "modelcontextprotocol/servers v2.10.0 · 12-25",
+  "date": "2026.12.26",
+  "noImageReason": "查過 GitHub v2.10.0 發布頁與 GHSA-wmqp-mjqx-wrvr 公告頁，兩頁均為純文字與版本表格，grab.sh 抓回零張候選，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "SECURITY ADVISORY · 安全公告",
+      "kicker": "CREDENTIAL LEAK · 憑證洩漏",
+      "headline": ["Git 錯誤訊息", "把令牌帶進上下文"],
+      "accentLine": 1,
+      "lines": [
+        "Git 錯誤原樣帶出遠端網址",
+        "[[帳號與查詢令牌進模型]]",
+        "受影響版本至 2026.12.18"
+      ],
+      "by": "GHSA-wmqp-mjqx-wrvr · 高危，無 CVE 及 CVSS 分數"
+    },
+    {
+      "type": "columns",
+      "kicker": "PATCH NOTES · 升級帳",
+      "headline": ["錯誤改寫", "底線也抬高"],
+      "accentLine": 0,
+      "sub": "v2.10.0 在二十五日深夜發布，mcp-server-git 修復版為 2026.12.25。",
+      "cols2": [
+        { "k": "遮蔽規則", "items": ["所有工具錯誤比照 git_remote 改寫", "URL 帶查詢或片段時連失敗原因一併扣下", "server-filesystem 整檔讀取上限 4 MiB"] },
+        { "k": "升級門檻", "items": ["git 與 time 兩包需 Python 3.11 以上", "MCP Python SDK 升到 2.4.1", "server-memory 與 sequential-thinking 未變動"] }
+      ],
+      "verdict": "舊環境若還在 Python 3.10，直接升級會裝不上。"
+    }
+  ]
+}

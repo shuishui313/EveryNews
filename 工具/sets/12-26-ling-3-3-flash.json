@@ -1,0 +1,31 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "inclusionAI HF Model Card · 12-25",
+  "date": "2026.12.26",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "MODEL RELEASE · 模型發布",
+      "headline": ["同規模漲十一分", "API 還沒開"],
+      "accentLine": 1,
+      "sub": "螞蟻 inclusionAI 二十五日更新 Ling-3.3-flash 模型卡，總參數與上代持平。",
+      "num": "41",
+      "numLabel": "Artificial Analysis 智能指數 v5.1.1，上代為 30",
+      "chips": ["560B 總參數 · 激活 25B", "文字、圖像與影片，1M 上下文", "幻覺率由 34.7% 降到 20.8%"],
+      "note": "分數為模型卡自報，推薦配置為八張 H200 或四張 GB300，官方圖上明寫沒有公開 API。"
+    },
+    {
+      "type": "shot",
+      "image": "img/ling-3-3-flash-02.png",
+      "kicker": "BENCHMARK · 榜單對照",
+      "headline": ["指數排在前列", "入口仍留白"],
+      "accentLine": 0,
+      "cap": "Artificial Analysis Intelligence Index v5.1.1",
+      "caption": "Ling-3.3-flash 拿下 41 分，上代 Ling-3.2-flash 為 30 分，圖上明寫 No publicly available API。",
+      "credit": "huggingface.co",
+      "wide": true,
+      "sub": "同圖中 39 分的 Qwen4-Max 與 31 分的 Muse Glimmer 1.5 也在隊列裡，排名出自官方模型卡。",
+      "verdict": "SkillsBench 八十七題改過三十二題評分或題面，榜上分數仍待第三方覆跑。"
+    }
+  ]
+}

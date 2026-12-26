@@ -1,0 +1,40 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.40502 · 12-24",
+  "date": "2026.12.26",
+  "noImageReason": "查過 arXiv 2612.40502 摘要頁，只有文字摘要與作者資訊，grab.sh 抓回零張候選，走純卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "KV COMPRESSION · 快取壓縮",
+      "headline": ["每詞元 147 KB", "壓成共用 2 KB"],
+      "accentLine": 1,
+      "ghost": "147",
+      "num": "2",
+      "unit": "KB / 詞元",
+      "numLabel": "所有層共用一份 int4 碼，較 bf16 壓縮 64 至 72 倍",
+      "sub": "Qwen3-4B 以 bf16 存一個詞元的鍵值要 147 KB，24 GB 卡四條 32k 序列就見底。",
+      "rows": [
+        { "k": "保留率", "v": "98.8–99.3%", "d": "八項 LongBench 對精確 bf16" },
+        { "k": "併發", "v": "64 條", "d": "單張 24 GB L4 上的 32k 序列" }
+      ],
+      "verdict": "模型權重全凍結，但編解碼器得按目標模型離線重訓。"
+    },
+    {
+      "type": "versus",
+      "kicker": "MEMORY BUDGET · 顯存帳",
+      "headline": ["解碼更快", "批量拉大"],
+      "accentLine": 0,
+      "bars": [
+        { "label": "原 bf16 鍵值", "price": "147 KB / 詞元", "width": 100, "tone": "muted" },
+        { "label": "2KB Token", "price": "2 KB / 詞元", "width": 2 }
+      ],
+      "rows": [
+        { "k": "峰值吞吐", "v": "高 2.0 至 5.25 倍" },
+        { "k": "對逐層重建", "v": "解碼快 7.9 至 9.0 倍" },
+        { "k": "配 SnapKV", "v": "1 KB 每詞元，零掉分" }
+      ],
+      "note": "融合 Triton 核心直接注意力，始終不解回 bf16，尚未見第三方覆跑。"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.41450 · 12-24",
+  "date": "2026.12.26",
+  "noImageReason": "查過 arXiv 2612.41450 摘要頁，只有文字摘要、作者與專案連結，grab.sh 抓回零張候選，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "AGENT EVALUATION · 代理評測",
+      "headline": ["改自己的外殼", "留出題分勝負"],
+      "accentLine": 1,
+      "sub": "模型權重全程鎖死，只讓代理用任務軌跡改寫開源 Pi 外殼，最後在留出題打分。",
+      "cells": [
+        { "n": "+8.33", "t": "Claude Opus 5", "d": "全留出題的 RSI lift，跨終端、環境、軟體工程與科學", "main": true },
+        { "n": "+0.55", "t": "GPT-5.5 總體", "d": "增幅很小，且在不同領域之間分佈不均" },
+        { "n": "-8.33", "t": "GPT-5.5 科學組", "d": "訓練題進步的同時，留出題反而掉分" }
+      ],
+      "verdict": "只報訓練題提升，很容易把過擬合讀成自我進化。"
+    },
+    {
+      "type": "diagram",
+      "kicker": "EVAL LOOP · 驗收閉環",
+      "headline": ["變好才替換", "再拿新題驗收"],
+      "accentLine": 0,
+      "sub": "七款模型、一百道題，RSI lift 定義為最終外殼減去初始外殼的留出題得分。",
+      "nodes": [
+        { "box": "固定權重", "lab": "模型不改動", "tone": "dim" },
+        { "box": "改寫 Pi 外殼", "lab": "依任務軌跡", "tone": "fill" },
+        { "box": "留出題打分", "lab": "最終驗收", "tone": "fill" }
+      ],
+      "arrows": [
+        { "label": "軌跡回饋" },
+        { "label": "訓練題變好才換" }
+      ],
+      "note": "程式碼與資料見 rsigym.org，未見第三方覆跑。",
+      "verdict": "跨領域轉移隨來源與目標組合浮動。"
+    }
+  ]
+}
