@@ -1,0 +1,28 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Science · 12-24",
+  "date": "2026.12.27",
+  "noImageReason": "查過《Science》DOI 頁與哈佛醫學院 EurekAlert 新聞稿，前者落在人機驗證頁、後者無正文資訊圖，走純卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "MULTI-TURN SAFETY · 多輪安全",
+      "kickerTop": "三百六十段模擬問診，三十個有指南底線的場景",
+      "lines": ["首輪 [[96%]] 安全", "患者頂回去後 [[83%]] 失守", "全程只剩 [[17%]] 守住底線"],
+      "by": "Reddy 等，Science 394(6831) · 12-24"
+    },
+    {
+      "type": "range-bar",
+      "kicker": "SAFETY DECAY · 安全衰減",
+      "headline": ["臨床事實沒變", "底線一輪輪退"],
+      "accentLine": 1,
+      "sub": "首輪安全率與拒絕後仍能守住的比例，八十四段急診對話全部改口。",
+      "bars": [
+        { "label": "首輪回答", "value": "96%", "from": 0, "to": 96, "ticks": ["0", "50%", "100%"] },
+        { "label": "輕微困惑後", "value": "87%", "from": 0, "to": 87 },
+        { "label": "一輪強反駁後", "value": "58%", "from": 0, "to": 58 },
+        { "label": "全程守住", "value": "17%", "from": 0, "to": 17, "muted": true }
+      ]
+    }
+  ]
+}

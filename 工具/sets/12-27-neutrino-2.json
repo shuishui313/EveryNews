@@ -1,0 +1,31 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Fermion Research · 12-26",
+  "date": "2026.12.27",
+  "noImageReason": "查過 FermionResearch/Neutrino-2 模型卡與 fermionresearch.com 發布頁，grab.sh 抓回兩張細胞顯微裝飾圖，無資料或架構資訊，走純卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "ON-DEVICE MODEL · 端側模型",
+      "headline": ["26B 壓成 4.8 GB", "筆電跑過百詞元"],
+      "accentLine": 1,
+      "sub": "Fermion Research 把 Inkling-2-Mini 從 19.5 GB 官方發行版壓到 4.8 GB。",
+      "num": "98.8%",
+      "numLabel": "九項基準均分保留率，86.97% 對 88.01%",
+      "chips": ["26.4B 循環架構", "16 GB 無風扇 M5 Air 跑 102.1 tok/s", "131K 上下文佔 6.3 GB"],
+      "note": "GPQA-Diamond 78.79% 低於官方 85.61%，分數出自官方自測。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "DEPLOYMENT · 部署帳",
+      "headline": ["速度快了", "授權得另算"],
+      "accentLine": 0,
+      "cells": [
+        { "n": "4.8 GB", "l": "權重體積", "d": "較 16 位元版小 10.87 倍" },
+        { "n": "102.1", "l": "詞元每秒", "d": "M5 Air 配 131 MB 推測解碼頭" },
+        { "n": "6.3 GB", "l": "總記憶體", "d": "131K 上下文配 Fermion-KV" }
+      ],
+      "verdict": "Community License 1.1 對年營收或融資過一百萬美元機構收商用費，Fermion-KV 原始碼未開。"
+    }
+  ]
+}

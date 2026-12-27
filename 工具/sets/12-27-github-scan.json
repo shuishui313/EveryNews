@@ -1,0 +1,21 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "GitHub Changelog · 12-26",
+  "date": "2026.12.27",
+  "noImageReason": "查過 GitHub Changelog 2026-12-26 條目頁，grab.sh 抓回零張候選，純文字公告走卡片。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "SECRET SCANNING · 密鑰防線",
+      "headline": ["六種新偵測器", "三種預設擋推送"],
+      "accentLine": 1,
+      "sub": "GitHub 二十六日擴大密鑰掃描，推送保護的預設名單同步加厚。",
+      "rows": [
+        { "k": "預設攔截", "v": "3 種", "d": "Anthropic OAuth 存取、客戶端與刷新權杖" },
+        { "k": "僅告警", "v": "3 種", "d": "Baseten、LogicMonitor 與 Stone 密鑰", "on": true },
+        { "k": "合作通報", "v": "Baseten", "d": "公開倉掃到即通知發行方撤換" }
+      ],
+      "note": "公開倉免費，私有與內部倉需 GitHub Secret Protection 授權。"
+    }
+  ]
+}

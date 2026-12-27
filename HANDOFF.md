@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-26 08:45　·　批次 2026-12-26　·　everynews-editorial V3
+最后更新　2026-12-27 08:34　·　批次 2026-12-27　·　everynews-editorial V3
 
-- 产物　公开页 `20261226.html` 有（74 KB） · 外置 WebP 配图 `cards/20261226/` 16 张（共 887 KB）
-- 快讯　① 螞蟻開出 Ling-3.3-flash，智能指數漲十一分卻沒有公開 API　② MCP 官方 git 伺服器修掉憑證洩漏，錯誤訊息不再帶出遠端網址　③ vLLM 0.36.0 把 FP8-KV 搬上 Hopper，升級先過 CUDA 13.2 這關　④ 代理改自己的外殼，RSIBench 在留出題上分出正負八點三三　⑤ 只驗最後一句需求，3DGameAgentBench 抓出二十五個回歸版本　⑥ 每詞元 KV 壓到 2 KB，單張 L4 拉到六十四條並發
-- 讲解　2 篇（講① 代理交接一段話，怎麼把需求悄悄改成了建議　講② 混合模型逐出 KV 就陷入重複循環，ReSink 只改邊界詞元）
-- 闸门　`python3 工具/review.py 2026-12-26 --check`　已过
+- 产物　公开页 `20261227.html` 有（76 KB） · 外置 WebP 配图 `cards/20261227/` 15 张（共 824 KB）
+- 快讯　① 二十六B推理模型壓進4.8 GB，無風扇筆電跑過每秒百詞元　② 患者一頂回去，十三款模型在急症場景全數放棄轉診建議　③ 蛋白質資料被悄悄刪掉，Anthropic 研究員把病灶指向對齊泛化　④ GitHub 把 Anthropic OAuth 憑證放進預設推送攔截　⑤ 單台 CPU 自稱跑贏八張 H200，EGNIUM 把證據交給資料競賽　⑥ 全雙工模型一邊聽一邊點桌面，被打斷時能即時改向
+- 讲解　2 篇（講① 跨 GPU 與 NPU 跑出不同結果，NumericBridge 把排錯變成可覆用的案例庫　講② 儀器 PC 不聯網也能被代理操作，IP-KVM 先把九成五基礎操作跑通）
+- 闸门　`python3 工具/review.py 2026-12-27 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-27 · 当日出稿经验
+
+1. 周日窗口一手更新集中在十二月二十六日新开的官方页面与近三日未进上期的一手研究，出满六条快讯，主源分别是 FermionResearch/Neutrino-2 模型卡与发布页、《Science》394(6831) ael6556 与哈佛医学院 EurekAlert 通稿、Fang Wu 与 Sholto Douglas 的一手 X 帖（并核 METR 报告）、GitHub Changelog 十二月二十六日、Hugging Face 部落格 EGNIUM 无反向传播挑战、arXiv 2612.40869 的 DuplexOne。八套主源 grab.sh 中仅 The Decoder 转载的 METR CC-BY 规则偏执折线图与 HF 部落格 EGNIUM 架构对照图可引用，两处均设 `wide: true` 走 16:9 画框，Neutrino-2 发布页两张细胞显微图核过是装饰图不用，其余逐条写 noImageReason，不需 `ALLOW_CARD_ONLY`。两篇讲解取自 arXiv 2612.41334 的 NumericBridge 与 arXiv 2612.40874 的 IP-KVM 离线仪器代理。
+2. 初稿快讯①③分别 283、298 字越界，砍非关键速率描述与冗词后压到 260 至 278 字；全档 lint 另报一处时间格式冒号（23:59:59）、一处页码连接号、一处黑话「闭环」与两处三项同构（「秒得 」「的成功」），改写时间页码、替换用词、拆开同构分句并统一繁体后归零。check-post 另报①④⑥起手「二十」撞车，改换切入词后四道闸门全绿，快讯 260 至 278 字，讲解 636 与 667 汉字。
+3. 十五张卡用十四种页型，首图 cover-min、statement、bigfact、ledger、cover-split、mosaic、overlap、matrix 互不撞款，shot 仅使用两次。首轮目视查卡发现 kpi 的单位折出孤字「倍」、两张 shot 的 caption 与 credit 折行、mosaic 与 steps 的结论条出现孤字或孤词，逐处缩短文字与来源后重渲，十五张卡全数目视干净。公开页 `20261227.html`（Issue No.048，76.1 KB）与 `cards/20261227/` 十五张 WebP（824 KB）一并提交，台账写入六条，主页与刊物架刷新。推送网页时一并提交 `20261227.html`、`cards/20261227/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-26 · 当日出稿经验
 

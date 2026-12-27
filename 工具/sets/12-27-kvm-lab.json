@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.40874 · 12-24",
+  "date": "2026.12.27",
+  "noImageReason": "查過 arXiv 2612.40874 摘要頁，grab.sh 抓回零張候選，走純卡片。",
+  "slides": [
+    {
+      "type": "matrix",
+      "kicker": "IP-KVM AGENTS · 外接儀器代理",
+      "headline": ["儀器 PC 不聯網", "基礎操作先跑通九成五"],
+      "accentLine": 1,
+      "sub": "代理只經 HDMI 看畫面、經 USB 發鍵鼠，儀器 PC 不裝軟體。459 項單步任務由手冊生成。",
+      "groups": [
+        { "label": "Claude Opus 5.5 三套平均", "value": "95.0", "filled": 95, "tone": "on" },
+        { "label": "GLM-5.3-Flash 三套平均", "value": "71.7", "filled": 72 }
+      ],
+      "note": "Gatan 94.2% / PPMS 96.8% / Micro-Manager 95.8%，硬體操作全數排除。"
+    },
+    {
+      "type": "table",
+      "kicker": "DEPLOYMENT LIMIT · 上線門檻",
+      "headline": ["單步很準", "連做二十步只剩三成六"],
+      "accentLine": 1,
+      "sub": "作者明說尚未接過任何線上儀器，也沒有即時連續控制。",
+      "head": ["觀測項", "數字", "口徑"],
+      "rows": [
+        { "a": "20 連步成功率", "b": "36%", "c": "按單步 95% 獨立相乘", "hot": true },
+        { "a": "KVM 通道延遲", "b": "+0.25 秒", "c": "每步，擋住快速回饋迴路" },
+        { "a": "Claude 單次成本", "b": "約 100 萬 token", "c": "中位 30 個鍵鼠動作" },
+        { "a": "GLM 誤報成功", "b": "30 / 130", "c": "失敗任務中自報成功次數" }
+      ],
+      "verdict": "一次失手覆蓋顯微鏡組態檔，提示詞擋不住，需代理之外的確定性門檻。"
+    }
+  ]
+}

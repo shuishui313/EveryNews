@@ -1,0 +1,29 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Hugging Face · 12-26",
+  "date": "2026.12.27",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "BACKPROP-FREE · 無反向傳播",
+      "headline": ["一台 CPU 自稱", "跑贏八張 H200"],
+      "accentLine": 1,
+      "sub": "VIDRAFT 的 EGNIUM 挑戰賽上線，參賽者只交訓練資料，引擎固定。",
+      "hero": { "num": "959", "unit": "分" },
+      "chips": ["單台 8 vCPU、32 GB，103 至 139 秒", "8× H200 反向傳播 933 分", "1× H200 跑 EGNIUM 11 秒得 940 分"]
+    },
+    {
+      "type": "shot",
+      "image": "img/12-27-egnium-02.png",
+      "kicker": "VENDOR MEASUREMENT · 自測口徑",
+      "headline": ["同訓練檔同測題", "引擎與評分全歸主辦方"],
+      "accentLine": 1,
+      "cap": "The EGNUM architecture · 4,096 題對照",
+      "caption": "同檔同測題，CPU 103 秒 959 分、單張 H200 11 秒 940 分、八張 H200 反向傳播 169 至 174 秒 933 分。",
+      "credit": "huggingface.co",
+      "wide": true,
+      "sub": "模型規模、層數、基線超參數與題目構成均未公開，無獨立第三方稽核。",
+      "verdict": "賽季至 2027 年 3 月 31 日，總獎金三千美元，提交資料會被保存並用於訓練。"
+    }
+  ]
+}

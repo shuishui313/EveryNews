@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.40869 · 12-24",
+  "date": "2026.12.27",
+  "noImageReason": "查過 arXiv 2612.40869 摘要頁，grab.sh 抓回零張候選，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "FULL DUPLEX · 全雙工代理",
+      "headline": ["一邊聽一邊點桌面", "插話時能中途改向"],
+      "accentLine": 1,
+      "sub": "DuplexOne 把語音、即時畫面、工具與圖形介面放進同一條時間軸。",
+      "cells": [
+        { "n": "9.5B", "t": "全雙工模型", "d": "三階段訓練，含真實 Ubuntu 桌面線上強化學習", "main": true },
+        { "n": "55%", "t": "Pass@1", "d": "Full-Duplex-Bench v3 語音工具呼叫" },
+        { "n": "56.1%", "t": "桌面成功率", "d": "834 段即時 Ubuntu 情節，含中途打斷" }
+      ],
+      "verdict": "重疊說話判別 82.00%，高過兩款對手，分數為自測。"
+    },
+    {
+      "type": "versus",
+      "kicker": "LATENCY · 延時代價",
+      "headline": ["級聯方案更慢", "全雙工仍有近半沒做成"],
+      "accentLine": 1,
+      "bars": [
+        { "label": "DuplexOne 全雙工", "price": "完成延時低 2.3 至 3.9 倍", "width": 100 },
+        { "label": "12B–19B 級聯與前後台方案", "price": "對照基線", "width": 100, "tone": "muted" }
+      ],
+      "rows": [
+        { "k": "Tool F1", "v": "94.8%" },
+        { "k": "即時語音桌面保留率", "v": "96.7%" },
+        { "k": "未做成比例", "v": "約 44%" }
+      ],
+      "note": "論文未給線上服務成本與真實用戶長期對話表現。"
+    }
+  ]
+}
