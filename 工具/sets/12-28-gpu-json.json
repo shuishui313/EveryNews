@@ -1,0 +1,27 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "chunkofcoal.com · 12-27",
+  "date": "2026.12.28",
+  "noImageReason": "查過 chunkofcoal.com/posts/gpu-json/，grab.sh 抓回零張候選，純文字技術博文走卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "PARALLEL PARSING · 解析並行",
+      "lines": ["字串狀態機能[[並行]]", "不必逐字節排隊等"],
+      "by": "JSON Huang · GPU JSON Parsing Part 1 · 12-27"
+    },
+    {
+      "type": "steps",
+      "kicker": "SIX-STEP PIPELINE · 六步管線",
+      "headline": ["六步管線", "第一步先落地"],
+      "accentLine": 1,
+      "sub": "3 個狀態構成 transition 函數，Brent–Kung 前綴掃描工作量 O(n)、並行深度 O(log n)。",
+      "steps": [
+        { "n": "1", "t": "判字串內外", "d": "每字節映射轉移函數，排除轉義引號干擾", "g": "已實作 · pleasant" },
+        { "n": "2–5", "t": "切詞與組帶", "d": "認 token 邊界、算嵌套深度、定位父容器並組 tape", "g": "後續篇章" },
+        { "n": "6", "t": "驗語法", "d": "按 RFC 8259 查相鄰與父子關係", "g": "尚未實作" }
+      ],
+      "verdict": "尚無 simdjson 對照，狀態數變多組合成本跟著升。"
+    }
+  ]
+}

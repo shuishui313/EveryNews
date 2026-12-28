@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Intel Newsroom · 12-23",
+  "date": "2026.12.28",
+  "noImageReason": "查過 intel.com 的 D270 新聞稿，grab.sh 僅抓回推薦位庫圖，正文吞吐圖為內嵌圖表，走純卡片。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "INFERENCE HARDWARE · 推論硬體",
+      "headline": ["單卡 D270", "把 Qwen4 推過兩千"],
+      "accentLine": 1,
+      "sub": "英特爾用 MXFP4 與多詞元預測，在同一張 D270 上報出互動與吞吐兩組早期推論數字。",
+      "hero": {
+        "num": "2,000+",
+        "unit": "輸出詞元每秒",
+        "lines": ["Qwen4-35B-A3B · MXFP4", "8K 輸入 / 1K 輸出", "單卡 TP1 · MTP 開啟"]
+      },
+      "chips": ["互動檔近千詞元每秒", "平均 TPOT 低於 8 毫秒", "高吞吐檔 TPOT 低於 30 毫秒"],
+      "note": "十二月十二日以預量產 160 GiB 卡實測，D270 規格最高 480 GiB。"
+    },
+    {
+      "type": "versus",
+      "kicker": "SERVING MODES · 服務檔位",
+      "headline": ["互動與吞吐", "拉的是兩條線"],
+      "accentLine": 0,
+      "bars": [
+        { "label": "高吞吐 · TPOT <30 ms", "price": ">2,000 tok/s", "width": 100, "tone": "fill" },
+        { "label": "互動 · TPOT <8 ms", "price": "≈1,000 tok/s", "width": 50, "tone": "muted" }
+      ],
+      "rows": [
+        { "k": "MTP 接受率", "v": "SGLang 60.5% · vLLM 53.3%" },
+        { "k": "KV 快取", "v": "MXFP4 約為 BF16 三倍容量" }
+      ],
+      "note": "數字出自英特爾早期工程測量，尚未見第三方復測。"
+    }
+  ]
+}

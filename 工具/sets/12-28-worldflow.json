@@ -1,0 +1,38 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.35523 · 12-21",
+  "date": "2026.12.28",
+  "noImageReason": "查過 tianxingwu.github.io/pages/WorldFlow/，正文四張貓圖為餘弦相似度示意，無數值標註與架構資訊，走純卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "WORLD STATES · 世界狀態",
+      "headline": ["先造世界狀態", "再落像素"],
+      "accentLine": 0,
+      "sub": "WorldFlow 把文字轉影片拆成表示空間與 VAE 空間兩段，同一狀態能渲染多種模態。",
+      "cells": [
+        { "n": "83.00", "t": "VBench 語義分", "d": "七個對照模型裡最高", "main": true },
+        { "n": "84.58", "t": "VBench 總分", "d": "品質分 84.97" },
+        { "n": "0.98", "t": "狀態決定結構", "d": "DINO 相似度，只給提示詞為 0.36" }
+      ],
+      "verdict": "五秒片段逾五千個 V-JEPA token，每個 1,664 通道，沒有額外壓縮。"
+    },
+    {
+      "type": "diagram",
+      "kicker": "TWO-STAGE FLOW · 兩段生成",
+      "headline": ["兩段流程", "靠流形對齊"],
+      "accentLine": 1,
+      "sub": "在原生表示空間直接建模，驗證 FVD 約 91.5，歐氏 v 預測約 336.7。",
+      "nodes": [
+        { "box": "文字提示", "lab": "輸入條件" },
+        { "box": "V-JEPA 2.1 狀態", "lab": "黎曼流匹配 · v 預測", "tone": "fill" },
+        { "box": "VAE 渲染", "lab": "RGB / 深度 / 姿態" }
+      ],
+      "arrows": [
+        { "label": "生成" },
+        { "label": "複用" }
+      ],
+      "note": "論文 2612.35523 於十二月二十一日提交，ICLR 2027，程式碼已開源。"
+    }
+  ]
+}

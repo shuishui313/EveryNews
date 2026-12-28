@@ -1,0 +1,35 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google DeepMind · 12-27",
+  "date": "2026.12.28",
+  "noImageReason": "查過 deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/，grab.sh 抓回零張候選，純文字政策公告走卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "CRYPTO POLICY · 密碼防線",
+      "headline": ["給 Gemini 加裝", "密碼分析護欄"],
+      "accentLine": 1,
+      "sub": "谷歌更新禁用政策，明確禁止用模型削弱廣泛使用的密碼系統。",
+      "hero": { "num": "2 款", "unit": "Carbon / Neon" },
+      "chips": ["開始推送針對性護欄", "防禦與教學照常", "承認偶發誤拒"]
+    },
+    {
+      "type": "columns",
+      "kicker": "CARVE-OUTS · 保留範圍",
+      "headline": ["防線之外", "留了哪些口子"],
+      "accentLine": 0,
+      "sub": "新規格外，谷歌把防禦遷移、證明檢查與課本教學單獨留了出來。",
+      "cols2": [
+        {
+          "k": "仍可做",
+          "items": ["把程式移植到後量子密碼", "用 AlphaProof Code 檢查證明", "教材與演算法學習"]
+        },
+        {
+          "k": "被禁止",
+          "items": ["破解廣泛使用的密碼方案", "削弱密碼依賴的硬度假設", "壓低影響密碼的複雜度類差距"]
+        }
+      ],
+      "note": "官方稱只會影響極少數特定請求，誤拒仍在持續收緊。"
+    }
+  ]
+}

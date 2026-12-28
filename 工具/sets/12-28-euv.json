@@ -1,0 +1,31 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Epoch AI · 12-22",
+  "date": "2026.12.28",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "FAB CAPACITY · 產能份額",
+      "headline": ["EUV 產能", "英偉達已佔近一成"],
+      "accentLine": 1,
+      "sub": "Epoch AI 按晶圓曝光次數估算，兩年多內從約 1% 升到 6% 至 9%。",
+      "rows": [
+        { "k": "2023 年", "v": "70 萬次", "d": "約佔全球 EUV 產能 1%" },
+        { "k": "2026 年", "v": "1,300 萬次", "d": "約佔 6% 至 9%，HBM 貢獻約六成增量", "on": true },
+        { "k": "全球產能", "v": "同期約翻倍", "d": "2026 年增速約 1.25 倍" }
+      ],
+      "note": "以曝光兩季後才售出計，2026 年第二季起含銷售預估，區間為第 5 至 95 百分位。"
+    },
+    {
+      "type": "shot",
+      "kicker": "SUPPLY CHAIN · 產能帳",
+      "headline": ["Logic 與 HBM", "分開算帳"],
+      "accentLine": 0,
+      "cap": "英偉達 AI 芯片所需全球 EUV 產能份額",
+      "image": "img/12-28-euv-01.png",
+      "caption": "青色為邏輯晶粒、橙色為高頻寬記憶體，灰底為預估區",
+      "credit": "epoch.ai",
+      "bg": "paper"
+    }
+  ]
+}

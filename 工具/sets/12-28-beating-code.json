@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Jiayi Weng · 12-24",
+  "date": "2026.12.28",
+  "noImageReason": "查過 trinkle23897.github.io/beating-neural-nets/，正文四張圖為內嵌 base64 SVG，grab.sh 無法落盤，走純卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "HEURISTIC LEARNING · 啟發式學習",
+      "headline": ["237 行 Python", "ImageNet 拿到 66%"],
+      "accentLine": 0,
+      "ghost": "66.0",
+      "num": "66.0%",
+      "numLabel": "ImageNet-1K Top-1，AlexNet 為 56.5%",
+      "sub": "OpenAI 工程師讓 6.3 Astra 寫出不用神經網路與梯度下降的分類器。",
+      "rows": [
+        { "k": "權重檔", "v": "62.18 MiB" },
+        { "k": "H200 單圖 P95", "v": "20.77 ms" }
+      ],
+      "verdict": "另四項視覺任務全數輸給 CNN，文章為個人觀點且未經同行評審。"
+    },
+    {
+      "type": "kpi",
+      "kicker": "BENCHMARK LEDGER · 對照帳",
+      "headline": ["純代碼的帳", "贏在哪一欄"],
+      "accentLine": 1,
+      "sub": "兩輪四選一、用一萬六千張開發集挑勝者，最後在完整訓練集重訓。",
+      "cells": [
+        { "n": "239K", "l": "費雪向量維度", "d": "992 種圖案乘以 9 種縮放" },
+        { "n": "75.0%", "l": "圍棋對 Pachi 500", "d": "約 2,000 行 C++，300 輪迭代" },
+        { "n": "18.75%", "l": "模型裸下勝率", "d": "6.3 Astra 直接對弈 32 盤" }
+      ],
+      "verdict": "237 行只是算分框架，權重仍由 128 萬張帶標註圖片解出。"
+    }
+  ]
+}

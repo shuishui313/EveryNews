@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google DeepMind · 12-21",
+  "date": "2026.12.28",
+  "noImageReason": "查過 deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/，grab.sh 僅抓回推薦位頭圖，純文字與白皮書走卡片。",
+  "slides": [
+    {
+      "type": "matrix",
+      "kicker": "RUNTIME DEFENSE · 運行時防護",
+      "headline": ["代碼規則為主", "AI 只挑著問"],
+      "accentLine": 1,
+      "sub": "DeepMind 的即時安全監督代理，把多數決策留在代碼裡。",
+      "groups": [
+        { "label": "純 AI 監控對照", "value": 100, "filled": 100, "tone": "muted" },
+        { "label": "混合式被攻破次數", "value": 25, "filled": 25 }
+      ],
+      "note": "外部開源攻擊框架實測，成功次數約為純 AI 監控的四分之一；Gray Swan 第三方測試較既有防護少近三倍。"
+    },
+    {
+      "type": "stack",
+      "kicker": "INTERRUPTION COST · 打斷成本",
+      "headline": ["攔得住風險", "別打斷九成九"],
+      "accentLine": 0,
+      "sub": "已在谷歌內部數千萬次開發者動作上線，並進入 Antigravity Auto 模式。",
+      "bars": [
+        { "label": "內部流程無干擾通過", "price": "近 99%", "width": 99 },
+        { "label": "協同紅隊攻擊成功率下降", "price": "減半", "width": 50, "muted": true }
+      ],
+      "rows": [
+        { "k": "攔截方式", "v": "常規動作直接過，高風險動作暫停或切斷" },
+        { "k": "外部工具", "v": "執行前查 Open Source Insights 惡意套件" }
+      ],
+      "note": "早期評估、逐步推送，官方明言沒有單一防護能擋下所有攻擊。"
+    }
+  ]
+}
