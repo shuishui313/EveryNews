@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Meta Research · 12-28",
+  "date": "2026.12.29",
+  "noImageReason": "查過 github.com/facebookresearch/stem-fission，grab.sh 抓回零張候選，純文字模型卡走卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "AUDIO SEPARATION · 音訊分軌",
+      "headline": ["Stem Fission", "四軌開源"],
+      "accentLine": 1,
+      "sub": "Meta 開源音樂分軌模型，官方稱人耳平均評分與原始分軌持平。",
+      "num": "40×",
+      "numLabel": "v1-Small 相對 Large 推論提速",
+      "note": "兩款模型與去混響檔均採 MIT 授權。",
+      "chips": ["人聲、鼓、貝斯、其餘", "8 秒重疊分塊", "Python 3.11 以上"]
+    },
+    {
+      "type": "table",
+      "kicker": "MODEL TIERS · 顯存帳",
+      "headline": ["三款模型", "顯存分開看"],
+      "accentLine": 1,
+      "sub": "Large 顧品質，Small 顧端側速度，另有去混響專用檔。",
+      "head": ["模型與參數", "權重"],
+      "rows": [
+        { "a": "v1-Large · 1034M", "b": "4.1 GB", "c": "7 GB 顯存 · highest", "hot": true },
+        { "a": "v1-Small · 444M", "b": "1.8 GB", "c": "4 GB 顯存 · medium" },
+        { "a": "dereverb · 909M", "b": "3.6 GB", "c": "7 GB 顯存 · 去混響" }
+      ],
+      "note": "參考實作尚未配調好的融合算子。"
+    }
+  ]
+}

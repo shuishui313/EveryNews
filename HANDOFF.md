@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-28 08:32　·　批次 2026-12-28　·　everynews-editorial V3
+最后更新　2026-12-29 08:49　·　批次 2026-12-29　·　everynews-editorial V3
 
-- 产物　公开页 `20261228.html` 有（77 KB） · 外置 WebP 配图 `cards/20261228/` 16 张（共 881 KB）
-- 快讯　① 谷歌給 Gemini 加裝密碼分析護欄，防禦遷移與教學仍留著口子　② 37 與 38 步 SHA-512 跑出實用碰撞，完整 80 步仍有四十一步未碰　③ 237 行 Python 在 ImageNet 拿到 66%，純代碼背後仍是一百二十八萬張圖　④ 單卡 D270 把 Qwen4 推過兩千詞元每秒，規格與預量產實測得分開記　⑤ WorldFlow 先在表示空間造世界狀態，同一份狀態能渲染深度與姿態　⑥ Epoch AI 算出英偉達 AI 芯片已佔全球 EUV 產能 6% 至 9%
-- 讲解　2 篇（講① 三態有限狀態機怎樣並行跑上 GPU，JSON Huang 用 monoid 把字節流攤平　講② 谷歌讓代碼規則先判代理動作，選擇性呼叫 AI 把誤打斷壓到百分之一內）
-- 闸门　`python3 工具/review.py 2026-12-28 --check`　已过
+- 产物　公开页 `20261229.html` 有（75 KB） · 外置 WebP 配图 `cards/20261229/` 16 张（共 742 KB）
+- 快讯　① 風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試　② Meta 開源 Stem Fission，人耳評分與原始分軌平均持平　③ FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層　④ Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍　⑤ Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元　⑥ Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒
+- 讲解　2 篇（講① SteerGen 讓策略護欄在拒絕時給出可照做的改法　講② Angle-Scheduled Muon 把隱式衰減換成顯式角度調度）
+- 闸门　`python3 工具/review.py 2026-12-29 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-29 · 当日出稿经验
+
+1. 周二窗口一手更新集中在十二月二十八日的客户端风控披露与开源工具发行，以及当日登上 Hugging Face Daily Papers 的可照做研究，出满六条快讯，主源分别是 LiteLoaderCC/claude-risk-control-report 与 LayoutXML/Umber-Finch-check、Meta facebookresearch/stem-fission、FastAPI 0.169.0 教程与发行说明、unslothai/unsloth v0.1.943-beta、arXiv 2612.37545 的 Basil 1B 与 arXiv 2612.41456 的 Uspace。八套主源 grab.sh 中仅 SteerGen 论文 HTML 回一张 1600×900 官方架构图，核过是离线编表与在线查表的流程图后设 `wide: true` 走 16:9 画框，其余逐条写 noImageReason，不需 `ALLOW_CARD_ONLY`。两篇讲解取自 arXiv 2612.39241 的 SteerGen 与 arXiv 2612.34357 的 Angle-Scheduled Muon。Codex Cloud 手机预览因 SwiftUI 子集与装机仍需 Mac、差异有限剔除。
+2. 初稿快讯③与⑥分别 297、284 字越界，砍重复描述后压到 274 与 273 字；全档 lint 另报一处牛顿-舒尔兹连接号破折号、讲①第三段三分句共用「寄存器」的三项同构与首段含五个「的」长定语，统一改成连字号、重排配置 (q, B, ν) 的分句并拆短定语后归零。check-voice 与四道闸门全绿，快讯 210 至 274 字，讲解 698 与 616 汉字。
+3. 十六张卡用十六种页型，首图 overlap、cover-min、cover-split、bigfact、ledger、mosaic、statement、kpi 互不撞款。首轮目视查卡发现 fastapi-mcp 的 before-after 左右框内「生效」折出孤字、asm-muon 的 diagram 节点公式溢出压到箭头标签、basil-1b 的 ledger 右栏说明与「總計」折行，逐处缩短框内文案与说明后重渲，十六张卡全数目视干净。公开页 `20261229.html`（Issue No.050，75 KB）与 `cards/20261229/` 十六张 WebP（742 KB）一并提交；推送网页时一并提交 `20261229.html`、`cards/20261229/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-27 · 当日出稿经验
 

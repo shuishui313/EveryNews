@@ -1,0 +1,23 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "SteerGen · 12-23",
+  "date": "2026.12.29",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "POLICY STEERING · 策略護欄",
+      "lines": ["拒絕一筆工具呼叫時", "給出[[能照做的改法]]"],
+      "by": "SteerGen · WO-TDL · arXiv 2612.39241"
+    },
+    {
+      "type": "shot",
+      "kicker": "RUNTIME DESIGN · 運行時設計",
+      "cap": "離線編表與在線查表",
+      "image": "img/12-29-steergen-01.png",
+      "caption": "左側離線構造可續接性與回饋表，右側在線攔截並回傳修正線索",
+      "credit": "arxiv.org/abs/2612.39241",
+      "wide": true,
+      "bg": "paper"
+    }
+  ]
+}

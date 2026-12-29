@@ -1,0 +1,41 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "LiteLoaderCC · 12-28",
+  "date": "2026.12.29",
+  "noImageReason": "查過 github.com/LiteLoaderCC/claude-risk-control-report 與 LayoutXML/Umber-Finch-check，grab.sh 抓回零張候選，純文字逆向報告走卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "CLIENT AUDIT · 桌面端風控",
+      "ghost": "153",
+      "headline": ["桌面端加密檢查", "拆到 wasm 層"],
+      "accentLine": 1,
+      "num": "136",
+      "numLabel": "欄報告欄位",
+      "sub": "Umber Finch 隨四個版本系列發出，20.3155.2 已移除。",
+      "rows": [
+        { "k": "加密載荷", "v": "255,597 字節" },
+        { "k": "離線輸出", "v": "固定 8,291 字節" }
+      ],
+      "verdict": "離線報告跑在測試進程，只說明會查什麼。"
+    },
+    {
+      "type": "columns",
+      "kicker": "CLAIM VS CODE · 說法對照",
+      "headline": ["官方說法", "與離線所見"],
+      "accentLine": 0,
+      "sub": "抓轉售測試的說明，和 wasm 的實際讀取分開記。",
+      "cols2": [
+        {
+          "k": "工程師轉述",
+          "items": ["抓帳號農場與轉售", "部分帳號測試", "沒讀聊天紀錄", "已關閉"]
+        },
+        {
+          "k": "逆向報告",
+          "items": ["153 次原生查詢", "硬件與已加載模組", "代理與監聽端口", "136 欄報告"]
+        }
+      ],
+      "note": "20.3155.2 覆核確認載荷與 worker 呼叫都已移除。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "FastAPI 0.169.0 · 12-27",
+  "date": "2026.12.29",
+  "noImageReason": "查過 fastapi.tiangolo.com/tutorial/mcp/ 與 release-notes/，grab.sh 抓回零張候選，純文字文件走卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "MCP INTEGRATION · 工具接入",
+      "headline": ["app.mcp()", "FastAPI 接入 MCP"],
+      "accentLine": 0,
+      "sub": "0.169.0 把 FastMCP 伺服器直接掛進既有應用。",
+      "hero": { "num": "0.169.0", "unit": "12-27 發布" },
+      "chips": ["@mcp.tool 暴露工具", "/mcp 默認路徑", "Streamable HTTP"]
+    },
+    {
+      "type": "before-after",
+      "kicker": "AUTH GAP · 鑒權缺口",
+      "headline": ["工具能呼叫", "不等於有鑒權"],
+      "accentLine": 1,
+      "sub": "官方教程把這道口子直接寫在正文警告裡。",
+      "segs": [
+        { "label": "HTTP 路由", "from": { "box": "依賴生效" }, "to": { "box": "要求登入" }, "arrow": "保護" },
+        { "label": "MCP 工具", "from": { "box": "不套依賴" }, "to": { "box": "任何人可呼叫" }, "arrow": "默認", "dash": true }
+      ],
+      "note": "以 app.mcp(auth=...) 傳 FastMCP 認證提供者；共用依賴須並列 Depends 與 MCPDepends。"
+    }
+  ]
+}

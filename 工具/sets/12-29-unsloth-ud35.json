@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "unslothai/unsloth · 12-28",
+  "date": "2026.12.29",
+  "noImageReason": "查過 github.com/unslothai/unsloth/releases，grab.sh 僅回一張推薦位縮圖，純文字發行說明走卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "LOCAL QUANT · 本地量化",
+      "headline": ["UD3.5 量化", "推上榜首"],
+      "accentLine": 1,
+      "sub": "Qwen4-35B-A3B GGUF 在 Terminal Bench 4.1 奪得 GGUF 最強。",
+      "num": "1.7×",
+      "numLabel": "12 至 16 GB NVIDIA 卡長提示讀取最高提速",
+      "rows": [
+        { "k": "上下文", "v": "測至 1M 詞元" },
+        { "k": "試驗", "v": "每檔每項至少 3 次" }
+      ],
+      "note": "榜首與提速均為倉庫自測。"
+    },
+    {
+      "type": "specs",
+      "kicker": "HARDWARE TIERS · 硬件檔位",
+      "headline": ["按顯存檔位", "對號入座"],
+      "accentLine": 0,
+      "sub": "多項提速綁定具體顯存、系統記憶體與作業系統組合。",
+      "cells": [
+        { "k": "RTX 5070", "t": "32K 提示 +30%", "d": "Qwen4-35B-A3B" },
+        { "k": "16 GB Windows", "t": "NemoChonk 約 2×", "d": "需 64 GB 以上記憶體" },
+        { "k": "8 GB NVIDIA", "t": "Inkling-2-Mini +65%", "d": "專家須放得進記憶體" },
+        { "k": "Strix Halo", "t": "ROCm 預處理 +24%", "d": "Linux 平台" }
+      ],
+      "verdict": "另補上 token 上限與網路防火牆，均默認關閉。"
+    }
+  ]
+}

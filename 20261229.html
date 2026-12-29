@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EveryNews · Issue No.050 (2026-12-29)</title>
+<meta name="description" content="EveryNews 每日 AI 線上雜誌：讀報筆記體快訊、視覺圖版與兩篇深度專欄。">
+<script>
+(function(){try{var t=localStorage.getItem('everynews-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root{
+  --paper:#F6F3EC;
+  --paper-elev:#FCFBF8;
+  --paper-feature:#EFEBE1;
+  --ink:#141318;
+  --ink2:#3F3B4D;
+  --mute:#787287;
+  --line:rgba(20,19,24,.12);
+  --line-strong:#141318;
+  --accent:#3B28CC;
+  --accent-soft:rgba(59,40,204,.07);
+  --stamp:#C84B31;
+  --shadow:0 8px 24px rgba(20,19,24,.05),0 1px 3px rgba(20,19,24,.04);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang TC","PingFang SC","Noto Sans TC","Hiragino Sans GB","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="dark"]{
+  --paper:#0F0F13;
+  --paper-elev:#17171F;
+  --paper-feature:#1C1B26;
+  --ink:#EFECE4;
+  --ink2:#B8B3C7;
+  --mute:#857F96;
+  --line:rgba(255,255,255,.11);
+  --line-strong:#E2DDD2;
+  --accent:#9688FF;
+  --accent-soft:rgba(150,136,255,.12);
+  --stamp:#E06348;
+  --shadow:0 14px 34px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-variant-numeric:tabular-nums;line-height:1.82;font-size:16px;
+  -webkit-font-smoothing:antialiased;line-break:strict;
+  transition:background-color .3s var(--ease),color .3s var(--ease);
+}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button{cursor:pointer}
+
+/* 顶部阅读进度条 */
+.progress-rail{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:100;background:transparent}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--accent));transition:width .1s linear}
+
+/* 唯一合并的单层毛玻璃杂志顶栏（整合期次切换、归档入口、进度与日夜开关） */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1260px;margin:0 auto;padding:9px clamp(18px,4vw,52px);
+  display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mini-brand{font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.topbar-sep{color:var(--line);user-select:none}
+.issue-switcher{display:inline-flex;align-items:center;gap:8px}
+.issue-switcher select{
+  font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink);cursor:pointer;
+}
+.issue-switcher select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.archive-link{font-size:12.5px;font-weight:600;color:var(--accent);padding:3px 6px}
+.archive-link:hover{text-decoration:underline}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.issue-nav-hint{font-family:var(--mono);font-size:11px;color:var(--mute);display:none}
+@media(min-width:900px){.issue-nav-hint{display:inline}}
+.read-pct{font-family:var(--mono);font-size:11.5px;color:var(--mute);min-width:36px;text-align:right}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;
+  border:1px solid var(--line);background:var(--paper-elev);color:var(--ink2);
+  font-size:12px;font-weight:600;transition:border-color .2s,transform .2s var(--ease);
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-dot{width:7px;height:7px;border-radius:50%;background:var(--stamp)}
+
+/* 瑞士现代杂志报头 Masthead */
+.masthead{max-width:1260px;margin:0 auto;padding:clamp(28px,4.2vw,52px) clamp(18px,4vw,52px) 0}
+.masthead-meta{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;
+}
+.stamp-pill{display:inline-flex;align-items:center;gap:8px;color:var(--stamp);font-weight:700}
+.stamp-pill::before{content:"";width:7px;height:7px;border-radius:1.5px;background:var(--stamp)}
+.masthead-hero{
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;
+  padding:clamp(24px,3.6vw,42px) 0 clamp(24px,3.2vw,36px);
+  border-bottom:2px solid var(--line-strong);
+}
+.journal-name{
+  font-size:clamp(42px,6.8vw,82px);font-weight:900;
+  line-height:.95;letter-spacing:-.045em;margin:0;
+}
+.journal-name span{color:var(--accent)}
+.journal-sub{
+  margin:14px 0 0;font-size:clamp(15px,1.4vw,17.5px);color:var(--ink2);max-width:52ch;line-height:1.68;
+}
+.issue-box{
+  text-align:right;border-left:1px solid var(--line);padding-left:28px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+}
+.issue-box .ib-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--stamp);font-weight:700}
+.issue-box .ib-date{font-size:clamp(26px,2.8vw,34px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.stat{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin:4px 0 0}
+
+.jump-compat{display:none}
+
+/* 双栏瑞士网格：左侧吸附目录 + 右侧主内容区 */
+.mag-shell{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 80px;
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4.5vw,60px);align-items:start;
+}
+.toc-rail{
+  position:sticky;top:64px;padding:32px 22px 24px 0;
+  border-right:1px solid var(--line);
+}
+.toc-head{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+  text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;
+}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline;
+  padding:7px 10px;border-radius:5px;font-size:13px;line-height:1.45;color:var(--ink2);
+  border-left:2px solid transparent;transition:all .2s var(--ease);
+}
+.toc-link:hover{background:var(--accent-soft);color:var(--ink)}
+.toc-link.is-active{
+  background:var(--accent-soft);color:var(--ink);font-weight:700;
+  border-left-color:var(--stamp);transform:translateX(2px);
+}
+.toc-no{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.toc-link.is-active .toc-no{color:var(--stamp);font-weight:700}
+.toc-sec-label{
+  margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute);
+}
+.toc-kbd{
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;color:var(--mute);line-height:1.6;
+}
+.toc-kbd kbd{
+  padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--paper-elev);font-size:10px;
+}
+
+/* 新闻条目版面 */
+.mag-main{min-width:0}
+.story{padding:clamp(34px,4.2vw,52px) 0;border-bottom:1px solid var(--line)}
+.story.is-lead{padding-top:clamp(28px,3.4vw,42px)}
+.story-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.story-folio{
+  font-size:24px;font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.04em;
+}
+.story-rubric{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);background:var(--paper-elev);
+}
+.lead-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;font-weight:700;
+  padding:3px 9px;border-radius:4px;background:var(--stamp);color:#FAF8F4;
+}
+.story-title{
+  font-size:clamp(22px,2.8vw,32px);font-weight:800;
+  line-height:1.28;letter-spacing:-.025em;margin:0 0 22px;color:var(--ink);
+}
+.story.is-lead .story-title{font-size:clamp(25px,3.2vw,36px)}
+
+/* 图版阵列：统一左对齐与满宽瑞士网格，与正文、档案卡、分割线右边缘严丝合缝对齐 */
+.plate-wrap{margin:0 0 24px;width:100%}
+.strip{display:grid;gap:clamp(12px,1.8vw,20px);width:100%}
+.strip-1{grid-template-columns:minmax(0,1fr);max-width:480px}
+.strip-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plate{margin:0;display:flex;flex-direction:column;gap:7px}
+.plate.wide{grid-column:span 2}
+.strip-1 .plate.wide{grid-column:span 1;max-width:680px}
+.shot{
+  position:relative;display:block;border-radius:6px;overflow:hidden;
+  border:1px solid var(--line);background:var(--paper-elev);box-shadow:var(--shadow);
+  cursor:zoom-in;transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .22s;
+}
+.shot:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 36px rgba(20,19,24,.11)}
+.shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .45s var(--ease),filter .3s}
+html[data-theme="dark"] .shot img{filter:brightness(.93) contrast(1.02)}
+html[data-theme="dark"] .shot:hover img{filter:brightness(1)}
+.plate.wide .shot img{aspect-ratio:16/9;object-fit:contain}
+.shot:hover img{transform:scale(1.015)}
+.zoom-pill{
+  position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:99px;
+  background:rgba(20,19,24,.78);color:#FAF8F4;font-size:11px;font-family:var(--mono);
+  opacity:0;transform:translateY(4px);transition:all .22s var(--ease);pointer-events:none;
+}
+.shot:hover .zoom-pill{opacity:1;transform:translateY(0)}
+.plate figcaption{
+  display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.08em;color:var(--mute);padding:0 2px;
+}
+
+/* 正文与按钮区：100% 撑满主阅读栏，消除右侧参差留白 */
+.story-body{width:100%}
+.post p{margin:0 0 1em;font-size:16.5px;line-height:1.9;color:var(--ink);text-align:justify}
+.story-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.src-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:6px;
+  border:1px solid var(--line);background:var(--paper-elev);font-size:13px;font-weight:600;
+  transition:all .22s var(--ease);
+}
+.src-btn small{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+.src-btn i{font-style:normal;color:var(--accent);transition:transform .22s var(--ease)}
+.src-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.src-btn:hover i{transform:translate(2px,-2px)}
+.share-btn{
+  padding:7px 12px;border-radius:6px;border:1px solid transparent;background:transparent;
+  color:var(--mute);font-size:12.5px;transition:all .2s;
+}
+.share-btn:hover{border-color:var(--line);background:var(--paper-elev);color:var(--ink)}
+
+/* 手风琴核验档案卡 */
+.dossier{margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);overflow:hidden}
+.dossier-btn{
+  width:100%;display:flex;align-items:center;gap:10px;padding:10px 15px;
+  background:transparent;border:none;color:var(--ink2);text-align:left;transition:background .2s;
+}
+.dossier-btn:hover{background:var(--accent-soft)}
+.dossier-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em}
+.dossier-label i{width:6px;height:6px;border-radius:1px;background:var(--accent);display:inline-block}
+.dossier-count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.dossier-icon{
+  width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:15px;color:var(--accent);transition:transform .28s var(--ease);
+}
+.dossier[data-open="true"] .dossier-icon{transform:rotate(45deg)}
+.dossier-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.dossier[data-open="true"] .dossier-panel{grid-template-rows:1fr}
+.dossier-inner{overflow:hidden}
+.dossier-inner table{width:100%;border-collapse:collapse;border-top:1px solid var(--line);font-size:13.5px}
+.dossier-inner th{
+  text-align:left;vertical-align:top;white-space:nowrap;color:var(--mute);
+  font-family:var(--mono);font-weight:600;padding:8px 18px 8px 15px;width:1%;
+}
+.dossier-inner td{padding:8px 15px 8px 0;border-bottom:1px solid var(--line);color:var(--ink2);overflow-wrap:anywhere}
+.dossier-inner tr:last-child td{border-bottom:none}
+.inline-url{color:var(--accent);word-break:break-all}
+.inline-url:hover{text-decoration:underline}
+
+/* 深度专栏 Feature Well（东方现代编辑感：顶线规格栏 + 首段导语竖线提亮） */
+.feature-well{
+  margin-top:52px;padding:clamp(28px,4vw,48px);border-radius:8px;
+  background:var(--paper-feature);border-top:2px solid var(--line-strong);
+}
+.feature-header{
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;
+  padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.feature-header h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0;letter-spacing:-.025em}
+.feature-header span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--stamp);font-weight:700}
+.essay{padding:34px 0;border-bottom:1px solid var(--line)}
+.essay:last-child{border-bottom:none;padding-bottom:4px}
+.essay-kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.essay-badge{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;font-weight:700;
+  padding:3px 8px;background:var(--ink);color:var(--paper);border-radius:3px;
+}
+.essay-stat{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.essay-title{
+  font-size:clamp(21px,2.5vw,28px);font-weight:800;
+  margin:0 0 20px;line-height:1.3;letter-spacing:-.02em;
+}
+.essay-brief{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  margin:0 0 26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.brief-cell{display:flex;flex-direction:column;gap:5px}
+.brief-cell .bk{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--stamp);font-weight:700}
+.brief-cell .bv{font-size:13px;line-height:1.58;color:var(--ink2);overflow-wrap:anywhere}
+.essay-prose{width:100%}
+.essay-prose p{margin:0 0 1.12em;font-size:16.5px;line-height:1.92;color:var(--ink);text-align:justify}
+.essay-prose p.essay-lead{
+  font-size:17.2px;font-weight:500;padding-left:16px;
+  border-left:3px solid var(--accent);color:var(--ink);
+}
+.editor-note{
+  margin:22px 0 16px;padding:14px 18px;border-left:3px solid var(--stamp);
+  background:var(--paper-elev);border-radius:0 6px 6px 0;width:100%;
+}
+.editor-note .en-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--stamp);font-weight:700;margin-bottom:5px}
+.editor-note p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink2)}
+
+/* 前后期翻页与页脚 */
+.issue-pager{
+  max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 36px;
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.pager-card{
+  padding:18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--paper-elev);
+  display:flex;flex-direction:column;gap:4px;transition:all .22s var(--ease);
+}
+.pager-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager-card.next{text-align:right}
+.pager-card small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.pager-card strong{font-size:17px;font-weight:700}
+
+.foot{
+  max-width:1260px;margin:0 auto;padding:26px clamp(18px,4vw,52px) 60px;
+  border-top:2px solid var(--line-strong);color:var(--mute);font-size:13px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.foot p{margin:0}
+
+/* 移动端悬浮目录抽屉 */
+.fab-toc{
+  display:none;position:fixed;right:18px;bottom:20px;z-index:85;
+  padding:10px 16px;border-radius:99px;border:1px solid var(--line);
+  background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;
+  box-shadow:0 10px 26px rgba(0,0,0,.22);
+}
+.mobile-drawer{
+  position:fixed;inset:0;z-index:95;background:rgba(12,11,16,.58);
+  backdrop-filter:blur(4px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;
+  transition:opacity .26s var(--ease);
+}
+.mobile-drawer.is-open{opacity:1;pointer-events:auto}
+.mobile-sheet{
+  width:100%;max-height:76vh;overflow-y:auto;background:var(--paper-elev);
+  border-radius:16px 16px 0 0;padding:20px 20px 30px;
+  transform:translateY(100%);transition:transform .3s var(--ease);
+}
+.mobile-drawer.is-open .mobile-sheet{transform:translateY(0)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sheet-head strong{font-size:16px;font-weight:800}
+.sheet-close{border:none;background:transparent;color:var(--mute);font-size:22px;line-height:1}
+
+/* 灯箱 */
+.lightbox{
+  position:fixed;inset:0;background:rgba(12,11,18,.92);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:110;padding:24px;opacity:0;pointer-events:none;transition:opacity .24s var(--ease);
+}
+.lightbox.is-open{opacity:1;pointer-events:auto}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;max-width:92vw;max-height:82vh}
+.lb-stage img{max-width:92vw;max-height:82vh;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .28s var(--ease)}
+.lightbox.is-open .lb-stage img{transform:scale(1)}
+.lb-nav{
+  position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;
+  font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.lb-nav:hover{background:rgba(255,255,255,.2)}
+.lb-prev{left:20px}
+.lb-next{right:20px}
+.lb-close{
+  position:fixed;top:18px;right:22px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:20px;
+}
+.lb-bar{margin-top:14px;color:rgba(255,255,255,.82);font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-align:center}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;
+  background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:99px;
+  font-size:13px;font-weight:600;z-index:120;pointer-events:none;transition:all .26s var(--ease);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:1024px){
+  .mag-shell{grid-template-columns:1fr}
+  .toc-rail{display:none}
+  .fab-toc{display:inline-flex;align-items:center;gap:6px}
+}
+@media (max-width:760px){
+  .masthead-hero{grid-template-columns:1fr;gap:16px}
+  .issue-box{text-align:left;border-left:none;border-top:1px solid var(--line);padding:14px 0 0}
+  .strip-2,.strip-3,.essay-brief{grid-template-columns:1fr}
+  .plate.wide{grid-column:span 1}
+  .issue-pager{grid-template-columns:1fr}
+  .pager-card.next{text-align:left}
+  .lb-nav{bottom:18px;top:auto;transform:none}
+  .lb-prev{left:28%}
+  .lb-next{right:28%}
+}
+</style>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+<header class="topbar issue-nav" data-current="20261229.html">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a href="index.html" class="mini-brand">EveryNews.</a>
+      <span class="topbar-sep">/</span>
+      <div class="issue-switcher">
+        <select id="issue-select" aria-label="切換期次"><option value="20261229.html" selected>No.050 · 2026-12-29</option><option value="archive.html">往期刊物架</option></select>
+        <a href="archive.html" class="archive-link">往期刊物架 →</a>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="issue-nav-hint" id="issue-nav-hint"></span>
+      <span class="read-pct" id="read-pct">0%</span>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換紙本與夜讀模式">
+        <span class="theme-dot"></span><span id="theme-label">夜讀</span>
+      </button>
+    </div>
+  </div>
+</header>
+<script src="issues.js"></script>
+
+<section class="masthead">
+  <div class="masthead-meta">
+    <span class="stamp-pill">DAILY AI JOURNAL · 每日一刊</span>
+    <span>TUE · 29 DEC 2026 · 約 6 分鐘讀完</span>
+  </div>
+  <div class="masthead-hero">
+    <div>
+      <h1 class="journal-name">EveryNews<span>.</span></h1>
+      <p class="journal-sub">把每天真正值得讀的一手技術博客、論文與財報對完帳，寫成一份連貫好讀的同行讀報雜誌。</p>
+    </div>
+    <div class="issue-box">
+      <span class="ib-kicker">ISSUE NO. 050 · 週二</span>
+      <div class="ib-date">2026-12-29</div>
+      <p class="stat">6 篇快訊 · 12 張圖版 · 2 篇專欄</p>
+    </div>
+  </div>
+</section>
+
+<nav class="jump jump-compat" aria-hidden="true"><a href="#12-29-umber-finch">① 風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試</a><a href="#12-29-stem-fission">② Meta 開源 Stem Fission，人耳評分與原始分軌平均持平</a><a href="#12-29-fastapi-mcp">③ FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層</a><a href="#12-29-unsloth-ud35">④ Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍</a><a href="#12-29-basil-1b">⑤ Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元</a><a href="#12-29-uspace">⑥ Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒</a></nav>
+
+<div class="mag-shell">
+  <aside class="toc-rail" aria-label="本期目錄">
+    <div class="toc-head"><span>IN THIS ISSUE</span><span>目錄</span></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#12-29-umber-finch" data-toc="12-29-umber-finch"><span class="toc-no">01</span><span>風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試</span></a></li><li><a class="toc-link" href="#12-29-stem-fission" data-toc="12-29-stem-fission"><span class="toc-no">02</span><span>Meta 開源 Stem Fission，人耳評分與原始分軌平均持平</span></a></li><li><a class="toc-link" href="#12-29-fastapi-mcp" data-toc="12-29-fastapi-mcp"><span class="toc-no">03</span><span>FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層</span></a></li><li><a class="toc-link" href="#12-29-unsloth-ud35" data-toc="12-29-unsloth-ud35"><span class="toc-no">04</span><span>Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍</span></a></li><li><a class="toc-link" href="#12-29-basil-1b" data-toc="12-29-basil-1b"><span class="toc-no">05</span><span>Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元</span></a></li><li><a class="toc-link" href="#12-29-uspace" data-toc="12-29-uspace"><span class="toc-no">06</span><span>Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>SteerGen 讓策略護欄在拒絕時給出可照做的改法</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>Angle-Scheduled Muon 把隱式衰減換成顯式角度調度</span></a></li>
+         </ul>
+
+    <div class="toc-kbd">快捷鍵 <kbd>J</kbd> <kbd>K</kbd> 上下篇 · <kbd>T</kbd> 夜讀</div>
+  </aside>
+
+  <main class="mag-main">
+    <section class="dispatches">
+      <article class="story reveal is-lead" id="12-29-umber-finch" data-spy="12-29-umber-finch">
+  <div class="story-meta">
+    <span class="story-folio">01</span>
+    <span class="story-rubric">LiteLoaderCC</span>
+    <span class="lead-badge">COVER STORY · 本期頭條</span>
+  </div>
+  <h3 class="story-title">風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261229/01-12-29-umber-finch-01.webp" data-group="12-29-umber-finch" data-index="0" data-caption="① 風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試 — 圖版 1/2">
+              <img src="cards/20261229/01-12-29-umber-finch-01.webp" alt="風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261229/01-12-29-umber-finch-02.webp" data-group="12-29-umber-finch" data-index="1" data-caption="① 風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試 — 圖版 2/2">
+              <img src="cards/20261229/01-12-29-umber-finch-02.webp" alt="風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 01.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>風控研究者 LiteLoaderCC 十二月二十八日更新三端拆解，把 Claude Desktop 裡的加密模組 Umber Finch 從安裝包追到 wasm。服務端下發一次性 grant 解開載荷後，離線重跑觸發 153 次原生查詢、產出 136 欄報告，涵蓋硬件、已加載模組與監聽端口。</p><p>Anthropic 工程師稱這是部分帳號用來抓帳號農場與轉售的測試，沒讀聊天紀錄且已關閉。作者在新的 20.3155.2 版覆核確認載荷與 worker 呼叫都已移除，並提醒離線報告只說明會查什麼，不等於真實用戶的上報內容。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://github.com/LiteLoaderCC/claude-risk-control-report" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>github.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-29-umber-finch">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-29-umber-finch">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">9 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-29-umber-finch">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 28 日更新；模組隨 12 月 15 至 28 日四個版本系列發出</td></tr><tr><th>主體</th><td>LiteLoaderCC，Claude Code 客戶端風控上報披露報告，<a class="inline-url" href="https://github.com/LiteLoaderCC/claude-risk-control-report；輔以" target="_blank" rel="noopener">https://github.com/LiteLoaderCC/claude-risk-control-report；輔以</a> LayoutXML/Umber-Finch-check 自查腳本</td></tr><tr><th>機制</th><td>登錄後 `POST /api/organizations/{org}/device_check_token` 返回 challenge、26 個檢查項與 670 字節 grant；grant 前 32 字節作 AES-256-GCM 密鑰解開 `umber-finch.bin`</td></tr><tr><th>載荷</th><td>`20.3155.1` 中 255,597 字節，解密後 62,530 字節明含 814 字節 descriptor 與 61,712 字節 wasm；離線 harness 跑出 153 次原生 `ask` 查詢、136 欄報告，固定 8,291 字節輸出</td></tr><tr><th>覆蓋</th><td>硬件、主板、BIOS、TPM、安全啟動、已加載模組（Frida、MinHook、Sandboxie 等）、系統代理、hosts 改寫、監聽端口與五秒鍵鼠計數</td></tr><tr><th>官方回應</th><td>Anthropic 工程師 Addy Osmani 十二月二十八日轉述，稱是部分帳號上抓帳號農場與轉售的測試，未讀聊天內容，現已關閉</td></tr><tr><th>移除</th><td>受影響系列 19.28495.x、19.39161.0 至 19.39161.7、19.56994.x、20.3155.0 與 20.3155.1；19.39161.8 與 20.3155.2 移除載荷與 worker 呼叫</td></tr><tr><th>邊界</th><td>離線報告跑在 `node.exe` 上，只說明元件會查什麼，不等於真實用戶上報值；136 欄與 153 次查詢未逐項對應，輸出尾部 16 字節校驗算法未知；服務端保存與使用方式不可觀察</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://github.com/LiteLoaderCC/claude-risk-control-report" target="_blank" rel="noopener">https://github.com/LiteLoaderCC/claude-risk-control-report</a> · <a class="inline-url" href="https://github.com/LayoutXML/Umber-Finch-check" target="_blank" rel="noopener">https://github.com/LayoutXML/Umber-Finch-check</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-29-stem-fission" data-spy="12-29-stem-fission">
+  <div class="story-meta">
+    <span class="story-folio">02</span>
+    <span class="story-rubric">Meta Fundamental AI Research</span>
+    
+  </div>
+  <h3 class="story-title">Meta 開源 Stem Fission，人耳評分與原始分軌平均持平</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261229/02-12-29-stem-fission-01.webp" data-group="12-29-stem-fission" data-index="0" data-caption="② Meta 開源 Stem Fission，人耳評分與原始分軌平均持平 — 圖版 1/2">
+              <img src="cards/20261229/02-12-29-stem-fission-01.webp" alt="Meta 開源 Stem Fission，人耳評分與原始分軌平均持平" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261229/02-12-29-stem-fission-02.webp" data-group="12-29-stem-fission" data-index="1" data-caption="② Meta 開源 Stem Fission，人耳評分與原始分軌平均持平 — 圖版 2/2">
+              <img src="cards/20261229/02-12-29-stem-fission-02.webp" alt="Meta 開源 Stem Fission，人耳評分與原始分軌平均持平" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 02.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>Meta 開源了四軌音樂分離模型 Stem Fission，官方稱人耳平均評分與原始分軌持平。預設 v1-Large 含 10.34 億參數、4.1 GB 權重，跑 bf16 需 7 GB 顯存，按 8 秒重疊分塊多輪精修，拆出人聲、鼓、貝斯與其餘伴奏。</p><p>面向端側的 v1-Small 收在 4.44 億參數與 1.8 GB 權重，推論約快四十倍，代價是品質較低；另附 9.09 億參數的去混響模型。程式碼與權重均採 MIT 授權，參考實作尚未配調好的融合算子，速度還能再壓。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://github.com/facebookresearch/stem-fission" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>github.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-29-stem-fission">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-29-stem-fission">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-29-stem-fission">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 28 日登上 Hacker News Show HN；論文 arXiv 2612.27694</td></tr><tr><th>主體</th><td>Meta Fundamental AI Research，github.com/facebookresearch/stem-fission，作者 Reuben Dunn、Labinot Polisi、Zhentian Qian、Jiahui Cheng、Gene-Ping Yang</td></tr><tr><th>輸出</th><td>四分軌 vocals、drums、bass、other，32-bit float WAV，保持原曲長度與採樣率；`other` 為減去其餘三軌後的殘差</td></tr><tr><th>模型</th><td>`v1-Large` 1034M 參數、4.1 GB 權重、bf16 需 7 GB 顯存，每軌各跑一個網路；`v1-Small` 444M、1.8 GB、4 GB 顯存，聯合分離約快四十倍；`dereverb-v1-Large` 909M、3.6 GB，分離人聲與混響</td></tr><tr><th>品質</th><td>8 秒重疊分塊；`medium` 一輪、`high` 三輪、`highest` 三輪四倍分塊，Large 默認 highest、Small 默認 medium；官方稱人耳平均評分與 ground truth 分軌相當</td></tr><tr><th>授權</th><td>程式碼與權重 MIT，音訊編碼器權重衍生自 PupuM2D 亦為 MIT；需 Python 3.11 以上，強烈建議 GPU</td></tr><tr><th>邊界</th><td>參考實作未配調好的融合算子，官方稱可再顯著提速；人耳評分為平均結論，未給逐軌或逐數據集分數</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://github.com/facebookresearch/stem-fission" target="_blank" rel="noopener">https://github.com/facebookresearch/stem-fission</a> · <a class="inline-url" href="https://arxiv.org/abs/2612.27694" target="_blank" rel="noopener">https://arxiv.org/abs/2612.27694</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-29-fastapi-mcp" data-spy="12-29-fastapi-mcp">
+  <div class="story-meta">
+    <span class="story-folio">03</span>
+    <span class="story-rubric">FastAPI 0.169.0</span>
+    
+  </div>
+  <h3 class="story-title">FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261229/03-12-29-fastapi-mcp-01.webp" data-group="12-29-fastapi-mcp" data-index="0" data-caption="③ FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層 — 圖版 1/2">
+              <img src="cards/20261229/03-12-29-fastapi-mcp-01.webp" alt="FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261229/03-12-29-fastapi-mcp-02.webp" data-group="12-29-fastapi-mcp" data-index="1" data-caption="③ FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層 — 圖版 2/2">
+              <img src="cards/20261229/03-12-29-fastapi-mcp-02.webp" alt="FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 03.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>零點一六九版 FastAPI 在十二月二十七日把 MCP 伺服器直接接進 app.mcp()，默認在 /mcp 路徑以 Streamable HTTP 提供工具。裝上 fastapi[standard,mcp] 後，@mcp.tool 依型別標註與 docstring 把 Python 函式變成工具，同一函式也能兼作 HTTP 路由。</p><p>接入的代價集中在鑒權。官方文件明寫 FastAPI 依賴包括全域依賴都不會自動套到 MCP 工具上，得另給 app.mcp(auth=...) 傳 FastMCP 的認證提供者；想共用依賴得同時標 FastAPI 的 Depends 與 FastMCP 的 MCPDepends。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>fastapi.tiangolo.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-29-fastapi-mcp">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-29-fastapi-mcp">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-29-fastapi-mcp">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 27 日發布 0.169.0，十二月二十八日教程頁登上 Hacker News</td></tr><tr><th>主體</th><td>FastAPI 0.169.0，PR #17036 由 @tiangolo 合入，<a class="inline-url" href="https://fastapi.tiangolo.com/release-notes/" target="_blank" rel="noopener">https://fastapi.tiangolo.com/release-notes/</a> 與 <a class="inline-url" href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener">https://fastapi.tiangolo.com/tutorial/mcp/</a></td></tr><tr><th>用法</th><td>`uv add &quot;fastapi[standard,mcp]&quot;` 裝入 FastMCP；`app.mcp()` 在 `/mcp` 建伺服器，可用 `app.mcp(&quot;/assistant&quot;)` 改路徑；`@mcp.tool` 依函式 docstring 與型別標註暴露工具，Streamable HTTP 連接</td></tr><tr><th>複用</th><td>無依賴的函式可同掛 `@mcp.tool` 與 `@app.get()`；共用依賴要在同一 `Annotated` 裡並列 FastAPI 的 `Depends()` 與 FastMCP 的 `MCPDepends()`</td></tr><tr><th>缺口</th><td>官方以警告標明，默認任何能連到 MCP 伺服器的人都能呼叫工具；FastAPI 依賴包括全域依賴都不套用到 MCP 工具，須以 `app.mcp(auth=...)` 傳 FastMCP 認證提供者</td></tr><tr><th>部署</th><td>公網部署需設 `FASTAPI_PUBLIC_URL` 讓 FastMCP 接受該主機請求；FastAPI Cloud 自動設定</td></tr><tr><th>邊界</th><td>教程未提供內建跨域與速率限制範例，工具的 `Depends()` 參數若寫法不當可能被 FastMCP 暴露成客戶端可填參數</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener">https://fastapi.tiangolo.com/tutorial/mcp/</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-29-unsloth-ud35" data-spy="12-29-unsloth-ud35">
+  <div class="story-meta">
+    <span class="story-folio">04</span>
+    <span class="story-rubric">unslothai/unsloth</span>
+    
+  </div>
+  <h3 class="story-title">Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261229/04-12-29-unsloth-ud35-01.webp" data-group="12-29-unsloth-ud35" data-index="0" data-caption="④ Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍 — 圖版 1/2">
+              <img src="cards/20261229/04-12-29-unsloth-ud35-01.webp" alt="Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261229/04-12-29-unsloth-ud35-02.webp" data-group="12-29-unsloth-ud35" data-index="1" data-caption="④ Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍 — 圖版 2/2">
+              <img src="cards/20261229/04-12-29-unsloth-ud35-02.webp" alt="Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 04.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>量化工具 Unsloth 十二月二十八日放出 v0.1.943-beta，連同新一代動態層量化算法 Unsloth Dynamic v3.5，首發落在一款 Qwen4-35B-A3B 的 GGUF 權重上。官方稱這批量化在 Terminal Bench 4.1 奪得 GGUF 榜首，五項基準平均挽回了最多的 BF16 任務表現，測試拉到一百萬詞元上下文且每檔至少跑三次。</p><p>同批更新把 12 至 16 GB NVIDIA 顯存卡上的長提示讀取最高加快 1.7 倍，RTX 5070 上 32K 提示快三成，並補上每日每週每月 token 上限與網路防火牆。榜首與提速數字出自倉庫自測，尚未見第三方覆跑。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://github.com/unslothai/unsloth/releases" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>github.com</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-29-unsloth-ud35">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-29-unsloth-ud35">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-29-unsloth-ud35">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 28 日 15:48 UTC 發布 v0.1.943-beta</td></tr><tr><th>主體</th><td>unslothai/unsloth，<a class="inline-url" href="https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta" target="_blank" rel="noopener">https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta</a></td></tr><tr><th>量化</th><td>新一代 Unsloth Dynamic v3.5（UD3.5），首發 Qwen4-35B-A3B GGUF；官方稱在 Terminal Bench 4.1 為最強 GGUF，五項基準平均挽回最多 BF16 任務表現，思考長度最接近原模型</td></tr><tr><th>測試</th><td>最高測到 1M 上下文，每個量化檔每項基準至少三次試驗；長提示在 12 至 16 GB NVIDIA 顯存卡上讀取最高快 1.7 倍；RTX 5070 上 32K 提示快 30%</td></tr><tr><th>硬件</th><td>16 GB NVIDIA Windows 配 64 GB 以上記憶體時 NemoChonk-Nano-95B-A7B 回覆約快兩倍且上下文多 20%；8 GB 卡上 Inkling-2-Mini 最高快 65%；Linux Strix Halo 走 ROCm 預處理快至 24%</td></tr><tr><th>新功能</th><td>一千多項修復、Audio 頁、Live monitor、每日每週每月 token 上限（默認關）、網路防火牆、聊天與設定備份還原</td></tr><tr><th>邊界</th><td>榜首與提速數字為倉庫自測，未見第三方覆跑；多項提速綁定具體顯存、系統記憶體與作業系統組合</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://github.com/unslothai/unsloth/releases" target="_blank" rel="noopener">https://github.com/unslothai/unsloth/releases</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-29-basil-1b" data-spy="12-29-basil-1b">
+  <div class="story-meta">
+    <span class="story-folio">05</span>
+    <span class="story-rubric">arXiv 2612.37545</span>
+    
+  </div>
+  <h3 class="story-title">Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261229/05-12-29-basil-1b-01.webp" data-group="12-29-basil-1b" data-index="0" data-caption="⑤ Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元 — 圖版 1/2">
+              <img src="cards/20261229/05-12-29-basil-1b-01.webp" alt="Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261229/05-12-29-basil-1b-02.webp" data-group="12-29-basil-1b" data-index="1" data-caption="⑤ Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元 — 圖版 2/2">
+              <img src="cards/20261229/05-12-29-basil-1b-02.webp" alt="Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 05.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>研究團隊在 arXiv 2612.37545 給出 Basil 1B，一款從零訓練的十億參數塊擴散語言模型，預訓練與微調合計約八百九十億詞元、單節點 1,500 個 H200 GPU 小時，連強化學習在內全管線約 2×10^21 FLOPs。模型在 32 詞元的塊內做均勻狀態擴散，中間層循環複用，再靠自條件化跨去噪輪次對齊。</p><p>後訓練煉出三個領域專家再按縮放合併，四項推理基準上追平用五十至一百八十五倍算力訓練的 1.7B 至 8B 擴散模型。自推測解碼配專用引擎，單張 H200 最佳精度下約每秒九百詞元，FP8 可逾一千四百，配方與各階段成本都已寫進論文。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://arxiv.org/abs/2612.37545" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>arxiv.org</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-29-basil-1b">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-29-basil-1b">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-29-basil-1b">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 22 日提交 arXiv，十二月二十八日登上 Hugging Face Daily Papers</td></tr><tr><th>主體</th><td>arXiv 2612.37545，Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training，Andrea Miele、Riccardo Tripodi、Robin Faro、Kimon Protopapas、Aurelien Lucchi、Ilija Bogunovic</td></tr><tr><th>訓練</th><td>十億參數從零預訓練，預訓練加微調約 89B 詞元、單節點 1,500 H200 GPU 小時；含強化學習全管線約 2×10^21 FLOPs</td></tr><tr><th>架構</th><td>32 詞元塊內均勻狀態擴散、擴散變壓器中間層循環、去噪輪次間自條件化；監督微調後做強化學習，訓練三個領域專家再按縮放合併，避免疊加更新把模型弄壞</td></tr><tr><th>結果</th><td>四項推理基準追平 1.7B 至 8B 參數、算力多 55 至 185 倍的擴散模型，並勝過同規模自回歸模型；自推測解碼配專用引擎，單張 H200 最佳精度約 900 詞元每秒，FP8 逾 1,400</td></tr><tr><th>邊界</th><td>論文自報且未公布第三方覆跑；全配方與各階段成本已寫入論文，模型權重與推理引擎開放情況以論文為準</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://arxiv.org/abs/2612.37545" target="_blank" rel="noopener">https://arxiv.org/abs/2612.37545</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article><article class="story reveal" id="12-29-uspace" data-spy="12-29-uspace">
+  <div class="story-meta">
+    <span class="story-folio">06</span>
+    <span class="story-rubric">arXiv 2612.41456</span>
+    
+  </div>
+  <h3 class="story-title">Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒</h3>
+  <div class="plate-wrap">
+    <div class="strip strip-2"><figure class="plate">
+            <a class="shot" href="cards/20261229/06-12-29-uspace-01.webp" data-group="12-29-uspace" data-index="0" data-caption="⑥ Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒 — 圖版 1/2">
+              <img src="cards/20261229/06-12-29-uspace-01.webp" alt="Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 06.1</span><span>01 / 02</span></figcaption>
+          </figure><figure class="plate">
+            <a class="shot" href="cards/20261229/06-12-29-uspace-02.webp" data-group="12-29-uspace" data-index="1" data-caption="⑥ Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒 — 圖版 2/2">
+              <img src="cards/20261229/06-12-29-uspace-02.webp" alt="Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒" loading="lazy" decoding="async">
+              <span class="zoom-pill">檢視原圖</span>
+            </a>
+            <figcaption><span>FIG 06.2</span><span>02 / 02</span></figcaption>
+          </figure></div>
+  </div>
+  <div class="story-body">
+    <div class="post"><p>單個 4B 原生多模態模型 Uspace 把串流空間推理與三維重建塞進同一條因果前向，十二月二十四日上傳的論文 2612.41456 讓預測頭直接從 MLLM 隱藏狀態解出逐幀深度與相機姿態，無需外接幾何模組。普通 ViT 逐幀獨立處理，作者為此加了 StreamLink，讓詞元進 LLM 前先連結歷史幀。</p><p>Uspace-4B 在 Co3Dv2 姿態上追平串流重建模型 CUT3R，KITTI 影片深度更勝一籌，同一組權重在 VSI-Bench 拿下 74.2，居對照的空間多模態模型之首；Stream3D-Bench 回答時機準確率 96.1%，單卡處理每幀約 33 毫秒。程式碼與主頁已公開。</p></div>
+    <div class="story-actions">
+      <a class="src-btn" href="https://arxiv.org/abs/2612.41456" target="_blank" rel="noopener">
+              <span>閱讀一手原文</span>
+              <small>arxiv.org</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+      <button type="button" class="share-btn" data-copy="#12-29-uspace">複製本節連結</button>
+    </div>
+    <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-12-29-uspace">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">7 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-12-29-uspace">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 24 日提交 arXiv，十二月二十八日居 Hugging Face Daily Papers 首位</td></tr><tr><th>主體</th><td>arXiv 2612.41456，One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction，Yiran Guan、Cheng Wang、Yuhan Liu、Pei Fu、Zhenbo Luo、Jian Luan、Dingkang Liang、Xiang Bai，H-EmbodVis</td></tr><tr><th>方法</th><td>單次因果前向中，預測頭直接從 MLLM 隱藏狀態解出逐幀稠密深度與相機姿態，模型用同一組狀態回答問題並決定何時回應；StreamLink 在視覺編碼器早期加入時間建模，讓幀詞元進 LLM 前先連結歷史幀</td></tr><tr><th>結果</th><td>Uspace-4B 在 Co3Dv2 姿態追平 CUT3R，KITTI 影片深度領先；同一組權重 VSI-Bench 得 74.2 為對照空間 MLLM 最高；Stream3D-Bench 回答時機準確率 96.1%；單 GPU 每幀約 33 ms</td></tr><tr><th>開放</th><td>項目頁 <a class="inline-url" href="https://h-embodvis.github.io/Uspace/" target="_blank" rel="noopener">https://h-embodvis.github.io/Uspace/</a> 與程式碼 <a class="inline-url" href="https://github.com/H-EmbodVis/Uspace" target="_blank" rel="noopener">https://github.com/H-EmbodVis/Uspace</a></td></tr><tr><th>邊界</th><td>未與閉源影片或空間模型做同口徑盲評；33 ms 出自單 GPU 自測，硬件型號與批大小未在摘要給出</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://arxiv.org/abs/2612.41456" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41456</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+  </div>
+</article>
+    </section>
+
+    <section class="feature-well reveal">
+            <div class="feature-header">
+              <h2>深度專欄 · Feature Essays</h2>
+              <span>DEEP DIVES · 每日兩篇</span>
+            </div>
+            <article class="essay reveal" id="lect-01" data-spy="lect-01">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 01</span>
+    <span class="essay-stat">696 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">SteerGen 讓策略護欄在拒絕時給出可照做的改法</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://arxiv.org/abs/2612.39241" target="_blank" rel="noopener">https://arxiv.org/abs/2612.39241</a> · 程式碼 <a class="inline-url" href="https://github.com/uiuc-focal-lab/steergen" target="_blank" rel="noopener">https://github.com/uiuc-focal-lab/steergen</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">讀完能照做 · 寫清邊界 · 三個月不過時</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">代理在客服或訂票裡連著調好幾個工具時，最難管的是某一步看似合法，卻把後面堵死。十二月二十三日上傳的 SteerGen 論文把這件事變成可判定問題，拒絕時還補上能照做的改法。讀完能拿走一套給工具呼叫加護欄的設計次序，也清楚它只適合哪類交易。</p><p>常見護欄只驗眼前這一次呼叫的參數，對「現在放了行，三步之後一定違規」無能為力，被擋下又只回一句不允許，模型容易反覆撞牆或乾脆放棄。作者抓住一條業務規律，身份、角色、餘額、訂單價格這些關鍵值在單筆交易裡一旦定下就不會改，於是把資料分進一組只寫一次的寄存器，用 ↓r 標寫入、↑r 標讀取，再配 LTLf 時間公式把先後義務寫清楚，例如下單之後必須買保固、結帳之後不能再下單。</p><p>有了這層結構，攔截點直接判可續接性，也就是加上這次呼叫之後，還存不存在一條能合規走完的續接。論文把配置記成 (q, B, ν)，其中 q 是時間公式編譯出的 DFA 狀態，B 記下已寫寄存器，ν 存各欄取值；由於值一旦定下便不再改動，續接一旦回到同一個 (q, B)，中間那段就能刪掉，最短見證長度有 |Q|·(|R|−|B|+1) 的上界。作者把可續接性公式連同量詞在離線階段消去、填成表，在線只查表求值，不叫 SMT 求解器，耗時與公式大小線性。</p><p>拒絕之後，SteerGen 會按表的結果給出不同線索。若只是參數選錯，它列仍可合規的同名呼叫備選；若這一步往後永無可能，它直接指出封死這條路的條款；若只差前置動作，它補出最短的幾步序列，例如先補保固再結帳。順著這套回饋能多讀出一層判斷，護欄的收益集中在把模型從重複犯錯裡拉回來，這是只回真假值的攔截器拿不到的部分。</p><p>在 τ²-bench 與 MANTRA 上，配合前沿 GPT 模型與一款開放權重模型，SteerGen 較 Agent-C、DynaGuard 等基線最高把任務完成率拉高 18.4 個百分點，程式碼已放在 GitHub。適用邊界也清楚，策略得先由人寫成 WO-TDL，關鍵資料要符合只寫一次的假設，寄存器個數固定的同時，條件公式得落在可判定理論裡；離線編譯成本會隨 DFA 狀態與寄存器數放大，預設環境假定配合，對抗式工具回應另在附錄處理，生成備選參數時仍可能叫求解器。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>文中 Figure 1 的三條 trace 對照，以及第 4.2 節有效參數、永不可能與有限步前置動作三類回饋的公式，兩處把拒絕之後怎麼救一次講透。</p>
+        </aside>
+  <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-lect-01">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-lect-01">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 23 日提交 arXiv，十二月二十八日登上 Hugging Face Daily Papers</td></tr><tr><th>主體</th><td>arXiv 2612.39241，Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies，Debangshu Banerjee、Hrishi Sunder、Changming Xu、Gagandeep Singh，伊利諾伊大學厄巴納香檳分校</td></tr><tr><th>語言</th><td>WO-TDL（write-once temporal data logic），事件分 identifier、只寫一次寄存器（↓r 寫、↑r 讀）與局部值，配 LTLf 時間公式（X、U、Y、S 等算子）</td></tr><tr><th>判定</th><td>可續接性 Ext_φ(u) 當且僅當存在未來事件 v 使 u·v 滿足策略；配置 (q, B, ν)，最短見證長度上界 Q ·( R − B +1)；離線按 B 逆序構造 Ext_{q,B} 並做量詞消除，在線查表無須 SMT 求解器，耗時與公式大小線性</td></tr><tr><th>回饋</th><td>有效參數替換、永不可能、有限步前置序列、阻塞子句四類</td></tr><tr><th>實驗</th><td>τ²-bench 與 MANTRA，前沿 GPT 模型與一款開放權重模型，基線含 Agent-C 與 DynaGuard，任務完成率較最強基線最高提升 18.4 個百分點</td></tr><tr><th>邊界</th><td>依賴關鍵資料只寫一次的假設與固定有限寄存器；條件公式須屬可判定理論，量詞消除後才可無求解器；離線編譯隨 DFA 狀態數與寄存器數放大；默認協作環境，對抗式工具回應在附錄 F；具體備選參數填充仍可能叫求解器</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://arxiv.org/abs/2612.39241" target="_blank" rel="noopener">https://arxiv.org/abs/2612.39241</a> · <a class="inline-url" href="https://github.com/uiuc-focal-lab/steergen" target="_blank" rel="noopener">https://github.com/uiuc-focal-lab/steergen</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+</article><article class="essay reveal" id="lect-02" data-spy="lect-02">
+  <div class="essay-kicker">
+    <span class="essay-badge">ESSAY 02</span>
+    <span class="essay-stat">616 漢字 · 深度拆解</span>
+  </div>
+  <h3 class="essay-title">Angle-Scheduled Muon 把隱式衰減換成顯式角度調度</h3>
+  <div class="essay-brief"><div class="brief-cell"><span class="bk">原文</span><span class="bv"><a class="inline-url" href="https://arxiv.org/abs/2612.34357" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34357</a></span></div><div class="brief-cell"><span class="bk">判據</span><span class="bv">讀完能照做 · 寫清邊界 · 三個月不過時</span></div></div>
+  <div class="essay-prose"><p class="essay-lead">Muon 優化器靠正交化把每個矩陣更新的範數釘在學習率與矩陣形狀上，訓練一久卻會浮出一種沒寫進學習率表的衰減。十二月二十一日提交、入選 ICLR 2027 的 Angle-Scheduled Muon 論文把這件事拆開，給出一個只加兩次範數計算的改寫，讀完能拿走可直接套進 Muon 的更新公式與調參起點，也知道它目前驗到多大規模。</p><p>問題出在分母。權重範數一路往上長，正交化後的更新範數卻幾乎不變，兩者相除得到的角度步長便跟著縮小，名義學習率沒動，實際每一步挪動權重的比例卻愈來愈小。作者把這叫隱式步長衰減，並把角度步長定義為更新範數除以當前權重範數，讓原本藏在工作裡的衰減變成一個能直接指定的量。</p><p>改寫很克制。動量與 Newton-Schulz 正交化方向 Y 都照舊，只把更新長度設成 θ_t 乘權重範數再除以 Y 的範數，等於為每個矩陣把角度步長精準鎖在 θ_t。時間形狀沿用原配方的學習率曲線，再疊一條以 t_p 為轉折點的冪律，上升指數 a 在五個工作負載裡都取 0.46，實際要調的是峰值 θ_peak 與後期衰減指數 b。所有由 Muon 更新的矩陣共用同一條調度，嵌入層與歸一化層仍交給 AdamW。</p><p>帳算得過來。127M 與 300M 語言模型上，每步耗時只多 2.46% 與 0.88%，峰值顯存不變，因為額外工作只是每個矩陣算兩個 Frobenius 範數再作一次標量縮放，不增加正交化或梯度計算。FineWeb 300M 的驗證損失從 Muon 的 3.0086 降到 2.8725，CIFAR-100 上 ResNet-50 的 Top-1 從 77.72% 升到 81.26%。順著這組數字還能多讀一層，170M 長退火配方裡它首次觸及 Muon 終點損失的牆鐘時間省了 27.8%，收益來自更少步數達標，每一步本身反而略慢。</p><p>邊界寫得明白。實驗只覆蓋最大 300M 參數的語言模型與 CIFAR-100，各方法的調參預算並不齊，完整動量訓練的收斂保證仍未給出，源碼承諾接收後發布而非當下可取。過強的權重衰減照樣毀掉結果，λ 拉到 0.1 時 127M 損失升到 3.5613。真要照做，先保留原 Muon 配方的名義學習率，把調參重心移到角度調度的峰值與衰減指數上。</p></div>
+  <aside class="editor-note">
+          <div class="en-head"><span>EDITOR'S NOTE · 最值得看</span></div>
+          <p>公式 (6) 與 (8) 以及 Algorithm 4.3 給出可直接落地的更新與調度，Table 1 與 Table 4 則把損失收益和牆鐘時間放在一起核對。</p>
+        </aside>
+  <div class="dossier" data-open="false">
+        <button type="button" class="dossier-btn" aria-expanded="false" aria-controls="facts-lect-02">
+          <span class="dossier-label"><i></i>核驗檔案 · FACT DOSSIER</span>
+          <span class="dossier-count">8 項參數</span>
+          <span class="dossier-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dossier-panel" id="facts-lect-02">
+          <div class="dossier-inner">
+            <table><tbody><tr><th>時間</th><td>2026 年 12 月 21 日提交 arXiv，入選 ICLR 2027，十二月二十八日登上 Hugging Face Daily Papers</td></tr><tr><th>主體</th><td>arXiv 2612.34357，Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule，Chengxiang Huang、Haopeng Zhang、Rui Dai、Kaikui Liu、Xiangxiang Chu、Piotr Koniusz，AMAP-ML 等</td></tr><tr><th>動機</th><td>Muon 正交化更新範數近乎固定，權重範數持續增長，角度步長 r = ‖ΔW‖_F / ‖W‖_F 隨之萎縮，形成與學習率表無關的隱式步長衰減</td></tr><tr><th>公式</th><td>ΔW = −θ_t (‖W‖_F / ‖Y‖_F) Y；θ_t = θ_peak (q(t)/q(t_p)) (t/t_p)^a（t&lt;t_p）或 (t/t_p)^−b（t≥t_p）；五個工作負載 a 均取 0.46，只需設 θ_peak、t_p 與 b</td></tr><tr><th>開銷</th><td>僅多兩個 Frobenius 範數與一次標量縮放，無額外正交化或梯度計算；127M 每步 +2.46%，300M +0.88%，峰值顯存不變</td></tr><tr><th>結果</th><td>FineWeb 300M 驗證損失 3.0086 降至 2.8725；CIFAR-100 ResNet-50 Top-1 77.72% 升至 81.26%，ViT-S 71.30% 升至 73.03%；170M 首次達 Muon 終點損失節省 27.8% 牆鐘時間</td></tr><tr><th>邊界</th><td>僅驗至 300M 語言模型與 CIFAR-100；各方法調參預算不等；完整動量訓練收斂保證未給出；源碼承諾接收後發布；λ 取 0.1 時 127M 損失升至 3.5613</td></tr><tr><th>來源</th><td><a class="inline-url" href="https://arxiv.org/abs/2612.34357" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34357</a></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+</article>
+          </section>
+  </main>
+</div>
+
+<nav class="issue-pager" id="issue-pager" aria-label="前後期翻頁"></nav>
+
+<footer class="foot">
+  <p><strong>EveryNews.</strong> · Issue No.050 · 每日 AI 讀報雜誌</p>
+  <p><a href="archive.html" style="text-decoration:underline">瀏覽全部往期刊物架 →</a></p>
+</footer>
+
+<button type="button" class="fab-toc" id="fab-toc">☰ 本期目錄</button>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-sheet">
+    <div class="sheet-head"><strong>本期目錄 · Issue No.050</strong><button type="button" class="sheet-close" id="sheet-close">×</button></div>
+    
+  <ul class="toc-list">
+    <li><a class="toc-link" href="#12-29-umber-finch" data-toc="12-29-umber-finch"><span class="toc-no">01</span><span>風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試</span></a></li><li><a class="toc-link" href="#12-29-stem-fission" data-toc="12-29-stem-fission"><span class="toc-no">02</span><span>Meta 開源 Stem Fission，人耳評分與原始分軌平均持平</span></a></li><li><a class="toc-link" href="#12-29-fastapi-mcp" data-toc="12-29-fastapi-mcp"><span class="toc-no">03</span><span>FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層</span></a></li><li><a class="toc-link" href="#12-29-unsloth-ud35" data-toc="12-29-unsloth-ud35"><span class="toc-no">04</span><span>Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍</span></a></li><li><a class="toc-link" href="#12-29-basil-1b" data-toc="12-29-basil-1b"><span class="toc-no">05</span><span>Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元</span></a></li><li><a class="toc-link" href="#12-29-uspace" data-toc="12-29-uspace"><span class="toc-no">06</span><span>Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒</span></a></li>
+  </ul>
+  <div class="toc-sec-label">ESSAYS · 深度專欄</div>
+         <ul class="toc-list">
+           <li><a class="toc-link" href="#lect-01" data-toc="lect-01"><span class="toc-no">E1</span><span>SteerGen 讓策略護欄在拒絕時給出可照做的改法</span></a></li><li><a class="toc-link" href="#lect-02" data-toc="lect-02"><span class="toc-no">E2</span><span>Angle-Scheduled Muon 把隱式衰減換成顯式角度調度</span></a></li>
+         </ul>
+
+  </div>
+</div>
+
+<div class="lightbox" id="lb" aria-hidden="true">
+  <button type="button" class="lb-close" id="lb-close" aria-label="關閉">×</button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一張">‹</button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一張">›</button>
+  <div class="lb-bar" id="lb-cap"></div>
+</div>
+
+<div class="toast" id="toast">已複製連結</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var tBtn = document.getElementById('theme-toggle');
+  var tLab = document.getElementById('theme-label');
+  function toggleTheme(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('everynews-theme', next); } catch(e){}
+    syncThemeLabel();
+  }
+  function syncThemeLabel(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (tLab) tLab.textContent = dark ? '紙本' : '夜讀';
+  }
+  syncThemeLabel();
+  if (tBtn) tBtn.addEventListener('click', toggleTheme);
+
+  var pBar = document.getElementById('progress-bar');
+  var pTxt = document.getElementById('read-pct');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / h) * 100))) : 0;
+    if (pBar) pBar.style.width = pct + '%';
+    if (pTxt) pTxt.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reveals = document.querySelectorAll('.reveal');
+  var spyTargets = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+  var activeSpyIdx = 0;
+
+  if ('IntersectionObserver' in window) {
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          revObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el){ revObs.observe(el); });
+
+    var tocLinks = document.querySelectorAll('[data-toc]');
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = en.target.getAttribute('data-spy');
+          var found = spyTargets.indexOf(en.target);
+          if (found !== -1) activeSpyIdx = found;
+          tocLinks.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('data-toc') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px' });
+    spyTargets.forEach(function(el){ spyObs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  document.querySelectorAll('.dossier-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.dossier');
+      var open = box.getAttribute('data-open') === 'true';
+      box.setAttribute('data-open', open ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-on'); }, 1800);
+  }
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var hash = btn.getAttribute('data-copy') || '';
+      var url = location.origin + location.pathname + hash;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ showToast('已複製本節連結'); });
+      } else {
+        location.hash = hash;
+        showToast('已定位至本節');
+      }
+    });
+  });
+
+  var drawer = document.getElementById('mobile-drawer');
+  var fab = document.getElementById('fab-toc');
+  var sClose = document.getElementById('sheet-close');
+  function closeDrawer(){ if (drawer) drawer.classList.remove('is-open'); }
+  if (fab && drawer) fab.addEventListener('click', function(){ drawer.classList.add('is-open'); });
+  if (sClose) sClose.addEventListener('click', closeDrawer);
+  if (drawer) {
+    drawer.addEventListener('click', function(e){
+      if (e.target === drawer || e.target.closest('[data-toc]')) closeDrawer();
+    });
+  }
+
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lbClose = document.getElementById('lb-close');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var curIdx = -1;
+
+  function openAt(idx){
+    if (!shots.length || idx < 0 || idx >= shots.length) return;
+    curIdx = idx;
+    var a = shots[curIdx];
+    lbImg.src = a.getAttribute('href') || a.querySelector('img').src;
+    lbCap.textContent = (a.getAttribute('data-caption') || '') + '  ·  全刊圖版 ' + (curIdx + 1) + ' / ' + shots.length;
+    lb.classList.add('is-open');
+    lbPrev.style.display = shots.length > 1 ? '' : 'none';
+    lbNext.style.display = shots.length > 1 ? '' : 'none';
+  }
+  function closeLb(){ lb.classList.remove('is-open'); curIdx = -1; }
+  shots.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); openAt(i); });
+  });
+  if (lbPrev) lbPrev.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx - 1 + shots.length) % shots.length); });
+  if (lbNext) lbNext.addEventListener('click', function(e){ e.stopPropagation(); openAt((curIdx + 1) % shots.length); });
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  if (lb) lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) || '';
+    if (lb && lb.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') openAt((curIdx - 1 + shots.length) % shots.length);
+      if (e.key === 'ArrowRight') openAt((curIdx + 1) % shots.length);
+      return;
+    }
+    if (/INPUT|SELECT|TEXTAREA/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 't' || e.key === 'T') { toggleTheme(); showToast(root.getAttribute('data-theme') === 'dark' ? '已切換至夜讀模式' : '已切換至紙本模式'); }
+    if ((e.key === 'j' || e.key === 'J') && spyTargets.length) {
+      activeSpyIdx = Math.min(spyTargets.length - 1, activeSpyIdx + 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if ((e.key === 'k' || e.key === 'K') && spyTargets.length) {
+      activeSpyIdx = Math.max(0, activeSpyIdx - 1);
+      spyTargets[activeSpyIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', function(){
+    var list = window.EVERYNEWS_ISSUES || [];
+    var pager = document.getElementById('issue-pager');
+    if (!pager || !list.length) return;
+    var curFile = '20261229.html';
+    var idx = list.findIndex(function(x){ return x.file === curFile; });
+    if (idx === -1) idx = 0;
+    var prevIssue = list[idx + 1];
+    var nextIssue = idx > 0 ? list[idx - 1] : null;
+    var html = '';
+    if (prevIssue) {
+      html += '<a class="pager-card prev" href="' + prevIssue.file + '"><small>← PREVIOUS ISSUE · 上一刊</small><strong>' + prevIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card prev" href="archive.html"><small>BACK ISSUES · 往期刊物架</small><strong>查看全部歷史期次</strong></a>';
+    }
+    if (nextIssue) {
+      html += '<a class="pager-card next" href="' + nextIssue.file + '"><small>NEXT ISSUE · 下一刊 →</small><strong>' + nextIssue.date + ' 期</strong></a>';
+    } else {
+      html += '<a class="pager-card next" href="archive.html"><small>ALL ISSUES · 共 ' + list.length + ' 期 →</small><strong>進入往期刊物架篩選</strong></a>';
+    }
+    pager.innerHTML = html;
+  });
+})();
+</script>
+</body>
+</html>

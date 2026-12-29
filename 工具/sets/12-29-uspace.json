@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.41456 · 12-24",
+  "date": "2026.12.29",
+  "noImageReason": "查過 arxiv.org/abs/2612.41456，grab.sh 抓回零張候選，純文字論文摘要走卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "STREAMING 3D · 串流空間",
+      "headline": ["一個 4B 模型", "同做兩件事"],
+      "accentLine": 1,
+      "sub": "串流空間推理與三維重建共用同一條因果前向。",
+      "cells": [
+        { "main": true, "n": "74.2", "t": "VSI-Bench", "d": "對照空間 MLLM 最高" },
+        { "n": "96.1%", "t": "回答時機", "d": "Stream3D-Bench" },
+        { "n": "~33 ms", "t": "每幀耗時", "d": "單 GPU 自測" }
+      ],
+      "verdict": "Co3Dv2 姿態追平 CUT3R，KITTI 影片深度領先。"
+    },
+    {
+      "type": "list",
+      "kicker": "STREAMLINK · 時間建模",
+      "headline": ["StreamLink", "補上時間建模"],
+      "accentLine": 0,
+      "sub": "普通 ViT 逐幀獨立處理，詞元進 LLM 前先連結歷史幀。",
+      "items": [
+        { "k": "預測頭", "v": "從 MLLM 隱藏狀態解出逐幀深度與相機姿態" },
+        { "k": "無外接模組", "v": "模型本身充當在線三維重建器" },
+        { "k": "幾何反哺", "v": "幾何監督反過來提升空間推理" }
+      ],
+      "verdict": "未與閉源模型做同口徑盲評，33 ms 硬件型號未給。"
+    }
+  ]
+}
