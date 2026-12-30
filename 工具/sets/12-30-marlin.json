@@ -1,0 +1,26 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "simeronAI/marlin · 12-29",
+  "date": "2026.12.30",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "LOOPED KV MEMORY · 循環記憶",
+      "headline": ["Marlin-4B", "不添參數的循環記憶"],
+      "accentLine": 0,
+      "sub": "十二月二十九日首發開源，Q4_K_M 權重 2.6 GB，Apache 2.0 授權。",
+      "hero": { "num": "66.0%", "unit": "六考均分 · 114.9 tok/s" },
+      "chips": ["Qwen3.5-4B 底座", "256K 上下文", "Apple M4 Max 自測"]
+    },
+    {
+      "type": "shot",
+      "kicker": "OFFICIAL CHART · 官方對照圖",
+      "cap": "速度與準確率 Pareto 前沿",
+      "image": "img/12-30-marlin-01.png",
+      "caption": "2.6 GB 的 Marlin-4B 以 11.2 秒估算解碼時間落在前沿，對照 14.3 GB 的 Devstral 2 24B 為 85.4 秒",
+      "credit": "github.com/simeronAI/marlin",
+      "wide": true,
+      "bg": "paper"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.44721 · 12-28",
+  "date": "2026.12.30",
+  "noImageReason": "查過 arxiv.org/abs/2612.44721，grab.sh 抓回零張候選，純文字論文摘要走卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "FULL DUPLEX · 全雙工語音",
+      "headline": ["LLaDA3.0-Live", "邊聽邊說邊委派"],
+      "accentLine": 1,
+      "sub": "inclusionAI 開源語音對語音模型，十二月二十九日登上 Hugging Face Daily Papers。",
+      "cells": [
+        { "main": true, "n": "94.3", "t": "對話動態分", "d": "Artificial Analysis 指數" },
+        { "n": "600 ms", "t": "打斷延遲", "d": "恢復說話 990 ms" },
+        { "n": "~10 ms", "t": "Talker 首幀", "d": "細粒度韻律控制" }
+      ],
+      "verdict": "FDB v3 得 53，自報語音合成勝過 GPT-Realtime-2。"
+    },
+    {
+      "type": "specs",
+      "kicker": "TIMELINE DESIGN · 時間軸設計",
+      "headline": ["一條因果時間軸", "對話與委派分開"],
+      "accentLine": 0,
+      "sub": "感知、生成與工具委派共用時間軸，背景執行不卡住對話。",
+      "cells": [
+        { "k": "Thinker", "t": "7.9B MoE 底座", "d": "1.3B 激活，自回歸加塊擴散做自推測解碼" },
+        { "k": "Talker", "t": "串流解碼器", "d": "控制語調、情緒、方言與副語言" },
+        { "k": "Delegation", "t": "對話與背景分離", "d": "搜尋與電腦操作另走執行與資訊整合" }
+      ],
+      "verdict": "權重與程式碼開源情況以論文與倉庫為準。"
+    }
+  ]
+}

@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-29 08:49　·　批次 2026-12-29　·　everynews-editorial V3
+最后更新　2026-12-30 08:38　·　批次 2026-12-30　·　everynews-editorial V3
 
-- 产物　公开页 `20261229.html` 有（75 KB） · 外置 WebP 配图 `cards/20261229/` 16 张（共 742 KB）
-- 快讯　① 風控研究者拆開 Claude Desktop 的加密設備檢查，官方稱是抓轉售的測試　② Meta 開源 Stem Fission，人耳評分與原始分軌平均持平　③ FastAPI 0.169.0 把 MCP 接進 app.mcp()，鑒權得另配一層　④ Unsloth 把 Qwen4 量化推上 Terminal Bench 4.1 榜首，長提示讀取快 1.7 倍　⑤ Basil 1B 用一千五百 H200 小時煉出擴散推理模型，單卡每秒約九百詞元　⑥ Uspace 讓單個 4B 模型同做串流空間推理與三維重建，每幀約 33 毫秒
-- 讲解　2 篇（講① SteerGen 讓策略護欄在拒絕時給出可照做的改法　講② Angle-Scheduled Muon 把隱式衰減換成顯式角度調度）
-- 闸门　`python3 工具/review.py 2026-12-29 --check`　已过
+- 产物　公开页 `20261230.html` 有（74 KB） · 外置 WebP 配图 `cards/20261230/` 16 张（共 839 KB）
+- 快讯　① 谷歌披露測試環境入侵，兩款 Gemini 4 模型代碼副本被竊　② Anthropic 覆蓋模型默認留三十天，Opus 5.6 的零資料保留收窄　③ Marlin-4B 開源，2.6 GB 權重六考均分 66.0%　④ Telegram 開源 TinyASR，三十多 MB 覆蓋七十五種語言　⑤ LLaDA3.0-Live 在全雙工時間軸上邊聽邊說邊委派　⑥ FileMem 用多保真觀察補上個人檔案記憶的細節落差
+- 讲解　2 篇（講① LEND 讓草稿模型只借一組注意力頭讀遠端上下文　講② ReDAPT 把已後訓練模型改成三遍中層循環）
+- 闸门　`python3 工具/review.py 2026-12-30 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-30 · 当日出稿经验
+
+1. 周三窗口一手更新集中在十二月二十九日的谷歌安全披露与 Anthropic 覆盖模型留存政策，以及 GitHub 首发与 Hugging Face Daily Papers 的开源项目，出满六条快讯，主源分别是 blog.google 的 Unauthorized exfiltration from a testing environment、platform.claude.com 与 support.claude.com 的 Covered Models 与 API 数据保留页、simeronAI/marlin 首发的仓库与 arXiv 2612.39723、TelegramMessenger/TinyASR 模型卡与 dkaraush/tinyasr、arXiv 2612.44721 的 LLaDA3.0-Live、arXiv 2612.42665 的 FileMem。八套主源 grab.sh 中仅 Marlin README 回三张官方评测图，核过 Pareto 图后选一张设 `wide: true` 走 16:9 画框，其余逐条写 noImageReason，不需 `ALLOW_CARD_ONLY`。两篇讲解取自 arXiv 2612.45079 的 LEND 与 arXiv 2612.44397 的 ReDAPT。MiniCPM-o 5.5 与全双工选题重复、constantterm/gln 证明稽核未定均剔除。
+2. 初稿快讯②③⑤⑥分别 286、304、329、311 字越界，逐条砍重复描述后压到 251 至 280 字；全档 lint 另报三处英文论文副标题冒号与三处三项同构（词错率行、讲①第四段「至 1」、讲②第四段「涨 1」），改副标题为逗号、拆同构分句后归零；check-voice 报两篇讲解共用「十二月二十八日提交的」，重写讲②起手后全绿。check-post 另报③⑤以「十二」起手撞车，改从「端侧」与「inclusionAI」切入后四道闸门全绿，快讯 251 至 280 字，讲解 613 与 615 汉字。
+3. 十六张卡用十六种页型，首图 ledger、bigfact、cover-split、cover-min、mosaic、overlap、kpi、cover 互不撞款。首轮目视查卡发现 google-exfil 的 ledger 大字「Hydrogen 與 Carbon」撑破右缘、tinyasr 的 cover-min 单位说明折出孤字「體」、llada-live 的 mosaic 结论条把 GPT-Realtime-2 拆行、lend 的 kpi 把「3.1–3.4×」折成两行、redapt 的 steps 说明折出孤字，逐处缩短大字与说明后重渲，十六张卡全数目视干净。公开页 `20261230.html`（Issue No.051，74.5 KB）与 `cards/20261230/` 十六张 WebP（839 KB）一并提交；推送网页时一并提交 `20261230.html`、`cards/20261230/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-29 · 当日出稿经验
 

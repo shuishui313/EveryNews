@@ -1,0 +1,34 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "TelegramMessenger/TinyASR · 12-29",
+  "date": "2026.12.30",
+  "noImageReason": "查過 huggingface.co/TelegramMessenger/TinyASR 與 github.com/dkaraush/tinyasr，grab.sh 抓回零張候選，純文字模型卡與 WER 表格走卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "ON-DEVICE ASR · 端側語音",
+      "headline": ["Telegram 開源 TinyASR", "三十多 MB 覆蓋七十五語"],
+      "accentLine": 1,
+      "sub": "INT4 Zipformer 模型配 Rust 與 WebAssembly 運行庫，Apache 2.0 授權。",
+      "num": "30–38 MiB",
+      "numLabel": "單語壓縮包，約一百 MiB 記憶體",
+      "chips": ["流式加全脈絡二遍", "內建 Silero VAD", "78 語口語辨識"],
+      "note": "模型卡與 README 的實時倍率口徑不一，約 39 倍對 48 倍。"
+    },
+    {
+      "type": "table",
+      "kicker": "WER CHECK · 詞錯率對照",
+      "headline": ["小模型", "對上系統內建"],
+      "accentLine": 0,
+      "sub": "FLEURS 與 Common Voice 17 上的 WER，越低越好。",
+      "head": ["語言與數據集", "tinyasr"],
+      "rows": [
+        { "a": "俄語 · FLEURS", "b": "5.1", "c": "MLKit 11.6 · Apple 10.8", "hot": true },
+        { "a": "印地語 · FLEURS", "b": "10.4", "c": "MLKit 26.5 · Apple 26.1" },
+        { "a": "英語 · FLEURS", "b": "7.8", "c": "MLKit 11.6 · Apple 7.4" },
+        { "a": "簡中 · Common Voice", "b": "12.2", "c": "MLKit 17.1 · Apple 13.1" }
+      ],
+      "note": "主控訓練語料為 YODAS v3，泰盧固與泰米爾等語錯率仍偏高。"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.44397 · 12-28",
+  "date": "2026.12.30",
+  "noImageReason": "查過 arxiv.org/abs/2612.44397 與 github.com/jet-ai-projects/ReDAPT，grab.sh 抓回零張候選，純文字論文與倉庫走卡片。",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "RECURRENT DEPTH · 循環深度",
+      "headline": ["已後訓練模型", "改成三遍中層循環"],
+      "accentLine": 1,
+      "sub": "ReDAPT 對六款模型做兩階段改造，從 1.7B 稠密到 30B MoE。",
+      "hero": {
+        "num": "+19.3",
+        "unit": "百分點 · 程式生成均增",
+        "lines": ["競賽數學平均 +13.4", "多輪工具使用 +17.1", "同配方勝非循環對照"]
+      },
+      "chips": ["Qwen3 · OLMo 3 · Ministral 3", "SFT 加在線策略蒸餾", "程式碼已開源"],
+      "note": "三項增幅為相對各自起始模型的平均值。"
+    },
+    {
+      "type": "steps",
+      "kicker": "TWO-STAGE RECIPE · 改造配方",
+      "headline": ["先適應循環", "再打磨推理"],
+      "accentLine": 0,
+      "sub": "只重複中間層三遍，其餘層仍按原路徑走。",
+      "steps": [
+        { "n": "1", "t": "結構改寫", "d": "中間層權重對詞元跑三遍", "g": "不加新層" },
+        { "n": "2", "t": "監督微調", "d": "先教已後訓練模型使用循環深度", "g": "SFT" },
+        { "n": "3", "t": "在線策略蒸餾", "d": "用自身回答回饋強化後兩遍", "g": "OPD" },
+        { "n": "4", "t": "驗收", "d": "六款模型三領域對照非循環版本", "g": "延遲未給" }
+      ],
+      "verdict": "OPD 的準確率增益集中在後兩遍，代價是推論多跑兩輪。"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.42665 · 12-26",
+  "date": "2026.12.30",
+  "noImageReason": "查過 arxiv.org/abs/2612.42665，grab.sh 抓回零張候選，純文字論文摘要走卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "FILE MEMORY · 個人檔案記憶",
+      "ghost": "65.6",
+      "headline": ["多保真觀察", "補上細節落差"],
+      "accentLine": 0,
+      "num": "61.4%",
+      "numLabel": "HippoCamp 答題準確率 · Qwen3.8-27B 底座",
+      "sub": "檢索有用的表徵常缺回答所需的細節，FileMem 分多檔保存觀察。",
+      "rows": [
+        { "k": "檔案 F1", "v": "65.6" },
+        { "k": "無依據斷言", "v": "11.7% → 4.9%" }
+      ],
+      "verdict": "觀察複用把多媒體問題序列的查詢感知耗時壓低 26.7%。"
+    },
+    {
+      "type": "versus",
+      "kicker": "HEAD-TO-HEAD · 同題對照",
+      "headline": ["檔案檢索翻倍", "答題只差一點四"],
+      "accentLine": 1,
+      "sub": "HippoCamp 事實保留任務上，與閉源 ChatGPT Desktop 同桌比。",
+      "bars": [
+        { "label": "FileMem · File F1", "price": "65.6", "width": 96, "tone": "fill" },
+        { "label": "ChatGPT Desktop (GPT-5.2)", "price": "35.3", "width": 52 }
+      ],
+      "rows": [
+        { "k": "答題準確率", "v": "61.4% 對 62.8%" },
+        { "k": "成本預算", "v": "證據不足才細查來源區" }
+      ],
+      "note": "對照為論文自報，閉源端未公開同口徑內部細節。"
+    }
+  ]
+}

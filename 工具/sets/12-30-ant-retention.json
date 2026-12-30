@@ -1,0 +1,41 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Claude Docs · 12-29",
+  "date": "2026.12.30",
+  "noImageReason": "查過 platform.claude.com/docs/zh-TW/manage-claude/api-and-data-retention 與 support.claude.com/articles/15425695，grab.sh 抓回零張候選，純文字政策文件走卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "COVERED MODELS · 覆蓋模型",
+      "headline": ["覆蓋模型", "默認留三十天"],
+      "accentLine": 1,
+      "sub": "Opus 5.6 自十二月二十一日列入覆蓋模型，提示與輸出至少保留三十天。",
+      "num": "30",
+      "unit": "天",
+      "numLabel": "覆蓋模型默認最短保留期，期滿自動刪除",
+      "rows": [
+        { "k": "適用平台", "v": "Claude 應用、平台與雲端" },
+        { "k": "不合規配置", "v": "API 回 400 錯誤" }
+      ],
+      "note": "安全調查或法律要求可延長保留；保留資料默認過自動安全審查。"
+    },
+    {
+      "type": "columns",
+      "kicker": "ZDR PATHS · 兩條例外路",
+      "headline": ["舊版 ZDR", "與 EFS ZDR"],
+      "accentLine": 0,
+      "sub": "需要零留存的企業得先核資格，EFS 把留存搬回自家雲端。",
+      "cols2": [
+        {
+          "k": "舊版 ZDR 覆蓋",
+          "items": ["僅符合資格企業", "須經 Anthropic 確認", "內部或非提示服務", "可提示服務另簽條款"]
+        },
+        {
+          "k": "EFS 公開測試",
+          "items": ["資料留在客戶雲端", "保留三十天自管", "搭配自動安全監控", "不屬 HIPAA 保障範圍"]
+        }
+      ],
+      "note": "Fable 與 Mythos 覆蓋模型在舊版 ZDR 下須另行授權。"
+    }
+  ]
+}

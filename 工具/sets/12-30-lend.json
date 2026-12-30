@@ -1,0 +1,38 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.45079 · 12-28",
+  "date": "2026.12.30",
+  "noImageReason": "查過 arxiv.org/abs/2612.45079 與 github.com/TUDa-HWAI/LEND，grab.sh 抓回零張候選，純文字論文與倉庫走卡片。",
+  "slides": [
+    {
+      "type": "kpi",
+      "kicker": "LONG-CONTEXT DRAFTING · 長文草稿",
+      "headline": ["只讀近處", "遠處借目標模型"],
+      "accentLine": 0,
+      "sub": "草稿模型僅訓練至 4K，最多外推到 1M 詞元，Qwen3.5-4B 自測。",
+      "cells": [
+        { "n": "4.91", "l": "每步接受詞元", "d": "DSpark 為 1.87" },
+        { "n": "2.5 MiB", "l": "草稿 KV 快取", "d": "DSpark 在 1M 要 20 GiB" },
+        { "n": "3.4×", "l": "SGLang 最高提速", "d": "32K 至 1M 為 3.1 至 3.4 倍" }
+      ],
+      "note": "1M 附近仍接受 3.97 至 4.31，DSpark 只有 1.18 至 1.62。"
+    },
+    {
+      "type": "diagram",
+      "kicker": "BORROW FAR · 借遠機制",
+      "headline": ["一組注意力頭", "替草稿讀全篇"],
+      "accentLine": 1,
+      "sub": "近讀讀最後 128 詞元，遠讀借用目標模型第十九層一組凍結注意力頭。",
+      "nodes": [
+        { "box": "近讀 · 最後 128 詞元", "lab": "草稿自訓注意力頭" },
+        { "box": "遠讀 · 目標 KV 快取", "lab": "第十九層凍結頭組" },
+        { "box": "門控相加", "lab": "由近讀算出縮放" }
+      ],
+      "arrows": [
+        { "label": "近讀定門控" },
+        { "label": "不另存 KV" }
+      ],
+      "note": "倉庫注明程式碼即將開源，目前伺服器因安全原因關機。"
+    }
+  ]
+}
