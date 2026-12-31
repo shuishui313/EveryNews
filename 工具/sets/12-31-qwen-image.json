@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Qwen Blog · 12-30",
+  "date": "2026.12.31",
+  "noImageReason": "查過 qwen.ai/blog?id=qwen-image-3.5，grab.sh 抓回零張候選，頁面展示為多輪編輯影片序列與示範圖，無可引用的靜態數據圖，走卡片。",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "IMAGE EDITING · 連編一致性",
+      "headline": ["Qwen-Image-3.5", "百輪修改不換臉"],
+      "accentLine": 1,
+      "sub": "阿里 Qwen 團隊十二月三十日發布，把改動限在指定區域。",
+      "num": "500",
+      "numLabel": "蒙娜麗莎換裝示範輪次",
+      "chips": ["原生 RGBA 透明通道", "最多 10 張參考圖", "多語文字排版"],
+      "note": "參數量、授權與 API 定價均未公布。"
+    },
+    {
+      "type": "specs",
+      "kicker": "CAPABILITY SET · 能力配置",
+      "headline": ["三種入口", "一組編輯規格"],
+      "accentLine": 0,
+      "sub": "官方展示序列逐條給出編輯輪次，數字出自自測。",
+      "cells": [
+        { "k": "CONSISTENCY", "t": "連編 158 輪", "d": "手寫信逐字補寫，字跡仍清晰" },
+        { "k": "REFERENCES", "t": "10 張參考圖", "d": "人物、服裝與場景一次合成" },
+        { "k": "ALPHA", "t": "原生 RGBA", "d": "玻璃壺與貓毛直接帶透明通道" }
+      ],
+      "verdict": "未見第三方覆跑，連編一致性的實際上限仍待開 API 後核。"
+    }
+  ]
+}

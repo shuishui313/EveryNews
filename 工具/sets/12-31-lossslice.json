@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.46746 · 12-30",
+  "date": "2026.12.31",
+  "noImageReason": "查過 arxiv.org/abs/2612.46746，grab.sh 抓回零張候選，論文摘要頁無正文資訊圖，走卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "SPARSE SUPERVISION · 稀疏監督",
+      "headline": ["只有一成位置", "進了損失"],
+      "accentLine": 1,
+      "ghost": "9–15%",
+      "num": "9–15%",
+      "numLabel": "兩份代理語料中進損失的位置",
+      "sub": "其餘位置只作上下文，LossSlice 讓上層只讀不更新。",
+      "rows": [
+        { "k": "搜索微調", "v": "快 1.47 倍" },
+        { "k": "程式微調", "v": "快 1.37 倍" },
+        { "k": "GRPO 更新", "v": "快 1.20 倍" }
+      ],
+      "verdict": "Shared-KV 上層只經共享鍵值讀前文時，參數梯度保持完整。"
+    },
+    {
+      "type": "steps",
+      "kicker": "APPLY IT · 落地分流",
+      "headline": ["先分結構", "再定回放窗口"],
+      "accentLine": 0,
+      "sub": "正文把兩類上層的處理分開記。",
+      "steps": [
+        { "n": "1", "t": "純共享鍵值", "d": "只更新有監督位置，其餘計算分到多張卡", "g": "Gemma-4-E4B" },
+        { "n": "2", "t": "兼有局部狀態", "d": "回放一個窗口，消掉 94% 工具後預測分歧", "g": "DeepSeek-V4.1-Flash" },
+        { "n": "3", "t": "記一欄分歧", "d": "工具前後分開統計，32K LoRA 快 1.54 倍", "g": "未見第三方覆跑" }
+      ]
+    }
+  ]
+}

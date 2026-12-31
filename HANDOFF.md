@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-30 08:38　·　批次 2026-12-30　·　everynews-editorial V3
+最后更新　2026-12-31 08:38　·　批次 2026-12-31　·　everynews-editorial V3
 
-- 产物　公开页 `20261230.html` 有（74 KB） · 外置 WebP 配图 `cards/20261230/` 16 张（共 839 KB）
-- 快讯　① 谷歌披露測試環境入侵，兩款 Gemini 4 模型代碼副本被竊　② Anthropic 覆蓋模型默認留三十天，Opus 5.6 的零資料保留收窄　③ Marlin-4B 開源，2.6 GB 權重六考均分 66.0%　④ Telegram 開源 TinyASR，三十多 MB 覆蓋七十五種語言　⑤ LLaDA3.0-Live 在全雙工時間軸上邊聽邊說邊委派　⑥ FileMem 用多保真觀察補上個人檔案記憶的細節落差
-- 讲解　2 篇（講① LEND 讓草稿模型只借一組注意力頭讀遠端上下文　講② ReDAPT 把已後訓練模型改成三遍中層循環）
-- 闸门　`python3 工具/review.py 2026-12-30 --check`　已过
+- 产物　公开页 `20261231.html` 有（74 KB） · 外置 WebP 配图 `cards/20261231/` 16 张（共 776 KB）
+- 快讯　① 阿里發布 Qwen-Image-3.5，連編百輪以上仍保住細節　② 阿里三款語音模型上線，Live 每分鐘最低一角八分　③ 小米公布 Xiaomi-Robotics-2，工廠連續折箱三千二百九十四個　④ 代理直接改模型權重，複核後多數收益落在格式與修復　⑤ Ruler-SI 按噪聲分配驗證預算，自改進代理省三成半詞元　⑥ 俄羅斯與巴西跳棋獲證和棋，十億多條斷言可獨立覆核
+- 讲解　2 篇（講① LossSlice 讓共享鍵值上層只讀不更新，稀疏監督提速近五成　講② FocalRL 回到出錯那一步重採樣，給長時域代理補上信用分配）
+- 闸门　`python3 工具/review.py 2026-12-31 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2026-12-31 · 当日出稿经验
+
+1. 周四窗口一手更新集中在十二月三十日的阿里 Qwen 影像与语音发布、小米机器人基座模型，以及登上 Hugging Face Daily Papers 的代理编辑、自适应验证与博弈求解研究，出满六条快讯，主源分别是 qwen.ai/blog?id=qwen-image-3.5、Alibaba Cloud Model Studio 新上线模型清单、robotics.xiaomi.com/xiaomi-robotics-2.html、arXiv 2612.44245、arXiv 2612.43788 与 arXiv 2612.47009。八套主源 grab.sh 中仅小米官方页回三张 1400 宽的 RoboCasa365 等第三方榜单截图，核过图面数字与正文一致后选 RoboCasa365 一张设 `wide: true` 走 16:9 画框，其余逐条写 noImageReason，不需 `ALLOW_CARD_ONLY`。两篇讲解取自 arXiv 2612.46746 的 LossSlice 与 arXiv 2612.37570 的 FocalRL。cursor/plugins 因无规范 schema 与明确发布日、YiMu 因与实时音视频赛道重复、匿名信源与预测观点因缺一手技术口径均剔除。
+2. 初稿 check-post 报①②均以「阿里」起手撞车、讲① 590 汉字低于下限，②改从「千问 AI 平台」切入，讲①补入重复只读层不增参数与启用值开销的判断后到 642 汉字；全档 lint 报黑话「抓手」、讲①事实表三处「快 1」同构与正文三处「上下文」同构，改「入手处」、改并列为「提速」、把重复「上下文」换成「前文」后归零，另统一繁体并修掉 `.lower 層`、`紙張摘要` 等残字。四道闸门全绿，快讯 230 至 265 字，讲解 642 与 621 汉字。
+3. 十六张卡用十六种页型，首图 cover-min、cover-split、bigfact、statement、ledger、mosaic、overlap、quote 互不撞款。首轮目视查卡发现 qwen-image 的 specs 三列说明折出孤字「成」「道」、draughts 的 blocks 小紫框「形式化」贴底，缩短三列说明、去掉小框标签并放大到 22% 后重渲，十六张卡全数目视干净。`overlap` 与 `quote` 页型都需 `headline` 字段，缺字段会让 render.mjs 抛错，已补齐。公开页 `20261231.html`（Issue No.052，73.7 KB）与 `cards/20261231/` 十六张 WebP（776 KB）一并提交；推送网页时一并提交 `20261231.html`、`cards/20261231/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-30 · 当日出稿经验
 

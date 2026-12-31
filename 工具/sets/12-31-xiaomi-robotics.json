@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Xiaomi Robotics · 12-30",
+  "date": "2026.12.31",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "OPEN-WORLD TRIALS · 開箱實測",
+      "headline": ["48 項開放任務", "完整成功率過半"],
+      "accentLine": 1,
+      "sub": "小米十二月三十日公布 Xiaomi-Robotics-2，每項試兩次共 96 次。",
+      "num": "54.2%",
+      "numLabel": "平均完整成功率 · 進度 78.1%",
+      "rows": [
+        { "k": "搬運", "v": "70.8%" },
+        { "k": "鉸鏈", "v": "70.0%" },
+        { "k": "工具使用", "v": "27.8%" }
+      ],
+      "note": "權重與 API 僅寫近期提供，頁內工廠時長有 17 h 與 20 小時兩套寫法。"
+    },
+    {
+      "type": "shot",
+      "kicker": "OFFICIAL LEADERBOARD · 官方榜單",
+      "cap": "RoboCasa365 非智能體組，截至 12 月 25 日",
+      "image": "img/12-31-xiaomi-robotics-01.webp",
+      "caption": "Xiaomi-Robotics-2 總體 69.2% 居首，Composite-Unseen 44.8%",
+      "credit": "robotics.xiaomi.com",
+      "wide": true,
+      "bg": "paper"
+    }
+  ]
+}

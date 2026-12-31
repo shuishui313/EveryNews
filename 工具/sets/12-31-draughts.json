@@ -1,0 +1,36 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.47009 · 12-29",
+  "date": "2026.12.31",
+  "noImageReason": "查過 arxiv.org/abs/2612.47009，grab.sh 抓回零張候選，紙張為證明正文與證書說明，無資料圖，走卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "GAME SOLVING · 和棋證明",
+      "headline": ["俄羅斯與巴西跳棋", "雙方都無法取勝"],
+      "accentLine": 1,
+      "sub": "Victor Naumik 與 Vasily Naumik 十二月二十九日提交。",
+      "cells": [
+        { "n": "600B+", "t": "已解殘局局面", "d": "搜索把起手連到逾六千億個局面", "main": true },
+        { "n": "1B+", "t": "一步可查斷言", "d": "每條只看一步即可核對" },
+        { "n": "LEAN", "t": "形式化校驗器", "d": "只有和棋才會接受證書" }
+      ],
+      "verdict": "核對者不必重跑搜索，證書與殘局表分兩包放在 Zenodo。"
+    },
+    {
+      "type": "blocks",
+      "kicker": "VERIFICATION CHAIN · 校驗鏈",
+      "headline": ["搜索之外的", "第二層證據"],
+      "accentLine": 1,
+      "sub": "多套程序獨立校驗同一批證書與殘局表。",
+      "items": [
+        { "value": "起手", "label": " 電腦搜索 ", "size": 100 },
+        { "value": "10 億+", "label": " 小斷言 ", "size": 40 },
+        { "value": "Lean", "label": "", "size": 22 }
+      ],
+      "big": "0",
+      "bigLabel": "起始局面強制取勝的玩家數",
+      "note": "結論僅覆蓋這兩種棋規，不外延至英式跳棋或其它變體。"
+    }
+  ]
+}

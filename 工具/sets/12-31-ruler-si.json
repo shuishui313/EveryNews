@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.43788 · 12-30",
+  "date": "2026.12.31",
+  "noImageReason": "查過 arxiv.org/abs/2612.43788，grab.sh 抓回零張候選，論文摘要頁無正文資訊圖，走卡片。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "ADAPTIVE VALIDATION · 驗證預算",
+      "headline": ["按噪聲分批評", "省三成半詞元"],
+      "accentLine": 1,
+      "sub": "Ruler-SI 按觀測分差與噪聲動態分配題量，早退無望候選。",
+      "rows": [
+        { "k": "詞元", "v": "少 35%", "d": "測試集增益與原生驗證相當", "on": true },
+        { "k": "同預算", "v": "多 21 點", "d": "比固定題量多留住的潛在提升" },
+        { "k": "統計檢驗", "v": "至少 +31 點", "d": "同預算下對既有統計檢驗" }
+      ],
+      "note": "四個優化器、四個基準、兩款底座上驗證；極小驗證集穩定性待核。"
+    },
+    {
+      "type": "versus",
+      "kicker": "BUDGET MATCH · 同預算對照",
+      "headline": ["固定題量", "留不住的增益"],
+      "accentLine": 1,
+      "sub": "平凡候選早退，接近的比較才拿到更多題。",
+      "bars": [
+        { "label": "固定預算", "price": "基準", "width": 62, "tone": "muted" },
+        { "label": "Ruler-SI", "price": "+21 個百分點", "width": 86, "tone": "" }
+      ],
+      "rows": [
+        { "k": "閘門", "v": "學到的停手條件" },
+        { "k": "代價", "v": "需先標定噪聲" }
+      ],
+      "note": "論文未給開源程式碼與跨領域遷移結果。"
+    }
+  ]
+}

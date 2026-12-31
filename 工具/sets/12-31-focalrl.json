@@ -1,0 +1,33 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.37570 · 12-30",
+  "date": "2026.12.31",
+  "noImageReason": "查過 arxiv.org/abs/2612.37570，grab.sh 抓回零張候選，論文摘要頁無正文資訊圖，走卡片。",
+  "slides": [
+    {
+      "type": "quote",
+      "kicker": "CREDIT ASSIGNMENT · 長時域強化學習",
+      "headline": ["小模型新高分", "靠局部修復"],
+      "accentLine": 1,
+      "quote": ["[[57.9%]]", "Qwen3.5-9B 在 BrowseComp 的準確率"],
+      "by": "arXiv 2612.37570 · FocalRL · ICLR 2027",
+      "rows": [
+        { "k": "對照", "v": "同 rollout 預算下勝 GRPO" },
+        { "k": "覆蓋", "v": "BrowseComp、GAIA、SWE-bench Verified" },
+        { "k": "程式碼", "v": "github.com/microsoft/FocalRL" }
+      ]
+    },
+    {
+      "type": "before-after",
+      "kicker": "LOCAL REPAIR · 修復流程",
+      "headline": ["整條軌跡打分", "改成回到錯處"],
+      "accentLine": 1,
+      "sub": "微軟等單位，ICLR 2027 錄用，程式碼已上 GitHub。",
+      "segs": [
+        { "label": "GRPO", "from": { "box": "整條軌跡", "tone": "dim" }, "arrow": "同一優勢值", "to": { "box": "每一步均分" } },
+        { "label": "FocalRL", "from": { "box": "定位關鍵錯誤", "tone": "fill" }, "arrow": "回退並重採樣", "to": { "box": "局部評分組" } }
+      ],
+      "verdict": "硬前提是能把環境狀態精確回復到錯誤前一步。"
+    }
+  ]
+}

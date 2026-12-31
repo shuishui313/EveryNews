@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Alibaba Cloud Model Studio · 12-30",
+  "date": "2026.12.31",
+  "noImageReason": "查過 alibabacloud.com/help/en/model-studio/newly-released-models，grab.sh 抓回零張候選，清單頁為純文字模型條目，走卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "VOICE STACK · 語音三款",
+      "headline": ["Qwen-Audio-4", "按分鐘賣實時語音"],
+      "accentLine": 1,
+      "sub": "千問 AI 平台十二月三十日上線 Live、TTS 與 ASR 三款。",
+      "hero": { "num": "¥0.18", "unit": "Live 每分鐘起" },
+      "chips": ["Live 全雙工", "TTS 138 語", "ASR 153 語"]
+    },
+    {
+      "type": "kpi",
+      "kicker": "SPEC NUMBERS · 口徑對帳",
+      "headline": ["三款分工", "數字各有來源"],
+      "accentLine": 0,
+      "sub": "榜單第一為廠商引用，其餘出自官方公布資料。",
+      "cells": [
+        { "n": "42.2%", "l": "ASR 錯誤率降幅", "d": "16 個重點語種，較上代" },
+        { "n": "2.16%", "l": "DRAMA-Eval 中文 CER", "d": "英文 WER 為 3.69%" },
+        { "n": "4.65M", "l": "真武 810 每小時詞元", "d": "另配 60 小時語音" }
+      ],
+      "note": "Artificial Analysis 合成與復刻第一未附獨立覆現，芯片訓練佔比未披露。"
+    }
+  ]
+}

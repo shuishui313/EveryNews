@@ -1,0 +1,26 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.44245 · 12-29",
+  "date": "2026.12.31",
+  "noImageReason": "查過 arxiv.org/abs/2612.44245，grab.sh 抓回零張候選，論文摘要頁無正文資訊圖，走卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kicker": "WEIGHT-SPACE PROGRAMMING · 複核",
+      "lines": ["[[MATH-500 的編輯收益]]", "關掉思維後原模型幾乎追平"],
+      "by": "arXiv 2612.44245 · 十二月二十九日修訂"
+    },
+    {
+      "type": "columns",
+      "kicker": "48 MATCHED SESSIONS · 配對編輯",
+      "headline": ["代理擅長什麼", "哪裡仍有缺口"],
+      "accentLine": 0,
+      "sub": "四款代理在 Qwen3.5 檢查點上各跑配對編輯。",
+      "cols2": [
+        { "k": "能做到", "items": ["無提醒執行輸出規則", "抵抗未見攻擊", "修復訓練故障", "改單行壓住重複並保住 96.6% 新答對"] },
+        { "k": "做不到", "items": ["新增推理能力的證據有限", "成績隨編輯器版本逐代上升", "僅覆蓋 Qwen3.5 檢查點", "未見跨家族覆跑"] }
+      ],
+      "verdict": "梯度更新之間多了一條診斷與修補的路，邊界在格式與故障。"
+    }
+  ]
+}
