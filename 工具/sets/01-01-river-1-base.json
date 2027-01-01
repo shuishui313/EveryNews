@@ -1,0 +1,74 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "River AI · 12-31",
+  "date": "2027.01.01",
+  "noImageReason": "查過 river.ai/river-1-base，grab.sh 抓回零張候選，訓練與評測數字全在正文表格，走卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "OPEN WEIGHTS · 開源基座",
+      "headline": [
+        "四人六十天",
+        "開出二點六六兆"
+      ],
+      "accentLine": 1,
+      "sub": "River-1-Base 權重已上 Hugging Face，原生一百萬詞元上下文。",
+      "num": "59.91",
+      "unit": "%",
+      "numLabel": "SWE-bench Verified Func · 2.66T 總參數 / 52.8B 激活",
+      "rows": [
+        {
+          "k": "訓練詞元",
+          "v": "15.42T"
+        },
+        {
+          "k": "硬體",
+          "v": "2,304 張 GB300"
+        },
+        {
+          "k": "官方估算",
+          "v": "約 750 萬美元",
+          "d": "按每小時 5.45 美元示例價"
+        }
+      ],
+      "note": "57.3% 持續 MFU，授權要求衍生模型名稱帶 River。"
+    },
+    {
+      "type": "versus",
+      "kicker": "COMPUTE TRADEOFF · 算力取捨",
+      "headline": [
+        "一半算力",
+        "多拿十五點五分"
+      ],
+      "sub": "基座對基座，未做指令微調或強化學習。",
+      "bars": [
+        {
+          "label": "DeepSeek-V4-Pro-Base 33T",
+          "price": "44.40% · SWE-bench",
+          "width": 74
+        },
+        {
+          "label": "River-1-Base 15.42T",
+          "price": "59.91% · +15.52 點",
+          "width": 100,
+          "tone": "fill"
+        }
+      ],
+      "rows": [
+        {
+          "k": "MATH 4-shot",
+          "v": "82.18% 對 71.24%"
+        },
+        {
+          "k": "LongBench-v2 256K",
+          "v": "58.33% 對 45.83%"
+        },
+        {
+          "k": "自建零污染私集",
+          "v": "12 種語言全領先"
+        }
+      ],
+      "verdict": "閉卷常識與非英文網頁召回落後，是十五點四二兆詞元預算的代價。"
+    }
+  ]
+}

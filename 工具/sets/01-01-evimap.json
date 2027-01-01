@@ -1,0 +1,54 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.48915 · 12-30",
+  "date": "2027.01.01",
+  "noImageReason": "查過 arxiv.org/abs/2612.48915，grab.sh 抓回零張候選，論文頁無資料圖，走卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "HARNESS ATTRIBUTION · 外殼歸因",
+      "lines": [
+        "[[63]] 處修好裡，[[23]] 處是假象",
+        "原外殼各跑 [[六次]] 仍有 [[31.9%]]",
+        "隨機波動被記成功勞"
+      ],
+      "by": "arXiv 2612.48915 · EviMap · 12-30"
+    },
+    {
+      "type": "before-after",
+      "kicker": "EVIDENCE MAP · 證據地圖",
+      "headline": [
+        "增益和修復",
+        "分開來算"
+      ],
+      "sub": "VERSE 基準每種方法三次搜索取平均，對照 Meta-Harness。",
+      "segs": [
+        {
+          "label": "OfficeQA",
+          "from": {
+            "box": "波動未扣除",
+            "tone": "dim"
+          },
+          "arrow": "→",
+          "to": {
+            "box": "+6.3 點",
+            "tone": "fill"
+          }
+        },
+        {
+          "label": "BrowseComp-Plus",
+          "from": {
+            "box": "三次搜索平均",
+            "tone": "dim"
+          },
+          "arrow": "→",
+          "to": {
+            "box": "+8.6 點",
+            "tone": "fill"
+          }
+        }
+      ],
+      "verdict": "AppWorld 兩法相近；換地圖後 OfficeQA 從 62.6% 升至 64.8%。"
+    }
+  ]
+}

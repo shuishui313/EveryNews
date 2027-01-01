@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2026-12-31 08:38　·　批次 2026-12-31　·　everynews-editorial V3
+最后更新　2027-01-01 08:41　·　批次 2027-01-01　·　everynews-editorial V3
 
-- 产物　公开页 `20261231.html` 有（74 KB） · 外置 WebP 配图 `cards/20261231/` 16 张（共 776 KB）
-- 快讯　① 阿里發布 Qwen-Image-3.5，連編百輪以上仍保住細節　② 阿里三款語音模型上線，Live 每分鐘最低一角八分　③ 小米公布 Xiaomi-Robotics-2，工廠連續折箱三千二百九十四個　④ 代理直接改模型權重，複核後多數收益落在格式與修復　⑤ Ruler-SI 按噪聲分配驗證預算，自改進代理省三成半詞元　⑥ 俄羅斯與巴西跳棋獲證和棋，十億多條斷言可獨立覆核
-- 讲解　2 篇（講① LossSlice 讓共享鍵值上層只讀不更新，稀疏監督提速近五成　講② FocalRL 回到出錯那一步重採樣，給長時域代理補上信用分配）
-- 闸门　`python3 工具/review.py 2026-12-31 --check`　已过
+- 产物　公开页 `20270101.html` 有（78 KB） · 外置 WebP 配图 `cards/20270101/` 16 张（共 858 KB）
+- 快讯　① Grok 5 測試版開閘，AI 指數 60 分仍落 Opus 5.6 之後　② River-1-Base 開出二點六六兆參數，一半算力壓過 DeepSeek-V4-Pro-Base　③ ChatGPT Desktop 隱私開關失效，OpenAI 承認六月埋下漏洞　④ Claude Desktop 快取原檔曝光，Sift 接到明文對話標題　⑤ OmniALE 用八十八道專業視聽任務考代理，最強均分六十二點三　⑥ EviMap 重測外殼修復，兩成三「修好」其實原本就能過
+- 讲解　2 篇（講① 循環模型省的是參數記憶體，思維鏈變短靠的是算力　講② TokenArb 讓大模型開頭小模型續寫，代理服務省三成半以上）
+- 闸门　`python3 工具/review.py 2027-01-01 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2027-01-01 · 当日出稿经验
+
+1. 跨年窗口一手更新集中在十二月三十一日，出满六条快讯，主源分别是 spacexsi.com/news/grok-5（配 artificialanalysis.ai/articles/grok-5 独立测评）、river.ai/river-1-base、mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass（配 @thsottiaux 一月一日凌晨的 X 原帖确认六月漏洞）、github.com/DavidBellamy/claude-sift-beacon-evidence、arXiv 2612.48994 与 arXiv 2612.48915。八套主源 grab.sh 中仅 Mooth 回一张 680×425 的 ChatGPT 视窗示意截图，核过无数据或架构信息判为装饰图不用，其余全回 0，逐条写 noImageReason，全批纯卡片并加 `ALLOW_CARD_ONLY=1`。两篇讲解取自 arXiv 2612.45939 的循环等算力对照（与 Grok 5 循环架构同日呼应）与 arXiv 2612.48596 的 TokenArb。国安五部门密码算法迁移清单因涉政府政策框架、轨道数据中心与供电协议等因缺 L1 至 L5 一手技术口径或重复均剔除。
+2. 初稿 check-post 报①②同以「十二」起手，①至⑥有五条超 280 字（302 至 299），②改从「開源陣營」切入并逐条砍非关键描述压到 266 至 278 字；全档 lint 初报三处冒号（时间格式与英文论文副标题）、八处三项同构（「美元對」「伺服器」「個詞元」「小模型」「前沿模」），改写时间写法、拆同构分句与统一「隱私」繁体后红线归零。四道闸门全绿，讲解 787 与 703 汉字，仅留讲①第四段一条非阻断节奏提醒。
+3. 十六张卡用十六种页型，首图 cover-split、bigfact、overlap、mosaic、cover-min、statement、quote、matrix 互不撞款。首轮目视查卡发现 river-1-base 的 bigfact 大字与长单位折出三行压到行表、versus 的首条标签折出孤字「33T」、claude-sift-beacon 的 mosaic 主格网域断成「S-」、evimap 的 statement 三行与 before-after 方框折出孤字「敗」「項」「點」、looping-cot 的 table 第三表头「口徑」不渲染、tokenarb 的 matrix 数值多出一个百分号（渲染器会自动补 %），逐处精简大字、单位、行内文案并去掉重复表头与尾随 % 后重渲，十六张卡全数目视干净。公开页 `20270101.html`（Issue No.053，78.0 KB）与 `cards/20270101/` 十六张 WebP（858 KB）一并提交；推送网页时一并提交 `20270101.html`、`cards/20270101/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2026-12-31 · 当日出稿经验
 

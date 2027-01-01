@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "SpaceX SI + Artificial Analysis · 12-31",
+  "date": "2027.01.01",
+  "noImageReason": "查過 spacexsi.com/news/grok-5 與 artificialanalysis.ai/articles/grok-5，grab.sh 均抓回零張候選，跑分以表格呈現，無可引用的靜態資訊圖，走卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "FRONTIER RELEASE · 前沿發布",
+      "headline": ["Grok 5 測試版", "六十仍落後"],
+      "accentLine": 1,
+      "sub": "SpaceX Super Intelligence 十二月三十一日發布，一點八兆參數循環 Transformer。",
+      "hero": { "num": "60", "unit": "AA 智能指數" },
+      "chips": ["22 萬張 GB300", "11 天跑完 100 兆詞元", "輸入 2 / 輸出 6 美元"],
+      "note": "測試期 API 半價、申請制開通；AA 記上下文 50 萬詞元。"
+    },
+    {
+      "type": "ledger",
+      "kicker": "BENCHMARK CHECK · 榜單對照",
+      "headline": ["三家的分差", "落在哪裡"],
+      "sub": "AA Intelligence Index v5.1.1，官方對照表與獨立測評口徑。",
+      "rows": [
+        { "k": "Claude Opus 5.6", "v": "65 分", "d": "官方對照表最高" },
+        { "k": "Grok 5 high / max", "v": "60 分", "d": "AA 同日實測，Grok 4.7 為 34 分", "on": true },
+        { "k": "GPT-6.3 Astra", "v": "61 分", "d": "官方對照表" }
+      ],
+      "verdict": "官方 SpaceX GNC 與 Tesla Firmware 為自建評測，模型卡尚未公布。"
+    }
+  ]
+}

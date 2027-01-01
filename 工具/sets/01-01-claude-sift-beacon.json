@@ -1,0 +1,67 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "GitHub · 12-31",
+  "date": "2027.01.01",
+  "noImageReason": "查過 github.com/DavidBellamy/claude-sift-beacon-evidence，grab.sh 抓回零張候選，證據為兩份原始快取檔與雜湊，走卡片。",
+  "slides": [
+    {
+      "type": "mosaic",
+      "kicker": "CNAME CLOAKING · 網域偽裝",
+      "headline": [
+        "第一方網域",
+        "把標題送給 Sift"
+      ],
+      "accentLine": 1,
+      "sub": "David Bellamy 十二月三十一日放出未剪輯 macOS Claude Desktop 快取原檔。",
+      "cells": [
+        {
+          "n": "Sift 信標",
+          "t": "CNAME 偽裝",
+          "d": "s-cdn.anthropic.com 指向 hexagon-cdn",
+          "main": true
+        },
+        {
+          "n": "標題",
+          "t": "t 參數",
+          "d": "私密對話標題連同 /chat/<uuid>"
+        },
+        {
+          "n": "75+ 項",
+          "t": "裝置指紋",
+          "d": "帳號 UUID 與硬體瀏覽器參數"
+        }
+      ],
+      "verdict": "訊息正文不在這條信標裡，Sift 列於 Anthropic 分包商名單。"
+    },
+    {
+      "type": "columns",
+      "kicker": "EVIDENCE SCOPE · 證據邊界",
+      "headline": [
+        "快取裡有的",
+        "快取裡沒有的"
+      ],
+      "sub": "兩份原始檔附 SHA256SUMS.txt，可用 strings 與 grep 本機覆核。",
+      "cols2": [
+        {
+          "k": "可核對",
+          "items": [
+            "497750.gif 信標與約 75 項指紋",
+            "s.js 打包 fingerprintjs2",
+            "內嵌 Sift Science TLS 憑證鏈",
+            "本機快取自查與去識別建議"
+          ]
+        },
+        {
+          "k": "尚缺",
+          "items": [
+            "Anthropic 與 Sift 公開回應",
+            "訊息正文是否另經其它途徑",
+            "全量流量與伺服器保留口徑"
+          ]
+        }
+      ],
+      "note": "作者提醒公開貼出前先遮掉 S、ui、uu 三個參數。",
+      "verdict": "隱私細節仍待官方說明，原始證據已可自行比對。"
+    }
+  ]
+}

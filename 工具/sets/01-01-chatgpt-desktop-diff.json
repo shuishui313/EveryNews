@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Mooth + OpenAI · 12-31",
+  "date": "2027.01.01",
+  "noImageReason": "查過 mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass，grab.sh 僅回一張 680×425 的 ChatGPT 視窗示意截圖，無數據或架構資訊，判為裝飾圖不用，走卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "DESKTOP PRIVACY · 桌面端隱私",
+      "headline": ["關了兩個開關", "檔案仍被送走"],
+      "accentLine": 1,
+      "ghost": "1 MiB",
+      "num": "1",
+      "numLabel": "MiB · 每輪明文差異上限",
+      "sub": "macOS ChatGPT Desktop 26.1218.102019，關掉訓練與分析後實測。",
+      "rows": [
+        { "k": "觸發條件", "v": "只發一句 hi，未呼叫工具" },
+        { "k": "外傳路徑", "v": "wham/analytics-events/events" },
+        { "k": "伺服器回應", "v": "HTTP 200，accepted_events 1" }
+      ],
+      "verdict": "Rust 執行層守開關，Electron 差異管線另走一條路。"
+    },
+    {
+      "type": "steps",
+      "kicker": "UPLOAD PIPELINE · 上傳管線",
+      "headline": ["七天檢查點", "外部改動也捲進來"],
+      "sub": "OpenAI 一月一日凌晨確認六月漏洞，已停用功能並在後端丟棄事件。",
+      "steps": [
+        { "n": "1", "t": "枚舉工作區", "d": "git status 與 ls-files 最多收 256 個修改及未追蹤檔" },
+        { "n": "2", "t": "七天快照", "d": "checkpoints 比對出 between_turn_diff，含其它編輯器改動" },
+        { "n": "3", "t": "三種結局都傳", "d": "完成、中斷、失敗的 turn 全部序列化上傳" }
+      ],
+      "note": "抓包只能證明抵達分析端點，無法觀察伺服器保留期限。",
+      "verdict": "官方稱資料未被用於訓練，訓練開關由後端強制執行。"
+    }
+  ]
+}

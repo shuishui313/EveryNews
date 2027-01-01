@@ -1,0 +1,68 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.48596 · 12-30",
+  "date": "2027.01.01",
+  "noImageReason": "查過 arxiv.org/abs/2612.48596，grab.sh 抓回零張候選，論文頁無資料圖，走卡片。",
+  "slides": [
+    {
+      "type": "matrix",
+      "kicker": "ASYMMETRIC SCALING · 非對稱擴展",
+      "headline": [
+        "大模型起筆",
+        "小模型並行收尾"
+      ],
+      "accentLine": 1,
+      "sub": "TokenArb 是一層部署前置，不改權重也不動代理外殼。",
+      "groups": [
+        {
+          "label": "每任務成本降幅",
+          "value": "34–65",
+          "filled": 65,
+          "tone": "on"
+        },
+        {
+          "label": "解題數保持比例",
+          "value": "85.1–99.5",
+          "filled": 95
+        }
+      ],
+      "note": "熵觸發交接 θ=0.05、最近 64 詞元平均、前 8 詞元不觸發；k=3 首個合法提交。"
+    },
+    {
+      "type": "diagram",
+      "kicker": "HAND-OFF PROTOCOL · 交接協定",
+      "headline": [
+        "熵降到閾值",
+        "才把筆交出去"
+      ],
+      "sub": "前沿模型 96% 至 99% 時間在 decode，輸出詞元僅佔 4% 至 26%。",
+      "nodes": [
+        {
+          "box": "前沿開頭",
+          "lab": "top-20 對數概率算熵",
+          "tone": "fill"
+        },
+        {
+          "box": "低於 0.05",
+          "lab": "停請求，傳純文字",
+          "tone": "dim"
+        },
+        {
+          "box": "小模型 k=3",
+          "lab": "首個合法即提交",
+          "tone": "fill"
+        }
+      ],
+      "arrows": [
+        {
+          "label": "64 詞元滑動"
+        },
+        {
+          "label": "無裁判"
+        }
+      ],
+      "note": "無效回覆降 62% 至 64%，額外 attempt 僅佔成本 2% 至 10%。",
+      "verdict": "超 256K 上下文退回前沿單跑，成本按 GPU 租價估算而非 API 報價。"
+    }
+  ]
+}
