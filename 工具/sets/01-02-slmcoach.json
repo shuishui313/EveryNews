@@ -1,0 +1,39 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.49216 · ICLR 2027",
+  "date": "2027.01.02",
+  "noImageReason": "查過 arxiv.org/abs/2612.49216，grab.sh 抓回零張候選，論文頁無靜態資料圖，走卡片。",
+  "slides": [
+    {
+      "type": "ledger",
+      "kicker": "LM-HEAD CACHING · 跨輪緩存",
+      "headline": ["我省顯存", "不省延遲"],
+      "accentLine": 1,
+      "sub": "SLMCoach 把 262,144 行輸出表壓到 2,048 行常駐 GPU。",
+      "rows": [
+        { "k": "LM-head", "v": "2.50 MiB", "d": "原 320，降 99.2%", "on": true },
+        { "k": "峰值顯存", "v": "0.279 GiB", "d": "原 0.575，降 51.5%" },
+        { "k": "端到延遲", "v": "202.8 ms", "d": "原 207.9，快 1.02 倍" }
+      ],
+      "verdict": "匹配保真度下 CPU 到 GPU 搬運少 7.5 倍。"
+    },
+    {
+      "type": "diagram",
+      "kicker": "BUDGETED CACHE · 預算挑行",
+      "headline": ["必需行先占位", "其餘按分數挑"],
+      "accentLine": 1,
+      "nodes": [
+        { "box": "CPU 全表", "lab": "320 MiB 存放在此" },
+        { "box": "GPU 2,048", "lab": "重用與補載", "tone": "fill" },
+        { "box": "超出預算", "lab": "拒收輸入", "tone": "dim" }
+      ],
+      "arrows": [
+        { "label": "每輪 0.334 MiB" },
+        { "label": "必需行 > M" }
+      ],
+      "sub": "分數合起會話頻率、PMI 關聯與 0.5 留存獎勵。",
+      "note": "只重算受近期信號影響與靠近邊界 256 行。",
+      "verdict": "KV-cached 下 M=256 精確復現 59.0%，重送歷史時優勢縮水。"
+    }
+  ]
+}

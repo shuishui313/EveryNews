@@ -5,16 +5,22 @@
 ## 当前进度
 
 <!-- AUTO:START -->
-最后更新　2027-01-01 08:41　·　批次 2027-01-01　·　everynews-editorial V3
+最后更新　2027-01-02 08:34　·　批次 2027-01-02　·　everynews-editorial V3
 
-- 产物　公开页 `20270101.html` 有（78 KB） · 外置 WebP 配图 `cards/20270101/` 16 张（共 858 KB）
-- 快讯　① Grok 5 測試版開閘，AI 指數 60 分仍落 Opus 5.6 之後　② River-1-Base 開出二點六六兆參數，一半算力壓過 DeepSeek-V4-Pro-Base　③ ChatGPT Desktop 隱私開關失效，OpenAI 承認六月埋下漏洞　④ Claude Desktop 快取原檔曝光，Sift 接到明文對話標題　⑤ OmniALE 用八十八道專業視聽任務考代理，最強均分六十二點三　⑥ EviMap 重測外殼修復，兩成三「修好」其實原本就能過
-- 讲解　2 篇（講① 循環模型省的是參數記憶體，思維鏈變短靠的是算力　講② TokenArb 讓大模型開頭小模型續寫，代理服務省三成半以上）
-- 闸门　`python3 工具/review.py 2027-01-01 --check`　已过
+- 产物　公开页 `20270102.html` 有（78 KB） · 外置 WebP 配图 `cards/20270102/` 16 张（共 768 KB）
+- 快讯　① TRELLIS.3 把五類幾何操作收進單一模型，權重仍待審批　② Arcee Neo 放兩款 512K 基座，四卡實測只到 32K　③ 谷歌兩檔 Gemini Flash 促銷到期，標準價一月一日起翻倍　④ webProgramBench 讓代理黑盒重建真實應用，五款前沿零命中　⑤ Robust-RSI 讓留出分漲 14.9 分，故障修復率反跌到 75.3%　⑥ DreamOne 用自選夢境影片微調，沒有動作示範也把成功率翻倍
+- 讲解　2 篇（講① 把能跑與合題拆開給獎，GRPO 才學得動著色器　講② 多輪對話把 LM-head 留在 GPU，省的是搬運不是延遲）
+- 闸门　`python3 工具/review.py 2027-01-02 --check`　已过
 <!-- AUTO:END -->
 
 <!-- MANUAL:START -->
 ## 已完成事项
+
+### 2027-01-02 · 当日出稿经验
+
+1. 元旦窗口一手更新集中在十二月三十一日至一月一日，出满六条快讯，主源分别是 github.com/microsoft/TRELLIS.3（配 microsoft.github.io/TRELLIS.3 与 arXiv 2612.49085）、huggingface.co/arcee-ai/Neo-Flash-Base 与 Neo-Lite-Base、ai.google.dev/gemini-api/docs/pricing、arXiv 2612.44359、arXiv 2612.50976 与 arXiv 2612.51192。八套主源 grab.sh 中仅 TRELLIS.3 回一张五类成果拼贴 teaser（无数据或架构图，判装饰不用），Arcee 模型卡的 uncheatable-eval.png 与 HF 部落格的三张官方数据图经目视核对数字与正文一致后选两张设 `wide: true` 走 16:9 画框，其余逐条写 noImageReason，不需 `ALLOW_CARD_ONLY`。两篇讲解取自一月一日发布的 HF harness-hub Inkling-2-Mini 着色器 RL 配方与 ICLR 2027 的 arXiv 2612.49216 SLMCoach。Anthropic 工程负责人就两起隐私事件道歉为前日 Sift 条目的表态延续、国会听证与轨道数据中心等涉政策地缘框架均剔除。
+2. 初稿 check-post 报②283 字越界，砍「可下載」与「四分專家並行的」压到 273 字；lint 报快讯③「升到 」三项同构，改输出与快取储存为翻倍写法后归零，另清掉 January 一日、第一段獎 rewards、前端 mocked 与「型號」「漸變」「駐留」等残字简字，并把候选池⑨误词改为隐私承诺。四道闸门全绿，快讯 235 至 274 字，讲解 689 与 677 汉字，仅留三条非阻断节奏提醒。
+3. 十六张卡用十五种页型，首图 cover-split、cover-min、bigfact、statement、overlap、kpi、quote、ledger 互不撞款，shot 仅两次。首轮目视查卡发现 webProgramBench 的 statement 中间行折出孤字「言」、slmcoach 的 ledger 长数值把左栏标签挤成孤字与右栏说明折行、diagram 节点「GPU 2,048 行」折出孤字「行」、robust-rsi 的 overlap 幽灵数字 14.9 与前景 −14.2 视觉打架、trellis3 的 specs 中部留白偏大、dreamone 的 steps 说明折行，逐处精简大字、行内文案并补一行真实注释后重渲，十六张卡全数目视干净。公开页 `20270102.html`（Issue No.054，77.7 KB）与 `cards/20270102/` 十六张 WebP（768 KB）一并提交；推送网页时一并提交 `20270102.html`、`cards/20270102/`、`index.html`、`archive.html`、`issues.js`、`选题台账.md`。
 
 ### 2027-01-01 · 当日出稿经验
 

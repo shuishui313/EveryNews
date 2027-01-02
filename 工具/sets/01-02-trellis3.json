@@ -1,0 +1,32 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Microsoft Research · 01-02",
+  "date": "2027.01.02",
+  "noImageReason": "查過 github.com/microsoft/TRELLIS.3 與 microsoft.github.io/TRELLIS.3，grab.sh 僅回一張五類任務成果拼貼 teaser.webp，無數據或架構圖，判為展示圖不用，走卡片。",
+  "slides": [
+    {
+      "type": "cover-split",
+      "kicker": "3D FOUNDATION · 三維基座",
+      "headline": ["同一模型", "管五種操作"],
+      "accentLine": 1,
+      "sub": "微軟 TRELLIS.3 把整件生成、局部編輯與表面細化收成一道幾何題。",
+      "hero": { "num": "3.88B", "unit": "稀疏 Transformer" },
+      "chips": ["16³ 體素區塊", "2048³ 解析度", "最多 8 張參考圖"],
+      "note": "程式碼 MIT，預訓練權重需審批，訓練碼尚未放出。"
+    },
+    {
+      "type": "specs",
+      "kicker": "GEOMETRY DESIGN · 幾何表述",
+      "headline": ["不經 3D VAE", "直接寫位移場"],
+      "accentLine": 1,
+      "sub": "同一組權重按目標域與條件切換工作流，未改動區塊不重編碼。",
+      "cells": [
+        { "k": "目標域 Ω", "t": "16³ 方塊", "d": "只更新選中區塊，周邊服務上下文原樣保留" },
+        { "k": "表面場", "t": "顯式位移", "d": "每體素存到最近表面距離，支援開放與非流形" },
+        { "k": "三類條件", "t": "語義空間幾何", "d": "參考圖、點雲與相鄰表面一起約束生成" }
+      ],
+      "note": "官方給 210 例 2048³ 生成畫廊，與 TRELLIS.2、Pixal3D、Hi3D 1.0、UltraShape 並排對照。",
+      "verdict": "代理可每步檢查結果再挑下一塊，權重未放前尚不能部署。"
+    }
+  ]
+}

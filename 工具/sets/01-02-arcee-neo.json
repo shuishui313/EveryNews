@@ -1,0 +1,27 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Arcee AI · 01-01",
+  "date": "2027.01.02",
+  "slides": [
+    {
+      "type": "cover-min",
+      "kicker": "OPEN BASE MODELS · 開放基座",
+      "headline": ["512K 標稱", "32K 實測"],
+      "accentLine": 1,
+      "sub": "Arcee Neo 放兩款可下載基座，循環層與長上下文分開記。",
+      "num": "426B",
+      "numLabel": "Neo-Flash-Base 總參數",
+      "chips": ["18 兆詞元預訓", "有效深度 96 層", "OpenMDW-1.1"],
+      "note": "四張 GB300、vLLM 上限 32,768 詞元。"
+    },
+    {
+      "type": "shot",
+      "kicker": "CODE LOSS · 程式碼損失",
+      "image": "img/arcee-neo-01.png",
+      "wide": true,
+      "cap": "October 切分程式碼 loss 對訓練算力，越低越好",
+      "caption": "Neo Flash 與 Neo Lite 均低於同算力 Trinity Large",
+      "credit": "huggingface.co/arcee-ai"
+    }
+  ]
+}

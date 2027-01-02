@@ -1,0 +1,28 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Hugging Face harness-hub · 01-01",
+  "date": "2027.01.02",
+  "slides": [
+    {
+      "type": "quote",
+      "kicker": "REWARD DESIGN · 獎勵拆解",
+      "headline": ["兩段獎勵", "才學得動著色器"],
+      "accentLine": 1,
+      "quote": ["把 [[能跑]] 和 [[合題]] 拆開", "GRPO 才推得動 Inkling-2-Mini"],
+      "by": "Hugging Face harness-hub · 01-01",
+      "rows": [
+        { "k": "能渲染動畫", "v": "54% → 96%" },
+        { "k": "過齊全部檢查", "v": "34% → 62%" }
+      ]
+    },
+    {
+      "type": "shot",
+      "kicker": "300 ATTEMPTS · 四種獎勵對照",
+      "image": "img/inkling-shaders-02.png",
+      "wide": true,
+      "cap": "75 個測試場景各四次，共 300 次嘗試",
+      "caption": "清單加並排讓全項通過率到 62%，能跑 96%",
+      "credit": "huggingface.co/blog/harness-hub"
+    }
+  ]
+}

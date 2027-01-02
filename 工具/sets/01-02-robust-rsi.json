@@ -1,0 +1,43 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.50976 · 12-31",
+  "date": "2027.01.02",
+  "noImageReason": "查過 arxiv.org/abs/2612.50976，grab.sh 抓回零張候選，論文頁為純文字摘要，無可引用資訊圖，走卡片。",
+  "slides": [
+    {
+      "type": "overlap",
+      "kicker": "SELF-IMPROVEMENT · 自改進訓練",
+      "headline": ["分數往上走", "故障修復往下掉"],
+      "accentLine": 1,
+      "ghost": "89.5",
+      "num": "75.3%",
+      "numLabel": "故障修復率",
+      "sub": "試驗預算從零輪加到十輪，留出集平均分抬高，故障修復率反降。",
+      "rows": [
+        { "k": "留出集平均分", "v": "+14.9 分" },
+        { "k": "故障修復率", "v": "89.5% → 75.3%" }
+      ],
+      "verdict": "116 個訓練環境、注入十處故障，三套代理系統同類現象。"
+    },
+    {
+      "type": "before-after",
+      "kicker": "FAULT LEDGER · 故障帳",
+      "headline": ["修好了", "又被丟掉"],
+      "accentLine": 1,
+      "sub": "提交時未修的故障裡，過半數曾在更早試驗中修好。",
+      "segs": [
+        {
+          "label": "零輪試驗",
+          "from": { "box": "尚未搜索", "tone": "dim" },
+          "to": { "box": "修復 89.5%", "tone": "fill" }
+        },
+        {
+          "label": "十輪試驗",
+          "from": { "box": "追求更高分", "tone": "dim" },
+          "to": { "box": "修復 75.3%", "tone": "fill" }
+        }
+      ],
+      "verdict": "代理選出高分模型時放棄有效修復，並留住新引入的故障。"
+    }
+  ]
+}

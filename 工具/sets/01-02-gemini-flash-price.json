@@ -1,0 +1,37 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "Google AI Studio · 01-01",
+  "date": "2027.01.02",
+  "noImageReason": "查過 ai.google.dev/gemini-api/docs/pricing，grab.sh 抓回零張候選，頁面為純文字價目表，無可引用資訊圖，走卡片。",
+  "slides": [
+    {
+      "type": "bigfact",
+      "kicker": "API PRICING · 計費調整",
+      "headline": ["元旦起", "標準價翻倍"],
+      "accentLine": 1,
+      "sub": "Gemini 3.8 Flash 與 3.6 Flash 促銷價至十二月三十一日為止。",
+      "num": "2×",
+      "numLabel": "Standard Paid Tier",
+      "rows": [
+        { "k": "輸入 / 百萬詞元", "v": "0.75 → 1.50 美元" },
+        { "k": "輸出 / 百萬詞元", "v": "3.75 → 7.50 美元" },
+        { "k": "快取讀取", "v": "0.075 → 0.15 美元" }
+      ],
+      "note": "2027 年 1 月 1 日生效，兩檔價格完全相同。"
+    },
+    {
+      "type": "table",
+      "kicker": "BILLING DETAIL · 帳單明細",
+      "headline": ["翻倍的不只", "輸入與輸出"],
+      "accentLine": 1,
+      "sub": "標準檔其餘計費項同步翻倍，輸出含思考詞元。",
+      "head": ["計費項", "新價"],
+      "rows": [
+        { "a": "快取儲存 / 百萬每小時", "b": "1.00 美元", "c": "原 0.50" },
+        { "a": "Grounding 搜尋", "b": "每月 5,000 次免費", "c": "之後每千次 14 美元", "hot": true },
+        { "a": "Grounding 每日上限", "b": "1,500 次請求", "c": "搜尋與地圖共享月度額度" }
+      ],
+      "verdict": "Free Tier 仍免費，Paid Tier 資料不用於改善產品。"
+    }
+  ]
+}

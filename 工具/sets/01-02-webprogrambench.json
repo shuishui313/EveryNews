@@ -1,0 +1,30 @@
+{
+  "brand": "EVERYNEWS",
+  "source": "arXiv 2612.44359 · ICLR 2027",
+  "date": "2027.01.02",
+  "noImageReason": "查過 arxiv.org/abs/2612.44359，grab.sh 抓回零張候選，論文頁無靜態資料圖，走卡片。",
+  "slides": [
+    {
+      "type": "statement",
+      "kickerTop": "BLACK-BOX BENCHMARK · 黑盒驗收",
+      "lines": [
+        "[[40]] 個真實應用，[[0]] 個過線",
+        "[[14,302]] 條測試、[[52.6]] 萬斷言",
+        "五款前沿模型無一摸到 [[95%]]"
+      ],
+      "by": "arXiv 2612.44359 · webProgramBench · ICLR 2027"
+    },
+    {
+      "type": "mosaic",
+      "kicker": "CROSS-LAYER PROTOCOL · 跨層協定",
+      "headline": ["只做前端殼子", "過不了驗收"],
+      "accentLine": 1,
+      "cells": [
+        { "n": "40", "t": "真實線上應用", "d": "跨六個領域，代理拿不到原始碼", "main": true },
+        { "n": "1,851 萬", "t": "參考程式碼行", "d": "要求交出可部署實作" },
+        { "n": "三層", "t": "界面服務持久化", "d": "同時查前端、後端與資料落盤" }
+      ],
+      "verdict": "95% 為作者自訂門檻，測試流水線亦由作者構建。"
+    }
+  ]
+}
